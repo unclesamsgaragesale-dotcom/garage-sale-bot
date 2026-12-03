@@ -376,7 +376,7 @@ def render(lot, size, cfg, sample=False, photo=None):
     # footer
     fy = (y + 50) if tall else H - 74
     d.line([(M, fy - 18), (W - M, fy - 18)], fill=NAVY_2, width=3)
-    d.text((M, fy), "Bid at gsaauctions.gov  ·  Not affiliated with GSA",
+    d.text((M, fy), "Link in bio to bid  ·  Not affiliated with GSA",
            font=font("Inter-Regular.otf", 24), fill=MUTED)
     hf = font("Inter-SemiBold.otf", 24)
     hw = d.textlength(cfg["handle"], font=hf)
@@ -414,7 +414,8 @@ def captions(lot, cfg):
     bid_line = (f"Current bid: ${bid:,.0f} ({bidders} bidder{'s' if bidders != 1 else ''})"
                 if bid else "Current bid: see listing")
     close_line = f"Closes: {end.strftime('%a, %b %-d')}" if end else "Closing date: see listing"
-    find = f"Find it at gsaauctions.gov: sale {lot.get('SaleNo')}, lot {lot.get('LotNo')}."
+    find = (f"Tap the link in our bio to bid. (On gsaauctions.gov it is sale {lot.get('SaleNo')}, "
+            f"lot {lot.get('LotNo')}.)")
     url = lot.get("ItemDescURL") or "https://www.gsaauctions.gov"
     legal = ("Uncle Sam's Garage Sale is an independent auction discovery service and is not affiliated "
              "with or endorsed by the U.S. government. All bidding and purchases take place through the "
@@ -429,6 +430,9 @@ def captions(lot, cfg):
         facts.append(f"Seller: {agency}")
     long = "\n".join([hook, "", *facts, "", find, cfg["signup_line"], "", legal])
     long_link = "\n".join([hook, "", *facts, "", f"Listing: {url}", "", legal])
+    # YouTube Shorts do not make description links clickable, so point to the channel link too.
+    long_yt = "\n".join([hook, "", *facts, "", "Bid link: tap the link on our channel page.",
+                          f"Listing: {url}", "", legal])
     short = f"{hook} {name}. {bid_line}. {close_line.replace('Closes: ', 'Closes ')}."
 
     return {
@@ -440,11 +444,144 @@ def captions(lot, cfg):
         "tiktok": clip(long + "\n\n" + tags, LIMITS["tiktok"]),
         "youtube_title": clip(f"{name} | {f'${bid:,.0f} bid' if bid else 'Open for bids'}",
                               LIMITS["youtube_title"] - 8) + " #Shorts",
-        "youtube": clip(long_link, LIMITS["youtube"]),
+        "youtube": clip(long_yt, LIMITS["youtube"]),
         "pinterest_title": clip(name, LIMITS["pinterest_title"]),
         "pinterest": clip(f"{short} Not affiliated with GSA.", LIMITS["pinterest"]),
         "link": url,
     }
+
+
+# ---------------------------------------------------------------- link-in-bio page
+SITE_KEEP_DAYS = 14          # drop a lot from the page this long after it was posted, even if still open
+
+
+def safe_url(url):
+    url = str(url or "").strip()
+    return url if url.startswith("https://") else "https://www.gsaauctions.gov"
+
+
+def site_entry(lot, day, img_name):
+    end = parse_date(lot.get("AucEndDt"))
+    return {
+        "lot": lot_id(lot), "posted": day, "title": nice_title(lot.get("ItemName", "")),
+        "category": categorize(lot.get("ItemName", ""))[0],
+        "bid": parse_money(lot.get("HighBidAmount")), "bidders": int(lot.get("BiddersCount") or 0),
+        "closes": end.isoformat() if end else None,
+        "place": ", ".join(p for p in [str(lot.get("PropertyCity") or "").title(),
+                                       str(lot.get("PropertyState") or "").upper()] if p),
+        "url": safe_url(lot.get("ItemDescURL")), "img": img_name,
+    }
+
+
+def save_thumb(photo, portrait_path, dest):
+    """A small JPG for the web page: the listing photo if we have one, else the post image."""
+    if photo is None:   # no listing photo: use just the picture band of the post image, not its text
+        photo = Image.open(portrait_path).convert("RGB").crop((0, 120, 1080, 650))
+    img = ImageOps.fit(photo, (720, 480), Image.LANCZOS)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dest, "JPEG", quality=80, optimize=True)
+
+
+def build_site(site_dir, new_entries, now, cfg):
+    """Keep a rolling list of recent picks that are still open and write index.html."""
+    data_file = site_dir / "lots.json"
+    entries = json.loads(data_file.read_text()) if data_file.exists() else []
+    new_ids = {e["lot"] for e in new_entries}
+    entries = new_entries + [e for e in entries if e["lot"] not in new_ids]
+    cutoff = (now - timedelta(days=SITE_KEEP_DAYS)).strftime("%Y-%m-%d")
+
+    def still_open(e):
+        end = parse_date(e.get("closes"))
+        return (end is None or end > now) and e["posted"] >= cutoff
+    entries = [e for e in entries if still_open(e)]
+    entries.sort(key=lambda e: (e["posted"], e["lot"]), reverse=True)
+    data_file.parent.mkdir(parents=True, exist_ok=True)
+    data_file.write_text(json.dumps(entries, indent=2))
+
+    keep = {e["img"] for e in entries}                  # remove photos of lots no longer listed
+    for f in (site_dir / "img").glob("*.jpg"):
+        if f.name not in keep:
+            f.unlink()
+
+    (site_dir / ".nojekyll").write_text("")
+    (site_dir / "index.html").write_text(site_html(entries, now, cfg))
+
+
+def site_html(entries, now, cfg):
+    from html import escape as e
+    today = now.strftime("%Y-%m-%d")
+    cards = []
+    for x in entries:
+        end = parse_date(x.get("closes"))
+        closes = end.strftime("%a, %b %-d") if end else "See listing"
+        bid = f"${x['bid']:,.0f}" if x["bid"] else "No bids yet"
+        badge = '<span class="new">NEW TODAY</span>' if x["posted"] == today else ""
+        cards.append(f"""
+  <article class="lot">
+    <a href="{e(x['url'])}" rel="noopener" target="_blank"><img src="img/{e(x['img'])}" alt="{e(x['title'])}" loading="lazy"></a>
+    <div class="body">
+      <div class="tags"><span class="cat">{e(x['category'])}</span>{badge}</div>
+      <h2>{e(x['title'])}</h2>
+      <dl>
+        <div><dt>Current bid</dt><dd class="bid">{e(bid)}</dd></div>
+        <div><dt>Closes</dt><dd>{e(closes)}</dd></div>
+        <div><dt>Location</dt><dd>{e(x['place'] or 'See listing')}</dd></div>
+      </dl>
+      <a class="btn" href="{e(x['url'])}" rel="noopener" target="_blank">View &amp; bid on gsaauctions.gov &rarr;</a>
+    </div>
+  </article>""")
+    body = "".join(cards) or '<p class="empty">No open lots right now. Check back tomorrow.</p>'
+    brand = e(cfg["brand"].title().replace("'S", "'s"))
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{brand}: today's government auction lots</title>
+<meta name="description" content="Interesting federal surplus lots, picked daily. Tap any lot to bid on the official GSA Auctions site.">
+<style>
+  :root {{ --navy:#0b1f3a; --panel:#10284a; --line:#14305a; --cream:#f7f0de; --gold:#ffc43d; --red:#d63031; --muted:#a0b2cc; }}
+  * {{ box-sizing:border-box; }}
+  body {{ margin:0; background:var(--navy); color:var(--cream); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; }}
+  header {{ padding:28px 20px 8px; max-width:720px; margin:0 auto; }}
+  header h1 {{ margin:0; font-size:26px; letter-spacing:.02em; }}
+  header p {{ margin:6px 0 0; color:var(--muted); }}
+  main {{ max-width:720px; margin:0 auto; padding:12px 16px 40px; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }}
+  .lot {{ background:var(--panel); border-radius:16px; overflow:hidden; }}
+  .lot img {{ display:block; width:100%; max-width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--line); }}
+  .body {{ padding:16px 18px 20px; }}
+  .tags {{ display:flex; gap:8px; flex-wrap:wrap; }}
+  .cat, .new {{ font-size:12px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:99px; }}
+  .cat {{ background:var(--gold); color:var(--navy); }}
+  .new {{ background:var(--red); color:#fff; }}
+  h2 {{ margin:10px 0 12px; font-size:21px; line-height:1.25; color:#fff; }}
+  dl {{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 16px; }}
+  dt {{ font-size:12px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }}
+  dd {{ margin:2px 0 0; font-weight:600; }}
+  dd.bid {{ color:var(--gold); font-size:20px; }}
+  .btn {{ display:block; text-align:center; background:var(--gold); color:var(--navy); font-weight:800;
+          text-decoration:none; padding:14px; border-radius:12px; font-size:17px; }}
+  .btn:active {{ transform:translateY(1px); }}
+  .empty {{ color:var(--muted); text-align:center; padding:40px 0; }}
+  footer {{ max-width:720px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:13px; }}
+  @media (max-width:420px) {{ dl {{ grid-template-columns:1fr 1fr; }} }}
+</style>
+</head>
+<body>
+<header>
+  <h1>{brand}</h1>
+  <p>Government auction lots worth a look. Tap a lot to bid on the official site.</p>
+</header>
+<main>{body}
+</main>
+<footer>
+  <p>{e(cfg["handle"])} is an independent auction discovery service. It is not affiliated with or endorsed by
+  the U.S. government or GSA. All bidding happens on gsaauctions.gov. Bids and closing dates are from when each
+  lot was posted and may have changed.</p>
+</footer>
+</body>
+</html>
+"""
 
 
 # ---------------------------------------------------------------- main
@@ -483,8 +620,11 @@ def main():
         if len(picks) < count and item not in picks:
             picks.append(item)
 
-    out_dir = ROOT / "out" / now.strftime("%Y-%m-%d")
-    manifest = []
+    day = now.strftime("%Y-%m-%d")
+    out_dir = ROOT / "out" / day
+    # The live link-in-bio page lives in docs/ (served by GitHub Pages). Test runs get a preview copy.
+    site_dir = (out_dir / "site-preview") if (args.sample or args.file) else (ROOT / "docs")
+    manifest, site_entries = [], []
     for n, (s, lot) in enumerate(picks, 1):
         slug = re.sub(r"[^a-z0-9]+", "-", nice_title(lot["ItemName"]).lower()).strip("-")[:40]
         folder = out_dir / f"{n:02d}-{slug}"
@@ -496,6 +636,9 @@ def main():
         video = False if args.no_video else make_video(folder / "vertical.png", folder / "short.mp4")
         caps = captions(lot, cfg)
         (folder / "captions.json").write_text(json.dumps(caps, indent=2, ensure_ascii=False))
+        img_name = re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(lot)) + ".jpg"
+        save_thumb(photo, folder / "portrait.png", site_dir / "img" / img_name)
+        site_entries.append(site_entry(lot, day, img_name))
         manifest.append({"lot": lot_id(lot), "score": s, "folder": str(folder.relative_to(ROOT)),
                          "video": bool(video), "listing": lot.get("ItemDescURL", "")})
         posted.add(lot_id(lot))
@@ -504,6 +647,8 @@ def main():
     if manifest:
         (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
         state_file.write_text(json.dumps(sorted(posted), indent=2))
+    build_site(site_dir, site_entries, now, cfg)
+    print(f"link-in-bio page updated: {site_dir / 'index.html'}")
     print(f"{len(manifest)} post(s) written to {out_dir}  ({len(lots)} lots read, {len(ranked)} eligible)")
 
 

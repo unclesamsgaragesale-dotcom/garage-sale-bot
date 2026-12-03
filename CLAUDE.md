@@ -18,6 +18,12 @@ them, and hands those posts to Buffer for publishing.
     the parent folder. Use `--file`, `--today`, `--count` or `--no-video` for other test runs.
   - Any run writes into `out/<date>/` and the state files. Run tests in a scratch copy so
     you don't overwrite a real day's `manifest.json`.
+- `generator.py` also keeps the **link-in-bio page** in `docs/` (`index.html`, `lots.json`,
+  `img/`), served by GitHub Pages from `main` /docs. The page lists recent picks that are still
+  open, each with a button to its gsaauctions.gov listing. Lots drop off once they close, or 14
+  days after posting. Instagram, TikTok and YouTube Shorts don't make caption links clickable, so
+  the captions and images say "link in bio" and the profiles link to this page. Test runs write
+  a copy to `out/<date>/site-preview/` instead of `docs/`.
 - `publish.py` reads today's manifest and creates Buffer posts (YouTube, Instagram, TikTok)
   through Buffer's GraphQL API (`BUFFER_API_KEY`). Buffer fetches the media from this repo's
   public raw GitHub URLs, so the files must be pushed first. Each post is recorded in
@@ -36,7 +42,7 @@ built on this Mac because GSA's photo server refuses cloud servers. The script d
 1. reads the GSA key from a local key file
 2. runs `git pull --rebase`
 3. runs `generator.py`
-4. commits `out/`, `state/` and `fonts/`
+4. commits `out/`, `state/`, `fonts/` and `docs/`
 5. pushes to `main` over SSH with a deploy key
 
 Logs go to `../logs/`.
