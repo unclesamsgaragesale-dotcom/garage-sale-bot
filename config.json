@@ -4,6 +4,8 @@
   "signup_line": "Follow for a new government auction lot every day.",
   "posts_per_day": 3,
   "min_days_before_close": 1,
+  "publish_mode": "live",
+  "spacing_hours": [0.25, 1.25, 2.25],
   "hashtags": [
     "#governmentauction",
     "#surplus",
