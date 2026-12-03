@@ -31,6 +31,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent
 API_URL = "https://api.gsa.gov/assets/gsaauctions/v2/auctions"
+USER_AGENT = "UncleSamsGarageSale/1.0 (+mailto:unclesamsgaragesale@gmail.com)"
 
 # ---------------------------------------------------------------- palette
 NAVY = (11, 31, 58)
@@ -55,6 +56,7 @@ CATEGORIES = [
     ("FURNITURE", 0, ["chair", "desk", "cabinet", "table", "shelving", "furniture"]),
 ]
 DEFAULT_CATEGORY = ("SURPLUS", 10)
+PARTS_WORDS = ["accessor", " parts", " part ", "component", "misc", " tires", " tire ", " kit", " manual", "spare"]
 
 HOOKS = {
     "AIRCRAFT": "The U.S. government is selling an aircraft.",
@@ -135,6 +137,8 @@ def nice_title(raw):
 
 def categorize(name):
     low = " " + str(name).lower() + " "
+    if any(w in low for w in PARTS_WORDS):
+        return DEFAULT_CATEGORY  # parts and accessories are not the vehicle itself
     for label, pts, keys in CATEGORIES:
         if any(k in low for k in keys):
             return label, pts
@@ -208,10 +212,11 @@ def fetch_photo(url):
         return None
     try:
         import requests
-        r = requests.get(url, timeout=30)
+        r = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
         r.raise_for_status()
         return Image.open(io.BytesIO(r.content)).convert("RGB")
-    except Exception:
+    except Exception as e:
+        print(f"   photo failed: {type(e).__name__}: {str(e)[:160]}")
         return None
 
 
