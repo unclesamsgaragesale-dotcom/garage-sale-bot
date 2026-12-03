@@ -48,7 +48,7 @@ CATEGORIES = [
     ("AIRCRAFT", 40, ["aircraft", "airplane", "cessna", "helicopter", "piper", "beechcraft"]),
     ("BOAT", 35, ["boat", "vessel", "outboard", "pontoon", "barge", "skiff"]),
     ("HEAVY EQUIPMENT", 30, ["backhoe", "dump truck", "loader", "excavator", "tractor", "forklift", "dozer",
-                             "caterpillar", "grader", "crane", "generator"]),
+                             "caterpillar", "grader", "crane"]),
     ("VEHICLE", 30, ["ford", "chevrolet", "chevy", "dodge", "ram ", "toyota", "jeep", "truck",
                      "suv", "sedan", "ambulance", "van", "bus", "trailer", "motorcycle", "atv", "utv"]),
     ("LAB GEAR", 15, ["laboratory", "microscope", "centrifuge", "spectrometer", "oscilloscope"]),
@@ -57,6 +57,18 @@ CATEGORIES = [
 ]
 DEFAULT_CATEGORY = ("SURPLUS", 10)
 PARTS_WORDS = ["accessor", " parts", " part ", "component", "misc", " tires", " tire ", " kit", " manual", "spare"]
+
+# Dull industrial lots: they sell, but they make boring posts. Scored down so vehicles,
+# aircraft, boats and odd one-off items win the day's slots.
+DULL_PENALTY = 40
+DULL_PATTERNS = [
+    r"\bgenerators?\b", r"\bgen ?sets?\b", r"\bmotors?\b(?! ?(?:home|coach|cycle|scooter|bike))",
+    r"\bparts?\b", r"\baccessor", r"\bcomponents?\b", r"\bspares?\b", r"\bmisc", r"\bassorted\b",
+    r"\bpallets?\b", r"\bskids?\b", r"\blot of\b", r"\bpumps?\b", r"\bcompressors?\b",
+    r"\btransformers?\b", r"\bswitchgear\b", r"\bbreakers?\b", r"\bvalves?\b", r"\bfittings?\b",
+    r"\bhvac\b", r"\bair handler", r"\bboilers?\b", r"\bchillers?\b", r"\bcables?\b", r"\bwire\b",
+    r"\bscrap\b", r"\bbatter(?:y|ies)\b", r"\bindustrial\b",
+]
 
 HOOKS = {
     "AIRCRAFT": "The U.S. government is selling an aircraft.",
@@ -114,9 +126,32 @@ SMALL = {"of", "and", "with", "or", "in", "for", "on", "to", "x"}
 KEEP = {"SUV", "GSA", "LED", "HP", "ATV", "UTV", "RV", "CAT", "I", "II", "III", "IV", "FT", "LB", "LBS"}
 
 
+# Identifiers that clutter a post title: serial numbers, aircraft tail numbers, VINs, hull IDs.
+ID_PATTERNS = [
+    # labelled ids: "SN:T20608061", "S/N 1234", "SERIAL NO. 55-A", "VIN: 1FT...", "HIN ABC123", "TAIL # N123AB"
+    # The label must be followed by ":", "#" or a space, and the id must contain a digit,
+    # so words like SNOW, SERVER, HINGE or TAILGATE are left alone.
+    r"[,;]?\s*\(?\b(?:S\s*/\s*N|SN|SER(?:IAL)?\.?(?:\s*(?:NO\.?|NUMBER|NUM|#))?|VIN|HIN"
+    r"|TAIL(?:\s*(?:NO\.?|NUMBER|#))?|REG(?:ISTRATION)?\.?(?:\s*(?:NO\.?|#))?)"
+    r"(?:\s*[:#]\s*|\s+)(?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]*\)?",
+    r"[,;]?\s*\(\s*N\d[A-Z0-9]{0,4}\s*\)",                   # tail number in brackets: "(N2638U)"
+    r"[,;]?\s*\b(?=[A-HJ-NPR-Z0-9]*\d)(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])[A-HJ-NPR-Z0-9]{17}\b",  # bare 17-char VIN
+]
+
+
+def strip_ids(raw):
+    """Remove serial numbers, tail numbers and VINs from a listing title."""
+    text = str(raw)
+    for pat in ID_PATTERNS:
+        text = re.sub(pat, "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\(\s*\)", "", text)                     # brackets left empty
+    text = re.sub(r"\s+([,;:])", r"\1", text)
+    return " ".join(text.split()).strip(" ,;:-")
+
+
 def nice_title(raw):
-    """Turn an ALL-CAPS listing title into readable title case."""
-    raw = " ".join(str(raw).split())
+    """Turn an ALL-CAPS listing title into readable title case, minus serials/VINs."""
+    raw = strip_ids(" ".join(str(raw).split()))
     if raw != raw.upper():
         return raw
     words = []
@@ -143,6 +178,11 @@ def categorize(name):
         if any(k in low for k in keys):
             return label, pts
     return DEFAULT_CATEGORY
+
+
+def is_dull(name):
+    low = str(name).lower()
+    return any(re.search(p, low) for p in DULL_PATTERNS)
 
 
 def agency_name(lot):
@@ -193,6 +233,8 @@ def score(lot, now, min_days):
     if days_left < min_days:
         return None  # closes too soon for followers to act
     _, pts = categorize(name)
+    if is_dull(name):
+        pts -= DULL_PENALTY
     pts += min(int(lot.get("BiddersCount") or 0), 25)
     if days_left <= 4:
         pts += 20
