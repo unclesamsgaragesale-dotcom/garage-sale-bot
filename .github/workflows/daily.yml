@@ -1,7 +1,11 @@
-name: Daily posts
+name: Publish posts
+# Posts are built on the home Mac (GSA's photo server refuses cloud servers) and pushed here.
+# This job only hands them to Buffer. Publishing mode comes from config.json unless run by hand.
 on:
-  schedule:
-    - cron: "17 13 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "out/**/manifest.json"
   workflow_dispatch:
     inputs:
       publish:
@@ -12,7 +16,7 @@ on:
 permissions:
   contents: write
 jobs:
-  generate:
+  publish:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -20,37 +24,17 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install tools
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-inter
-          pip install -q pillow requests
-          mkdir -p fonts
-          for f in Inter-Regular Inter-SemiBold Inter-Bold InterDisplay-Black; do
-            src=$(fc-list | grep -m1 "/$f\." | cut -d: -f1)
-            if [ -n "$src" ]; then cp "$src" "fonts/$f.otf"; fi
-          done
-          ls -la fonts
-      - name: Generate posts
-        env:
-          GSA_API_KEY: ${{ secrets.GSA_API_KEY }}
-        run: python generator.py
-      - name: Save results
-        run: |
-          git config user.name "garage-sale-bot"
-          git config user.email "garage-sale-bot@users.noreply.github.com"
-          git add out state
-          git commit -m "Posts for $(date -u +%F)" || echo "nothing to commit"
-          git push
+        run: pip install -q requests
       - name: Send to Buffer
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           PUBLISH_MODE: ${{ inputs.publish }}
-        run: |
-          sleep 20
-          python publish.py
+        run: python publish.py
       - name: Save publishing record
         if: always()
         run: |
+          git config user.name "garage-sale-bot"
+          git config user.email "garage-sale-bot@users.noreply.github.com"
           git add state
           git commit -m "Publishing record $(date -u +%F)" || echo "nothing to commit"
           git push
