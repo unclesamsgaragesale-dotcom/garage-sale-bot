@@ -1,0 +1,38 @@
+[
+  {
+    "lot": "3-1-QSC-I-27-086-008",
+    "posted": "2026-12-03",
+    "title": "Case MW24C Front End Loader",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 7511.0,
+    "bidders": 3,
+    "closes": "2026-12-07T23:59:00",
+    "place": "Fort Duchesne, UT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/383716",
+    "img": "3-1-QSC-I-27-086-008.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-059-047",
+    "posted": "2026-12-03",
+    "title": "2019 Kia Nero",
+    "category": "SURPLUS",
+    "bid": 6505.0,
+    "bidders": 11,
+    "closes": "2026-12-04T23:59:00",
+    "place": "Athens, GA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384527",
+    "img": "1-1-QSC-I-27-059-047.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-059-013",
+    "posted": "2026-12-03",
+    "title": "2019 Ram 1500 Classic Tradesman 4x4 Quad Cab",
+    "category": "VEHICLE",
+    "bid": 4010.0,
+    "bidders": 11,
+    "closes": "2026-12-04T23:59:00",
+    "place": "Waupun, WI",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384494",
+    "img": "1-1-QSC-I-27-059-013.jpg"
+  }
+]

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncle Sam&#x27;s Garage Sale: today's government auction lots</title>
+<meta name="description" content="Interesting federal surplus lots, picked daily. Tap any lot to bid on the official GSA Auctions site.">
+<style>
+  :root { --navy:#0b1f3a; --panel:#10284a; --line:#14305a; --cream:#f7f0de; --gold:#ffc43d; --red:#d63031; --muted:#a0b2cc; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--navy); color:var(--cream); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif; }
+  header { padding:28px 20px 8px; max-width:720px; margin:0 auto; }
+  header h1 { margin:0; font-size:26px; letter-spacing:.02em; }
+  header p { margin:6px 0 0; color:var(--muted); }
+  main { max-width:720px; margin:0 auto; padding:12px 16px 40px; display:grid; grid-template-columns:minmax(0,1fr); gap:18px; }
+  .lot { background:var(--panel); border-radius:16px; overflow:hidden; }
+  .lot img { display:block; width:100%; max-width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; background:var(--line); }
+  .body { padding:16px 18px 20px; }
+  .tags { display:flex; gap:8px; flex-wrap:wrap; }
+  .cat, .new { font-size:12px; font-weight:700; letter-spacing:.06em; padding:4px 10px; border-radius:99px; }
+  .cat { background:var(--gold); color:var(--navy); }
+  .new { background:var(--red); color:#fff; }
+  h2 { margin:10px 0 12px; font-size:21px; line-height:1.25; color:#fff; }
+  dl { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 16px; }
+  dt { font-size:12px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }
+  dd { margin:2px 0 0; font-weight:600; }
+  dd.bid { color:var(--gold); font-size:20px; }
+  .btn { display:block; text-align:center; background:var(--gold); color:var(--navy); font-weight:800;
+          text-decoration:none; padding:14px; border-radius:12px; font-size:17px; }
+  .btn:active { transform:translateY(1px); }
+  .empty { color:var(--muted); text-align:center; padding:40px 0; }
+  footer { max-width:720px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:13px; }
+  @media (max-width:420px) { dl { grid-template-columns:1fr 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Uncle Sam&#x27;s Garage Sale</h1>
+  <p>Government auction lots worth a look. Tap a lot to bid on the official site.</p>
+</header>
+<main>
+  <article class="lot">
+    <a href="https://www.gsaauctions.gov/auctions/preview/383716" rel="noopener" target="_blank"><img src="img/3-1-QSC-I-27-086-008.jpg" alt="Case MW24C Front End Loader" loading="lazy"></a>
+    <div class="body">
+      <div class="tags"><span class="cat">HEAVY EQUIPMENT</span><span class="new">NEW TODAY</span></div>
+      <h2>Case MW24C Front End Loader</h2>
+      <dl>
+        <div><dt>Current bid</dt><dd class="bid">$7,511</dd></div>
+        <div><dt>Closes</dt><dd>Mon, Dec 7</dd></div>
+        <div><dt>Location</dt><dd>Fort Duchesne, UT</dd></div>
+      </dl>
+      <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/383716" rel="noopener" target="_blank">View &amp; bid on gsaauctions.gov &rarr;</a>
+    </div>
+  </article>
+  <article class="lot">
+    <a href="https://www.gsaauctions.gov/auctions/preview/384527" rel="noopener" target="_blank"><img src="img/1-1-QSC-I-27-059-047.jpg" alt="2019 Kia Nero" loading="lazy"></a>
+    <div class="body">
+      <div class="tags"><span class="cat">SURPLUS</span><span class="new">NEW TODAY</span></div>
+      <h2>2019 Kia Nero</h2>
+      <dl>
+        <div><dt>Current bid</dt><dd class="bid">$6,505</dd></div>
+        <div><dt>Closes</dt><dd>Fri, Dec 4</dd></div>
+        <div><dt>Location</dt><dd>Athens, GA</dd></div>
+      </dl>
+      <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/384527" rel="noopener" target="_blank">View &amp; bid on gsaauctions.gov &rarr;</a>
+    </div>
+  </article>
+  <article class="lot">
+    <a href="https://www.gsaauctions.gov/auctions/preview/384494" rel="noopener" target="_blank"><img src="img/1-1-QSC-I-27-059-013.jpg" alt="2019 Ram 1500 Classic Tradesman 4x4 Quad Cab" loading="lazy"></a>
+    <div class="body">
+      <div class="tags"><span class="cat">VEHICLE</span><span class="new">NEW TODAY</span></div>
+      <h2>2019 Ram 1500 Classic Tradesman 4x4 Quad Cab</h2>
+      <dl>
+        <div><dt>Current bid</dt><dd class="bid">$4,010</dd></div>
+        <div><dt>Closes</dt><dd>Fri, Dec 4</dd></div>
+        <div><dt>Location</dt><dd>Waupun, WI</dd></div>
+      </dl>
+      <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/384494" rel="noopener" target="_blank">View &amp; bid on gsaauctions.gov &rarr;</a>
+    </div>
+  </article>
+</main>
+<footer>
+  <p>@unclesamsgaragesale is an independent auction discovery service. It is not affiliated with or endorsed by
+  the U.S. government or GSA. All bidding happens on gsaauctions.gov. Bids and closing dates are from when each
+  lot was posted and may have changed.</p>
+</footer>
+</body>
+</html>
