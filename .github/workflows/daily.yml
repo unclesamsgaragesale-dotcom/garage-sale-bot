@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: "17 13 * * *"
   workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publishing mode for this run"
+        type: choice
+        default: "off"
+        options: ["off", "test", "live"]
 permissions:
   contents: write
 jobs:
@@ -34,4 +40,17 @@ jobs:
           git config user.email "garage-sale-bot@users.noreply.github.com"
           git add out state
           git commit -m "Posts for $(date -u +%F)" || echo "nothing to commit"
+          git push
+      - name: Send to Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          PUBLISH_MODE: ${{ inputs.publish }}
+        run: |
+          sleep 20
+          python publish.py
+      - name: Save publishing record
+        if: always()
+        run: |
+          git add state
+          git commit -m "Publishing record $(date -u +%F)" || echo "nothing to commit"
           git push
