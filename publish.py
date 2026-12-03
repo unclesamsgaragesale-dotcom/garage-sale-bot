@@ -99,13 +99,14 @@ def main():
         posts = posts[:1]
 
     now = datetime.now(timezone.utc)
+    spacing = cfg.get("spacing_hours") or SPACING_HOURS
     failures = 0
     for n, post in enumerate(posts):
         if not post.get("video"):
             print(f"skip {post['lot']}: no video file")
             continue
         caps = json.loads((ROOT / post["folder"] / "captions.json").read_text())
-        due = now + timedelta(hours=SPACING_HOURS[min(n, len(SPACING_HOURS) - 1)])
+        due = now + timedelta(hours=spacing[min(n, len(spacing) - 1)])
         for ch in channels:
             tag = f"{post['lot']}@{ch['service'].lower()}"
             if tag in done:
