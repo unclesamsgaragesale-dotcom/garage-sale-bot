@@ -374,8 +374,9 @@ def captions(lot, cfg):
     close_line = f"Closes: {end.strftime('%a, %b %-d')}" if end else "Closing date: see listing"
     find = f"Find it at gsaauctions.gov: sale {lot.get('SaleNo')}, lot {lot.get('LotNo')}."
     url = lot.get("ItemDescURL") or "https://www.gsaauctions.gov"
-    legal = ("Not affiliated with GSA. Bids and details change, and items are sold as is. "
-             "Check the official listing before bidding.")
+    legal = ("Uncle Sam's Garage Sale is an independent auction discovery service and is not affiliated "
+             "with or endorsed by the U.S. government. All bidding and purchases take place through the "
+             "official government auction websites. Prices and availability are subject to change.")
     hook = HOOKS[cat]
     tags = " ".join(cfg["hashtags"])
 
