@@ -1,0 +1,57 @@
+# Uncle Sam's Garage Sale bot
+
+Picks interesting federal surplus lots from GSA Auctions each day, makes social posts for
+them, and hands those posts to Buffer for publishing.
+
+## Files
+
+- `generator.py` pulls lots from the GSA Auctions API (needs `GSA_API_KEY`) and scores them.
+  Vehicles, aircraft, boats and unusual items score high. Dull industrial lots like generators,
+  motors, parts and pallets lose points. It picks `posts_per_day` lots, one per category first,
+  and skips lots that are already in `state/posted.json`. For each pick it writes
+  `out/YYYY-MM-DD/NN-slug/` with
+  `portrait.png` (1080x1350), `vertical.png` (1080x1920), `short.mp4` (silent, needs ffmpeg)
+  and `captions.json` (one caption per platform). It also writes `out/YYYY-MM-DD/manifest.json`.
+  Titles go through `nice_title()`, which strips serial numbers, tail numbers and VINs.
+  It only creates files; it never publishes.
+  - `--sample` reads `sample_data/sample_lots.json`, which is not in this repo; a copy is in
+    the parent folder. Use `--file`, `--today`, `--count` or `--no-video` for other test runs.
+  - Any run writes into `out/<date>/` and the state files. Run tests in a scratch copy so
+    you don't overwrite a real day's `manifest.json`.
+- `publish.py` reads today's manifest and creates Buffer posts (YouTube, Instagram, TikTok)
+  through Buffer's GraphQL API (`BUFFER_API_KEY`). Buffer fetches the media from this repo's
+  public raw GitHub URLs, so the files must be pushed first. Each post is recorded in
+  `state/published.json` so it is not sent twice.
+- `.github/workflows/daily.yml` runs `publish.py` on GitHub Actions whenever an
+  `out/**/manifest.json` change is pushed to `main`, or when someone runs it by hand. It then
+  commits `state/` back to the repo.
+- `config.json` holds the brand, handle, hashtags, `posts_per_day` and `min_days_before_close`.
+
+## Daily run
+
+`../run-daily.sh` (in the parent folder, outside this repo) is started by launchd every
+day at 8:02 AM (`~/Library/LaunchAgents/com.unclesamsgaragesale.daily.plist`). The posts are
+built on this Mac because GSA's photo server refuses cloud servers. The script does these steps:
+
+1. reads the GSA key from a local key file
+2. runs `git pull --rebase`
+3. runs `generator.py`
+4. commits `out/`, `state/` and `fonts/`
+5. pushes to `main` over SSH with a deploy key
+
+Logs go to `../logs/`.
+
+The push includes any local commits that haven't been pushed yet, and the push also starts
+the publish workflow. Don't leave unfinished commits on `main`.
+
+## Rules
+
+- **Publishing stays off** until `config.json` has `"publish_mode": "live"`. When the key is
+  missing, the mode is `off`. Don't add or change `publish_mode`, and don't set `PUBLISH_MODE`,
+  unless the user asks for it. `test` sends one private YouTube post only.
+- **Never print, log or commit API keys or secrets.** That covers the GSA key, the Buffer key and
+  the deploy key. Keys live in local files outside the repo and in GitHub secrets. Don't cat
+  them, echo them or copy them into the repo.
+- **Never disguise the app's User-Agent.** `USER_AGENT` in `generator.py` identifies the bot
+  honestly. Don't swap it for a browser string or anything else to get past a server that
+  refuses the request.
