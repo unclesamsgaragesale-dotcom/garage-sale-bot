@@ -608,6 +608,23 @@ def more_html(more, now, e):
   </section>"""
 
 
+def signup_html(cfg, e):
+    """Email signup box. Shown only once config.json has newsletter_form (a Beehiiv subscribe form ID)."""
+    form_id = str(cfg.get("newsletter_form") or "").strip().lower()
+    if not re.fullmatch(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", form_id):
+        return ""
+    return f"""
+  <section class="signup" id="signup">
+    <div class="signup-text">
+      <h2>Get the best lots by email</h2>
+      <p>The best government auction finds, free in your inbox. Unsubscribe anytime.</p>
+    </div>
+    <div class="signup-form">
+      <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{form_id}"></script>
+    </div>
+  </section>"""
+
+
 def site_html(entries, now, cfg, more=()):
     from html import escape as e
     more = list(more)
@@ -723,6 +740,12 @@ def site_html(entries, now, cfg, more=()):
   .btn:active {{ transform:translateY(3px); box-shadow:0 1px 0 #c9922a; }}
   .empty {{ color:var(--muted); text-align:center; padding:40px 0; }}
   .more {{ margin-top:44px; }}
+  .signup {{ margin-top:40px; padding:22px 20px; border-radius:var(--radius); border:1px solid var(--gold);
+             background:linear-gradient(135deg, rgba(255,196,61,.14), rgba(224,59,60,.10)); display:grid; gap:12px; }}
+  @media (min-width:760px) {{ .signup {{ grid-template-columns:1fr 1fr; align-items:center; }} }}
+  .signup h2 {{ margin:0; font:900 24px/1.1 "Display",-apple-system,sans-serif; color:#fff; }}
+  .signup p {{ margin:6px 0 0; color:var(--muted); font-size:14px; }}
+  .signup-form {{ min-height:48px; }}
   .chips {{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; margin-bottom:6px; scrollbar-width:none; }}
   .chips::-webkit-scrollbar {{ display:none; }}
   .chip {{ flex:none; border:1px solid var(--line); background:var(--navy2); color:var(--cream); font:600 13px/1 -apple-system,sans-serif;
@@ -767,7 +790,7 @@ def site_html(entries, now, cfg, more=()):
     <div class="sechead"><h2>Today's picks</h2><p>Tap a lot to see photos and bid on the official GSA site.</p></div>
     <div class="grid">{picks}
     </div>
-  </section>{more_html(more, now, e)}
+  </section>{signup_html(cfg, e)}{more_html(more, now, e)}
   <footer>
     <div class="social">{social_links}</div>
     <p>{brand} is an independent auction discovery service. It is not affiliated with or endorsed by the
