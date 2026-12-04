@@ -746,6 +746,9 @@ def site_html(entries, now, cfg, more=()):
   .signup h2 {{ margin:0; font:900 24px/1.1 "Display",-apple-system,sans-serif; color:#fff; }}
   .signup p {{ margin:6px 0 0; color:var(--muted); font-size:14px; }}
   .signup-form {{ min-height:48px; }}
+  /* Beehiiv hides its form for someone who already signed up; say so instead of an empty box */
+  .signup-form:has(script[data-bhv-suppressed])::after {{ content:"You're on the list. Thanks for signing up!";
+    display:block; padding:14px 0; color:var(--gold); font-weight:700; }}
   .chips {{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; margin-bottom:6px; scrollbar-width:none; }}
   .chips::-webkit-scrollbar {{ display:none; }}
   .chip {{ flex:none; border:1px solid var(--line); background:var(--navy2); color:var(--cream); font:600 13px/1 -apple-system,sans-serif;
