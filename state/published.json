@@ -29,6 +29,21 @@
     "due": "2026-12-04T01:11:36.000Z",
     "mode": "live"
   },
+  "3-1-QSC-I-27-083-028@instagram": {
+    "buffer_post": "6b12b9f3b8335b08b4ff6f57",
+    "due": "2026-12-04T13:17:41.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-083-028@tiktok": {
+    "buffer_post": "6b12b9f260279ccfc29d5241",
+    "due": "2026-12-04T13:17:41.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-083-028@youtube": {
+    "buffer_post": "6b12b9f39968a0dd86947040",
+    "due": "2026-12-04T13:17:41.000Z",
+    "mode": "live"
+  },
   "3-1-QSC-I-27-086-008@instagram": {
     "buffer_post": "6b11f3a7961042fe33afd3d4",
     "due": "2026-12-04T00:11:36.000Z",
@@ -42,6 +57,36 @@
   "3-1-QSC-I-27-086-008@youtube": {
     "buffer_post": "6b11f3a777154279a91d74a8",
     "due": "2026-12-04T00:11:36.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-095-016@instagram": {
+    "buffer_post": "6b12b9f69968a0dd86947243",
+    "due": "2026-12-04T18:02:41.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-095-016@tiktok": {
+    "buffer_post": "6b12b9f49968a0dd8694714f",
+    "due": "2026-12-04T18:02:41.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-095-016@youtube": {
+    "buffer_post": "6b12b9f589e9db00187d401e",
+    "due": "2026-12-04T18:02:41.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-062-021@instagram": {
+    "buffer_post": "6b12b9f752f78f3bb21f6f30",
+    "due": "2026-12-04T23:02:41.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-062-021@tiktok": {
+    "buffer_post": "6b12b9f6b8335b08b4ff7197",
+    "due": "2026-12-04T23:02:41.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-062-021@youtube": {
+    "buffer_post": "6b12b9f79968a0dd86947359",
+    "due": "2026-12-04T23:02:41.000Z",
     "mode": "live"
   }
 }
