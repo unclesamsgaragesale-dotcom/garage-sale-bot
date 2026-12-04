@@ -1,6 +1,8 @@
 {
   "brand": "UNCLE SAM'S GARAGE SALE",
   "handle": "@unclesamsgaragesale",
+  "site_url": "https://unclesamsgaragesale.com",
+  "youtube_url": "https://www.youtube.com/channel/UCOuhfvN817-79XnBnXMH4bQ",
   "signup_line": "New government auction finds every day. More open lots at the link in bio.",
   "posts_per_day": 3,
   "min_days_before_close": 1,

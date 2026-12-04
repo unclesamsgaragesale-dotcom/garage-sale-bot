@@ -32,7 +32,8 @@ them, and hands those posts to Buffer for publishing.
 - `.github/workflows/daily.yml` runs `publish.py` on GitHub Actions whenever an
   `out/**/manifest.json` change is pushed to `main`, or when someone runs it by hand. It then
   commits `state/` back to the repo.
-- `config.json` holds the brand, handle, hashtags, `posts_per_day` and `min_days_before_close`.
+- `config.json` holds the brand, handle, `site_url`, `youtube_url`, hashtags, `posts_per_day` and
+  `min_days_before_close`. The page's logo, fonts and icons are static files in `docs/assets/`.
 
 ## Daily run
 
