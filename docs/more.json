@@ -9,7 +9,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Athens, GA",
     "url": "https://www.gsaauctions.gov/auctions/preview/384486",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-005.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059005.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-014",
@@ -21,7 +22,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Perkinston, MS",
     "url": "https://www.gsaauctions.gov/auctions/preview/384495",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-014.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059014.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-015",
@@ -33,7 +35,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Perkinston, MS",
     "url": "https://www.gsaauctions.gov/auctions/preview/384496",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-015.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059015.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-025",
@@ -45,7 +48,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Asheville, NC",
     "url": "https://www.gsaauctions.gov/auctions/preview/384506",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-025.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059025.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-026",
@@ -57,7 +61,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Whiteville, NC",
     "url": "https://www.gsaauctions.gov/auctions/preview/384507",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-026.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059026.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-040",
@@ -69,7 +74,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "University Park, PA",
     "url": "https://www.gsaauctions.gov/auctions/preview/384520",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-040.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059040.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-041",
@@ -81,7 +87,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Asheville, NC",
     "url": "https://www.gsaauctions.gov/auctions/preview/384521",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-041.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059041.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-044",
@@ -93,7 +100,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Asheville, NC",
     "url": "https://www.gsaauctions.gov/auctions/preview/384524",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-044.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059044.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-048",
@@ -105,7 +113,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Gaylord, MI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384528",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-048.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059048.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-049",
@@ -117,7 +126,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Rhinelander, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384529",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-049.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059049.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-050",
@@ -129,7 +139,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Waupun, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384530",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-050.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059050.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-053",
@@ -141,7 +152,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Rhinelander, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384533",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-053.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059053.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-059",
@@ -153,7 +165,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Park Falls, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384539",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-059.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059059.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-060",
@@ -165,7 +178,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Park Falls, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384540",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-060.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059060.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-061",
@@ -177,7 +191,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Park Falls, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384541",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-061.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059061.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-062",
@@ -189,7 +204,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Park Falls, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384542",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-062.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059062.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-063",
@@ -201,7 +217,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Park Falls, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384543",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-063.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059063.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-059-064",
@@ -213,7 +230,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Park Falls, WI",
     "url": "https://www.gsaauctions.gov/auctions/preview/384544",
-    "img": null
+    "img": "more/1-1-QSC-I-27-059-064.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27059064.jpg"
   },
   {
     "lot": "2-1-QSC-I-27-076-004",
@@ -225,7 +243,8 @@
     "closes": "2026-12-04T00:00:00",
     "place": "Harrisburg, PA",
     "url": "https://www.gsaauctions.gov/auctions/preview/384463",
-    "img": null
+    "img": "more/2-1-QSC-I-27-076-004.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27076004.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-082-023",
@@ -237,7 +256,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Austin, TX",
     "url": "https://www.gsaauctions.gov/auctions/preview/384560",
-    "img": null
+    "img": "more/3-1-QSC-I-27-082-023.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27082023.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-082-030",
@@ -249,7 +269,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Austin, TX",
     "url": "https://www.gsaauctions.gov/auctions/preview/384562",
-    "img": null
+    "img": "more/3-1-QSC-I-27-082-030.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27082030.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-082-064",
@@ -261,7 +282,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Austin, TX",
     "url": "https://www.gsaauctions.gov/auctions/preview/384579",
-    "img": null
+    "img": "more/3-1-QSC-I-27-082-064.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27082064.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-082-086",
@@ -273,7 +295,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Provo, UT",
     "url": "https://www.gsaauctions.gov/auctions/preview/384768",
-    "img": null
+    "img": "more/3-1-QSC-I-27-082-086.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27082086.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-083-025",
@@ -285,7 +308,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Fort Smith, AR",
     "url": "https://www.gsaauctions.gov/auctions/preview/384602",
-    "img": null
+    "img": "more/3-1-QSC-I-27-083-025.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083025.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-083-027",
@@ -297,7 +321,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Fort Smith, AR",
     "url": "https://www.gsaauctions.gov/auctions/preview/384604",
-    "img": null
+    "img": "more/3-1-QSC-I-27-083-027.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083027.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-083-028",
@@ -309,7 +334,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Fort Smith, AR",
     "url": "https://www.gsaauctions.gov/auctions/preview/384605",
-    "img": null
+    "img": "more/3-1-QSC-I-27-083-028.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083028.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-083-039",
@@ -321,7 +347,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Des Moines, IA",
     "url": "https://www.gsaauctions.gov/auctions/preview/384878",
-    "img": null
+    "img": "more/3-1-QSC-I-27-083-039.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083039.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-086-017",
@@ -333,7 +360,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Fort Duchesne, UT",
     "url": "https://www.gsaauctions.gov/auctions/preview/383731",
-    "img": null
+    "img": "more/3-1-QSC-I-27-086-017.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27086017.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-095-005",
@@ -345,7 +373,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Mammoth Hot Springs, WY",
     "url": "https://www.gsaauctions.gov/auctions/preview/384883",
-    "img": null
+    "img": "more/3-1-QSC-I-27-095-005.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27095005.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-095-016",
@@ -357,7 +386,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Brownsville, TX",
     "url": "https://www.gsaauctions.gov/auctions/preview/384894",
-    "img": null
+    "img": "more/3-1-QSC-I-27-095-016.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27095016.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-100-010",
@@ -369,7 +399,8 @@
     "closes": "2026-12-07T00:00:00",
     "place": "Columbia, MO",
     "url": "https://www.gsaauctions.gov/auctions/preview/384686",
-    "img": null
+    "img": "more/3-1-QSC-I-27-100-010.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27100010.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-062-021",
@@ -381,7 +412,8 @@
     "closes": "2026-12-08T00:00:00",
     "place": "Sonoma, CA",
     "url": "https://www.gsaauctions.gov/auctions/preview/383936",
-    "img": null
+    "img": "more/4-1-QSC-I-27-062-021.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27062021.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-062-027",
@@ -393,7 +425,8 @@
     "closes": "2026-12-08T00:00:00",
     "place": "Tucson, AZ",
     "url": "https://www.gsaauctions.gov/auctions/preview/383942",
-    "img": null
+    "img": "more/4-1-QSC-I-27-062-027.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27062027.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-087-001",
@@ -405,7 +438,8 @@
     "closes": "2026-12-08T00:00:00",
     "place": "Fort Worth, TX",
     "url": "https://www.gsaauctions.gov/auctions/preview/383916",
-    "img": null
+    "img": "more/4-1-QSC-I-27-087-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27087001.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-104-009",
@@ -417,7 +451,8 @@
     "closes": "2026-12-08T00:00:00",
     "place": "Caldwell, ID",
     "url": "https://www.gsaauctions.gov/auctions/preview/384977",
-    "img": null
+    "img": "more/4-1-QSC-I-27-104-009.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27104009.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-104-010",
@@ -429,7 +464,8 @@
     "closes": "2026-12-08T00:00:00",
     "place": "Caldwell, ID",
     "url": "https://www.gsaauctions.gov/auctions/preview/384978",
-    "img": null
+    "img": "more/4-1-QSC-I-27-104-010.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27104010.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-104-011",
@@ -441,7 +477,8 @@
     "closes": "2026-12-08T00:00:00",
     "place": "Caldwell, ID",
     "url": "https://www.gsaauctions.gov/auctions/preview/384979",
-    "img": null
+    "img": "more/4-1-QSC-I-27-104-011.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27104011.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-068-044",
@@ -453,7 +490,8 @@
     "closes": "2026-12-09T00:00:00",
     "place": "Bayamon, PR",
     "url": "https://www.gsaauctions.gov/auctions/preview/384130",
-    "img": null
+    "img": "more/1-1-QSC-I-27-068-044.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27068044.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-106-002",
@@ -465,7 +503,8 @@
     "closes": "2026-12-09T00:00:00",
     "place": "Saint Ignatius, MT",
     "url": "https://www.gsaauctions.gov/auctions/preview/385127",
-    "img": null
+    "img": "more/3-1-QSC-I-27-106-002.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106002.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-106-030",
@@ -477,6 +516,7 @@
     "closes": "2026-12-09T00:00:00",
     "place": "Houston, TX",
     "url": "https://www.gsaauctions.gov/auctions/preview/385149",
-    "img": null
+    "img": "more/3-1-QSC-I-27-106-030.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106030.jpg"
   }
 ]

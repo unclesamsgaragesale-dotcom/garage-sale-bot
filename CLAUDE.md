@@ -19,7 +19,7 @@ them, and hands those posts to Buffer for publishing.
   - Any run writes into `out/<date>/` and the state files. Run tests in a scratch copy so
     you don't overwrite a real day's `manifest.json`.
 - `generator.py` also keeps the **link-in-bio page** in `docs/` (`index.html`, `lots.json`,
-  `img/`), served by GitHub Pages from `main` /docs at https://unclesamsgaragesale.com (domain at Porkbun;
+  `img/`, `more.json`, `img/more/` thumbnails), served by GitHub Pages from `main` /docs at https://unclesamsgaragesale.com (domain at Porkbun;
   root ALIAS and `www` CNAME point to unclesamsgaragesale-dotcom.github.io). Keep `docs/CNAME`. The page lists recent picks that are still
   open, each with a button to its gsaauctions.gov listing. Lots drop off once they close, or 14
   days after posting. Instagram, TikTok and YouTube Shorts don't make caption links clickable, so

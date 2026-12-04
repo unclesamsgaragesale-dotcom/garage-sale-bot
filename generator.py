@@ -493,6 +493,7 @@ def site_entry(lot, day, img_name):
         "place": ", ".join(p for p in [str(lot.get("PropertyCity") or "").title(),
                                        str(lot.get("PropertyState") or "").upper()] if p),
         "url": safe_url(lot.get("ItemDescURL")), "img": img_name,
+        "photo_url": lot.get("ImageURL") or "",
     }
 
 
@@ -503,6 +504,25 @@ def save_thumb(photo, portrait_path, dest):
     img = ImageOps.fit(photo, (720, 480), Image.LANCZOS)
     dest.parent.mkdir(parents=True, exist_ok=True)
     img.save(dest, "JPEG", quality=80, optimize=True)
+
+
+def add_more_thumbs(more, site_dir):
+    """Fetch each extra lot's photo once and keep a tiny thumbnail (about 6 KB) for the list."""
+    from concurrent.futures import ThreadPoolExecutor
+    thumbs = site_dir / "img" / "more"
+    thumbs.mkdir(parents=True, exist_ok=True)
+
+    def one(m):
+        name = re.sub(r"[^A-Za-z0-9-]+", "-", m["lot"]) + ".jpg"
+        dest = thumbs / name
+        if not dest.exists():
+            photo = fetch_photo(m.get("photo_url"))
+            if photo is None:
+                return m
+            ImageOps.fit(photo, (192, 144), Image.LANCZOS).save(dest, "JPEG", quality=70, optimize=True)
+        return {**m, "img": "more/" + name}
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return list(pool.map(one, more))
 
 
 def build_site(site_dir, new_entries, now, cfg, more=None):
@@ -531,9 +551,9 @@ def build_site(site_dir, new_entries, now, cfg, more=None):
     more.sort(key=lambda m: (m.get("closes") or "9999", m["lot"]))
     more_file.write_text(json.dumps(more, indent=2))
 
-    keep = {e["img"] for e in entries}                  # remove photos of lots no longer listed
-    for f in (site_dir / "img").glob("*.jpg"):
-        if f.name not in keep:
+    keep = {e["img"] for e in entries} | {m["img"] for m in more if m.get("img")}
+    for f in (site_dir / "img").rglob("*.jpg"):         # remove photos of lots no longer listed
+        if f.relative_to(site_dir / "img").as_posix() not in keep:
             f.unlink()
 
     (site_dir / ".nojekyll").write_text("")
@@ -564,8 +584,11 @@ def more_html(more, now, e):
         bid = f"${m['bid']:,.0f}" if m["bid"] else "No bids"
         meta = " · ".join(p for p in [left, m["place"]] if p)
         m = {**m, "category": categorize(m["title"])[0]}
+        thumb = (f'<img class="thumb" src="img/{e(m["img"])}" alt="" width="96" height="72" loading="lazy">'
+                 if m.get("img") else f'<span class="thumb none">{e(m["category"][:1])}</span>')
         rows.append(f"""
       <a class="row" data-cat="{e(m['category'])}" href="{e(m['url'])}" rel="noopener" target="_blank">
+        {thumb}
         <span class="rmain">
           <span class="rcat">{e(m['category'])}</span>
           <span class="rtitle">{e(m['title'])}</span>
@@ -708,10 +731,12 @@ def site_html(entries, now, cfg, more=()):
   .rows {{ display:grid; gap:8px; }}
   @media (min-width:760px) {{ .rows {{ grid-template-columns:1fr 1fr; }} }}
   .row {{ display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--navy2);
-          border:1px solid var(--line); border-radius:14px; padding:12px 14px; text-decoration:none; transition:border-color .15s, background .15s; }}
+          border:1px solid var(--line); border-radius:14px; padding:10px 14px 10px 10px; text-decoration:none; transition:border-color .15s, background .15s; }}
   .row:hover {{ border-color:var(--gold); background:var(--panel); }}
   .row[hidden] {{ display:none; }}
-  .rmain {{ display:grid; gap:2px; min-width:0; }}
+  .rmain {{ display:grid; gap:2px; min-width:0; flex:1; }}
+  .thumb {{ flex:none; width:96px; height:72px; border-radius:10px; object-fit:cover; background:var(--line); }}
+  .thumb.none {{ display:grid; place-items:center; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
   .rcat {{ font:700 10px/1.2 "InterB",-apple-system,sans-serif; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; }}
   .rtitle {{ font-weight:700; color:#fff; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }}
   .rmeta {{ font-size:13px; color:var(--muted); }}
@@ -829,6 +854,8 @@ def main():
         (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
         state_file.write_text(json.dumps(sorted(posted), indent=2))
     more = pick_more(ranked, {lot_id(l) for _, l in picks}, day)
+    if not (args.sample or args.file):
+        more = add_more_thumbs(more, site_dir)
     build_site(site_dir, site_entries, now, cfg, more)
     print(f"link-in-bio page updated: {site_dir / 'index.html'}")
     print(f"{len(manifest)} post(s) written to {out_dir}  ({len(lots)} lots read, {len(ranked)} eligible)")
