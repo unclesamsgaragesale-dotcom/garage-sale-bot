@@ -1,7 +1,7 @@
 {
   "brand": "UNCLE SAM'S GARAGE SALE",
   "handle": "@unclesamsgaragesale",
-  "signup_line": "Follow for a new government auction lot every day.",
+  "signup_line": "New government auction finds every day. More open lots at the link in bio.",
   "posts_per_day": 3,
   "min_days_before_close": 1,
   "publish_mode": "live",

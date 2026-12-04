@@ -49,8 +49,11 @@ CATEGORIES = [
     ("BOAT", 35, ["boat", "vessel", "outboard", "pontoon", "barge", "skiff"]),
     ("HEAVY EQUIPMENT", 30, ["backhoe", "dump truck", "loader", "excavator", "tractor", "forklift", "dozer",
                              "caterpillar", "grader", "crane"]),
-    ("VEHICLE", 30, ["ford", "chevrolet", "chevy", "dodge", "ram ", "toyota", "jeep", "truck",
+    ("VEHICLE", 30, ["ford", "chevrolet", "chevy", "dodge", "ram ", "toyota", "jeep", "truck", "kia ",
+                     "honda", "nissan", "hyundai", "subaru", "gmc", "mazda", "volkswagen", "tesla",
                      "suv", "sedan", "ambulance", "van", "bus", "trailer", "motorcycle", "atv", "utv"]),
+    ("POWERSPORTS", 30, ["snowmobile", "ski doo", "ski-doo", "skandic", "polaris", "arctic cat", "golf cart",
+                         "club car", "jet ski", "waverunner", "dirt bike"]),
     ("LAB GEAR", 15, ["laboratory", "microscope", "centrifuge", "spectrometer", "oscilloscope"]),
     ("ELECTRONICS", 12, ["laptop", "computer", "monitor", "server", "printer", "camera", "radio"]),
     ("FURNITURE", 0, ["chair", "desk", "cabinet", "table", "shelving", "furniture"]),
@@ -67,7 +70,7 @@ DULL_PATTERNS = [
     r"\bpallets?\b", r"\bskids?\b", r"\blot of\b", r"\bpumps?\b", r"\bcompressors?\b",
     r"\btransformers?\b", r"\bswitchgear\b", r"\bbreakers?\b", r"\bvalves?\b", r"\bfittings?\b",
     r"\bhvac\b", r"\bair handler", r"\bboilers?\b", r"\bchillers?\b", r"\bcables?\b", r"\bwire\b",
-    r"\bscrap\b", r"\bbatter(?:y|ies)\b", r"\bindustrial\b",
+    r"\bscrap\b", r"\bbuckets?\b", r"\battachments?\b", r"\bbatter(?:y|ies)\b", r"\bindustrial\b",
 ]
 
 HOOKS = {
@@ -75,6 +78,7 @@ HOOKS = {
     "BOAT": "The U.S. government is selling a boat.",
     "HEAVY EQUIPMENT": "Uncle Sam is clearing out the equipment yard.",
     "VEHICLE": "The U.S. government is selling this vehicle.",
+    "POWERSPORTS": "The U.S. government is selling this ride.",
     "LAB GEAR": "A federal lab is clearing out its shelves.",
     "ELECTRONICS": "Federal surplus electronics, open for bids.",
     "FURNITURE": "Federal office surplus, open for bids.",
@@ -453,6 +457,25 @@ def captions(lot, cfg):
 
 # ---------------------------------------------------------------- link-in-bio page
 SITE_KEEP_DAYS = 14          # drop a lot from the page this long after it was posted, even if still open
+MORE_COUNT = 40              # extra open lots listed under "More lots closing soon"
+MORE_PER_CATEGORY = 12       # so the list is not all pickup trucks
+
+
+def pick_more(ranked, exclude, day):
+    """Best-scoring open lots that were not posted, skipping dull industrial ones."""
+    more, per_cat = [], {}
+    for _, lot in ranked:
+        name = lot.get("ItemName", "")
+        if lot_id(lot) in exclude or is_dull(name):
+            continue
+        cat = categorize(name)[0]
+        if per_cat.get(cat, 0) >= MORE_PER_CATEGORY:
+            continue
+        per_cat[cat] = per_cat.get(cat, 0) + 1
+        more.append(site_entry(lot, day, None))
+        if len(more) >= MORE_COUNT:
+            break
+    return more
 
 
 def safe_url(url):
@@ -482,8 +505,9 @@ def save_thumb(photo, portrait_path, dest):
     img.save(dest, "JPEG", quality=80, optimize=True)
 
 
-def build_site(site_dir, new_entries, now, cfg):
-    """Keep a rolling list of recent picks that are still open and write index.html."""
+def build_site(site_dir, new_entries, now, cfg, more=None):
+    """Keep a rolling list of recent picks that are still open and write index.html.
+    `more` is today's list of other good open lots; None keeps the last saved list."""
     data_file = site_dir / "lots.json"
     entries = json.loads(data_file.read_text()) if data_file.exists() else []
     new_ids = {e["lot"] for e in new_entries}
@@ -498,16 +522,64 @@ def build_site(site_dir, new_entries, now, cfg):
     data_file.parent.mkdir(parents=True, exist_ok=True)
     data_file.write_text(json.dumps(entries, indent=2))
 
+    more_file = site_dir / "more.json"
+    if more is None:
+        more = json.loads(more_file.read_text()) if more_file.exists() else []
+    shown = {e["lot"] for e in entries}
+    # the feed often gives a date only, so keep a lot through its whole closing day
+    more = [m for m in more if m["lot"] not in shown and (parse_date(m.get("closes")) or now).date() >= now.date()]
+    more.sort(key=lambda m: (m.get("closes") or "9999", m["lot"]))
+    more_file.write_text(json.dumps(more, indent=2))
+
     keep = {e["img"] for e in entries}                  # remove photos of lots no longer listed
     for f in (site_dir / "img").glob("*.jpg"):
         if f.name not in keep:
             f.unlink()
 
     (site_dir / ".nojekyll").write_text("")
-    (site_dir / "index.html").write_text(site_html(entries, now, cfg))
+    (site_dir / "index.html").write_text(site_html(entries, now, cfg, more))
 
 
-def site_html(entries, now, cfg):
+def more_html(more, e):
+    if not more:
+        return ""
+    cats = sorted({m["category"] for m in more})
+    chips = ['<button class="chip on" data-cat="">All</button>'] + [
+        f'<button class="chip" data-cat="{e(c)}">{e(c.title())}</button>' for c in cats]
+    rows = []
+    for m in more:
+        end = parse_date(m.get("closes"))
+        bits = [f"${m['bid']:,.0f} bid" if m["bid"] else "No bids yet",
+                "closes " + (end.strftime("%a %b %-d") if end else "see listing")]
+        if m["place"]:
+            bits.append(m["place"])
+        rows.append(f"""
+    <a class="row" data-cat="{e(m['category'])}" href="{e(m['url'])}" rel="noopener" target="_blank">
+      <span class="rcat">{e(m['category'])}</span>
+      <span class="rtitle">{e(m['title'])}</span>
+      <span class="rmeta">{e(' · '.join(bits))}</span>
+    </a>""")
+    return f"""
+  <section class="more">
+    <h3>More lots closing soon</h3>
+    <p class="sub">Not today's pick? Here are {len(more)} more open lots. Tap one to see it on gsaauctions.gov.</p>
+    <div class="chips">{''.join(chips)}</div>
+    <div class="rows">{''.join(rows)}
+    </div>
+  </section>
+<script>
+  document.querySelectorAll('.chip').forEach(function (b) {{
+    b.addEventListener('click', function () {{
+      document.querySelectorAll('.chip').forEach(function (x) {{ x.classList.toggle('on', x === b); }});
+      document.querySelectorAll('.row').forEach(function (r) {{
+        r.hidden = !!b.dataset.cat && r.dataset.cat !== b.dataset.cat;
+      }});
+    }});
+  }});
+</script>"""
+
+
+def site_html(entries, now, cfg, more=()):
     from html import escape as e
     today = now.strftime("%Y-%m-%d")
     cards = []
@@ -530,7 +602,8 @@ def site_html(entries, now, cfg):
       <a class="btn" href="{e(x['url'])}" rel="noopener" target="_blank">View &amp; bid on gsaauctions.gov &rarr;</a>
     </div>
   </article>""")
-    body = "".join(cards) or '<p class="empty">No open lots right now. Check back tomorrow.</p>'
+    body = "".join(cards) or '<p class="empty">No picks open right now. Check back tomorrow.</p>'
+    body += more_html(list(more), e)
     brand = e(cfg["brand"].title().replace("'S", "'s"))
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -564,6 +637,20 @@ def site_html(entries, now, cfg):
   .btn:active {{ transform:translateY(1px); }}
   .empty {{ color:var(--muted); text-align:center; padding:40px 0; }}
   footer {{ max-width:720px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:13px; }}
+  .more h3 {{ margin:18px 0 4px; font-size:20px; color:#fff; }}
+  .more .sub {{ margin:0 0 12px; color:var(--muted); font-size:14px; }}
+  .chips {{ display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; }}
+  .chip {{ flex:none; border:1px solid var(--line); background:transparent; color:var(--cream); font-family:inherit; font-weight:600; font-size:13px; line-height:1;
+           padding:9px 14px; border-radius:99px; cursor:pointer; }}
+  .chip.on {{ background:var(--gold); border-color:var(--gold); color:var(--navy); }}
+  .rows {{ display:grid; gap:8px; }}
+  .row {{ display:grid; gap:3px; background:var(--panel); border-radius:12px; padding:12px 40px 12px 14px;
+          color:var(--cream); text-decoration:none; position:relative; }}
+  .row::after {{ content:"\\2192"; position:absolute; right:16px; top:50%; transform:translateY(-50%); color:var(--gold); font-size:20px; }}
+  .row[hidden] {{ display:none; }}
+  .rcat {{ font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--gold); }}
+  .rtitle {{ font-weight:700; color:#fff; }}
+  .rmeta {{ font-size:13px; color:var(--muted); }}
   @media (max-width:420px) {{ dl {{ grid-template-columns:1fr 1fr; }} }}
 </style>
 </head>
@@ -647,7 +734,8 @@ def main():
     if manifest:
         (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
         state_file.write_text(json.dumps(sorted(posted), indent=2))
-    build_site(site_dir, site_entries, now, cfg)
+    more = pick_more(ranked, {lot_id(l) for _, l in picks}, day)
+    build_site(site_dir, site_entries, now, cfg, more)
     print(f"link-in-bio page updated: {site_dir / 'index.html'}")
     print(f"{len(manifest)} post(s) written to {out_dir}  ({len(lots)} lots read, {len(ranked)} eligible)")
 

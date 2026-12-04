@@ -30,6 +30,20 @@
   .btn:active { transform:translateY(1px); }
   .empty { color:var(--muted); text-align:center; padding:40px 0; }
   footer { max-width:720px; margin:0 auto; padding:0 20px 40px; color:var(--muted); font-size:13px; }
+  .more h3 { margin:18px 0 4px; font-size:20px; color:#fff; }
+  .more .sub { margin:0 0 12px; color:var(--muted); font-size:14px; }
+  .chips { display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px; }
+  .chip { flex:none; border:1px solid var(--line); background:transparent; color:var(--cream); font-family:inherit; font-weight:600; font-size:13px; line-height:1;
+           padding:9px 14px; border-radius:99px; cursor:pointer; }
+  .chip.on { background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .rows { display:grid; gap:8px; }
+  .row { display:grid; gap:3px; background:var(--panel); border-radius:12px; padding:12px 40px 12px 14px;
+          color:var(--cream); text-decoration:none; position:relative; }
+  .row::after { content:"\2192"; position:absolute; right:16px; top:50%; transform:translateY(-50%); color:var(--gold); font-size:20px; }
+  .row[hidden] { display:none; }
+  .rcat { font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--gold); }
+  .rtitle { font-weight:700; color:#fff; }
+  .rmeta { font-size:13px; color:var(--muted); }
   @media (max-width:420px) { dl { grid-template-columns:1fr 1fr; } }
 </style>
 </head>
@@ -78,6 +92,223 @@
       <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/384494" rel="noopener" target="_blank">View &amp; bid on gsaauctions.gov &rarr;</a>
     </div>
   </article>
+  <section class="more">
+    <h3>More lots closing soon</h3>
+    <p class="sub">Not today's pick? Here are 40 more open lots. Tap one to see it on gsaauctions.gov.</p>
+    <div class="chips"><button class="chip on" data-cat="">All</button><button class="chip" data-cat="AIRCRAFT">Aircraft</button><button class="chip" data-cat="ELECTRONICS">Electronics</button><button class="chip" data-cat="HEAVY EQUIPMENT">Heavy Equipment</button><button class="chip" data-cat="POWERSPORTS">Powersports</button><button class="chip" data-cat="SURPLUS">Surplus</button><button class="chip" data-cat="VEHICLE">Vehicle</button></div>
+    <div class="rows">
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384486" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2021 Ford F150 Supercrew Cab XLT 4X4</span>
+      <span class="rmeta">$10,571 bid · closes Fri Dec 4 · Athens, GA</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384495" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2020 Chevrolet Silverado 1500 4WD Double Cab</span>
+      <span class="rmeta">$4,510 bid · closes Fri Dec 4 · Perkinston, MS</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384496" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2016 Chevrolet Silverado 2500HD 4WD Double Cab</span>
+      <span class="rmeta">$5,110 bid · closes Fri Dec 4 · Perkinston, MS</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384506" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2019 Ford Escape</span>
+      <span class="rmeta">$8,705 bid · closes Fri Dec 4 · Asheville, NC</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/384507" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Hyster Forklift</span>
+      <span class="rmeta">$1,260 bid · closes Fri Dec 4 · Whiteville, NC</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384520" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2016 Dodge Charger 4dr Sdn SE AWD</span>
+      <span class="rmeta">$14,000 bid · closes Fri Dec 4 · University Park, PA</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384521" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2017 Jeep Trailhawk</span>
+      <span class="rmeta">$13,010 bid · closes Fri Dec 4 · Asheville, NC</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384524" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2018 Chevrolet Tahoe</span>
+      <span class="rmeta">$21,510 bid · closes Fri Dec 4 · Asheville, NC</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384528" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2019 Chevrolet Silverado 2500 HD Double Cab 4X4</span>
+      <span class="rmeta">$5,600 bid · closes Fri Dec 4 · Gaylord, MI</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384529" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2020 Ram 1500</span>
+      <span class="rmeta">$3,010 bid · closes Fri Dec 4 · Rhinelander, WI</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384530" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2019 Ram 1500</span>
+      <span class="rmeta">$4,080 bid · closes Fri Dec 4 · Waupun, WI</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384533" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2019 Ram 1500</span>
+      <span class="rmeta">$3,010 bid · closes Fri Dec 4 · Rhinelander, WI</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384539" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">Ski Doo Skandic SWT 900 Ace</span>
+      <span class="rmeta">$1,610 bid · closes Fri Dec 4 · Park Falls, WI</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384540" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2016 Ski Doo Skandic WT 600 ACE</span>
+      <span class="rmeta">$860 bid · closes Fri Dec 4 · Park Falls, WI</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384541" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2017 Polaris Indy Voyageur</span>
+      <span class="rmeta">$1,060 bid · closes Fri Dec 4 · Park Falls, WI</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384542" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2017 Polaris Indy Voyageur</span>
+      <span class="rmeta">$935 bid · closes Fri Dec 4 · Park Falls, WI</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384543" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2017 Polaris Indy Voyageur</span>
+      <span class="rmeta">$900 bid · closes Fri Dec 4 · Park Falls, WI</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384544" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2016 Ski Doo Skandic WT 600 ACE</span>
+      <span class="rmeta">$1,011 bid · closes Fri Dec 4 · Park Falls, WI</span>
+    </a>
+    <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/384463" rel="noopener" target="_blank">
+      <span class="rcat">ELECTRONICS</span>
+      <span class="rtitle">Targus laptop cases</span>
+      <span class="rmeta">$255 bid · closes Fri Dec 4 · Harrisburg, PA</span>
+    </a>
+    <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/384560" rel="noopener" target="_blank">
+      <span class="rcat">SURPLUS</span>
+      <span class="rtitle">Kobalt Rolling Tool Chest L2</span>
+      <span class="rmeta">$308 bid · closes Mon Dec 7 · Austin, TX</span>
+    </a>
+    <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/384562" rel="noopener" target="_blank">
+      <span class="rcat">ELECTRONICS</span>
+      <span class="rtitle">HP and Dell Laptop Lot</span>
+      <span class="rmeta">$15,225 bid · closes Mon Dec 7 · Austin, TX</span>
+    </a>
+    <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/384579" rel="noopener" target="_blank">
+      <span class="rcat">SURPLUS</span>
+      <span class="rtitle">(336) Cisco VOIP Phones 8841</span>
+      <span class="rmeta">$3,201 bid · closes Mon Dec 7 · Austin, TX</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384768" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2011 Polaris Razor 800</span>
+      <span class="rmeta">$450 bid · closes Mon Dec 7 · Provo, UT</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384602" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">Club Car Golf Cart</span>
+      <span class="rmeta">$454 bid · closes Mon Dec 7 · Fort Smith, AR</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384604" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">Club Car Golf Cart</span>
+      <span class="rmeta">$470 bid · closes Mon Dec 7 · Fort Smith, AR</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384605" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">Yamaha Golf Cart</span>
+      <span class="rmeta">$510 bid · closes Mon Dec 7 · Fort Smith, AR</span>
+    </a>
+    <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/384878" rel="noopener" target="_blank">
+      <span class="rcat">ELECTRONICS</span>
+      <span class="rtitle">Canon Power Shot G16 Digital Camera Lot</span>
+      <span class="rmeta">$525 bid · closes Mon Dec 7 · Des Moines, IA</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/383731" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Case Front End Loader</span>
+      <span class="rmeta">$4,632 bid · closes Mon Dec 7 · Fort Duchesne, UT</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/384883" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2019 Ski Doo</span>
+      <span class="rmeta">$860 bid · closes Mon Dec 7 · Mammoth Hot Springs, WY</span>
+    </a>
+    <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/384894" rel="noopener" target="_blank">
+      <span class="rcat">VEHICLE</span>
+      <span class="rtitle">2018 Ram 2500 Truck</span>
+      <span class="rmeta">$2,075 bid · closes Mon Dec 7 · Brownsville, TX</span>
+    </a>
+    <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/384686" rel="noopener" target="_blank">
+      <span class="rcat">ELECTRONICS</span>
+      <span class="rtitle">Zebra Printers</span>
+      <span class="rmeta">$1,006 bid · closes Mon Dec 7 · Columbia, MO</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/383936" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">2000 International 2554 dump truck</span>
+      <span class="rmeta">$10,009 bid · closes Tue Dec 8 · Sonoma, CA</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/383942" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Hyster Electric Forklift</span>
+      <span class="rmeta">$511 bid · closes Tue Dec 8 · Tucson, AZ</span>
+    </a>
+    <a class="row" data-cat="AIRCRAFT" href="https://www.gsaauctions.gov/auctions/preview/383916" rel="noopener" target="_blank">
+      <span class="rcat">AIRCRAFT</span>
+      <span class="rtitle">1999 Cessna T206H</span>
+      <span class="rmeta">No bids yet · closes Tue Dec 8 · Fort Worth, TX</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/384977" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Caterpillar Mowing System</span>
+      <span class="rmeta">$2,000 bid · closes Tue Dec 8 · Caldwell, ID</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/384978" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Prime Mover Forklift</span>
+      <span class="rmeta">$200 bid · closes Tue Dec 8 · Caldwell, ID</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/384979" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Hyster Stand -Up Forklift</span>
+      <span class="rmeta">$200 bid · closes Tue Dec 8 · Caldwell, ID</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/384130" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">Caterpillar Sweeper</span>
+      <span class="rmeta">$25 bid · closes Wed Dec 9 · Bayamon, PR</span>
+    </a>
+    <a class="row" data-cat="HEAVY EQUIPMENT" href="https://www.gsaauctions.gov/auctions/preview/385127" rel="noopener" target="_blank">
+      <span class="rcat">HEAVY EQUIPMENT</span>
+      <span class="rtitle">1996 Volva ACL64F Dump Truck</span>
+      <span class="rmeta">$3,625 bid · closes Wed Dec 9 · Saint Ignatius, MT</span>
+    </a>
+    <a class="row" data-cat="POWERSPORTS" href="https://www.gsaauctions.gov/auctions/preview/385149" rel="noopener" target="_blank">
+      <span class="rcat">POWERSPORTS</span>
+      <span class="rtitle">2010 Star Golf Cart</span>
+      <span class="rmeta">$60 bid · closes Wed Dec 9 · Houston, TX</span>
+    </a>
+    </div>
+  </section>
+<script>
+  document.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.row').forEach(function (r) {
+        r.hidden = !!b.dataset.cat && r.dataset.cat !== b.dataset.cat;
+      });
+    });
+  });
+</script>
 </main>
 <footer>
   <p>@unclesamsgaragesale is an independent auction discovery service. It is not affiliated with or endorsed by
