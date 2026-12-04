@@ -29,6 +29,12 @@ them, and hands those posts to Buffer for publishing.
   through Buffer's GraphQL API (`BUFFER_API_KEY`). Buffer fetches the media from this repo's
   public raw GitHub URLs, so the files must be pushed first. Each post is recorded in
   `state/published.json` so it is not sent twice.
+- `newsletter.py` drafts the weekly Beehiiv email. It picks the best lots from `docs/lots.json`
+  and `docs/more.json` that close at least 2 days out, saves 600px photos to `docs/email-img/`
+  (the site hosts them, because GSA's photo server refuses the cloud servers that email apps
+  fetch from; files older than 60 days are deleted), and writes `newsletter/YYYY-MM-DD.html`
+  (gitignored). The user copies that into a Beehiiv post and sends it by hand: the free plan has
+  no API for posts, and it never sends anything itself.
 - `.github/workflows/daily.yml` runs `publish.py` on GitHub Actions whenever an
   `out/**/manifest.json` change is pushed to `main`, or when someone runs it by hand. It then
   commits `state/` back to the repo.
@@ -43,7 +49,7 @@ built on this Mac because GSA's photo server refuses cloud servers. The script d
 
 1. reads the GSA key from a local key file
 2. runs `git pull --rebase`
-3. runs `generator.py`
+3. runs `generator.py`, and on Mondays also `newsletter.py` (then shows a Mac notification)
 4. commits `out/`, `state/`, `fonts/` and `docs/`
 5. pushes to `main` over SSH with a deploy key
 
