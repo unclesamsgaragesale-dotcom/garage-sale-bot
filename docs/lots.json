@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-062-021",
+    "posted": "2026-12-04",
+    "title": "2000 International 2554 dump truck",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 10009.0,
+    "bidders": 9,
+    "closes": "2026-12-08T00:00:00",
+    "place": "Sonoma, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/383936",
+    "img": "4-1-QSC-I-27-062-021.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27062021.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-095-016",
+    "posted": "2026-12-04",
+    "title": "2018 Ram 2500 Truck",
+    "category": "VEHICLE",
+    "bid": 2075.0,
+    "bidders": 9,
+    "closes": "2026-12-07T00:00:00",
+    "place": "Brownsville, TX",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384894",
+    "img": "3-1-QSC-I-27-095-016.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27095016.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-083-028",
+    "posted": "2026-12-04",
+    "title": "Yamaha Golf Cart",
+    "category": "POWERSPORTS",
+    "bid": 510.0,
+    "bidders": 9,
+    "closes": "2026-12-07T00:00:00",
+    "place": "Fort Smith, AR",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384605",
+    "img": "3-1-QSC-I-27-083-028.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083028.jpg"
+  },
+  {
     "lot": "3-1-QSC-I-27-086-008",
     "posted": "2026-12-03",
     "title": "Case MW24C Front End Loader",
