@@ -694,6 +694,7 @@ def site_html(entries, now, cfg, more=()):
 <meta property="og:title" content="{brand}">
 <meta property="og:description" content="Government auction finds, picked daily. Tap a lot to bid on gsaauctions.gov.">
 <meta property="og:image" content="{e(site_url)}/assets/og.jpg">
+<link rel="canonical" href="{e(site_url)}/">
 <meta property="og:url" content="{e(site_url)}/">
 <meta name="twitter:card" content="summary_large_image">
 <style>
