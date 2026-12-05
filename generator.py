@@ -253,17 +253,29 @@ def score(lot, now, min_days):
     return pts
 
 
+PHOTO_RETRY_WAITS = (5, 20)  # seconds to wait before the 2nd and 3rd tries
+
+
 def fetch_photo(url):
+    """Download a lot photo. GSA's photo storage sometimes refuses a request (403) and then
+    serves the same photo a little later, so try up to three times before giving up."""
     if not url:
         return None
-    try:
-        import requests
-        r = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
-        r.raise_for_status()
-        return Image.open(io.BytesIO(r.content)).convert("RGB")
-    except Exception as e:
-        print(f"   photo failed: {type(e).__name__}: {str(e)[:160]}")
-        return None
+    import time
+    import requests
+    for attempt in range(len(PHOTO_RETRY_WAITS) + 1):
+        try:
+            r = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
+            r.raise_for_status()
+            return Image.open(io.BytesIO(r.content)).convert("RGB")
+        except Exception as e:
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            final = attempt == len(PHOTO_RETRY_WAITS) or status == 404
+            print(f"   photo {'failed' if final else 'try ' + str(attempt + 1) + ' failed'}: "
+                  f"{type(e).__name__}: {str(e)[:160]}")
+            if final:
+                return None
+            time.sleep(PHOTO_RETRY_WAITS[attempt])
 
 
 # ---------------------------------------------------------------- drawing

@@ -13,6 +13,8 @@ them, and hands those posts to Buffer for publishing.
   `portrait.png` (1080x1350), `vertical.png` (1080x1920), `short.mp4` (silent, needs ffmpeg)
   and `captions.json` (one caption per platform). It also writes `out/YYYY-MM-DD/manifest.json`.
   Titles go through `nice_title()`, which strips serial numbers, tail numbers and VINs.
+  `fetch_photo()` tries each photo up to three times (GSA's photo storage sometimes
+  refuses a request with a 403 and serves it later), then falls back to a placeholder.
   It only creates files; it never publishes.
   - `--sample` reads `sample_data/sample_lots.json`, which is not in this repo; a copy is in
     the parent folder. Use `--file`, `--today`, `--count` or `--no-video` for other test runs.
