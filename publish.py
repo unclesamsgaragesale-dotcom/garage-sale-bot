@@ -100,6 +100,9 @@ def main():
 
     now = datetime.now(timezone.utc)
     spacing = cfg.get("spacing_hours") or SPACING_HOURS
+    # YouTube refuses more than 3 uploads in any 24 hours on this channel, so it gets
+    # only the day's top picks (default 1); Instagram and TikTok get every post.
+    youtube_per_day = int(cfg.get("youtube_posts_per_day", 1))
     failures = 0
     for n, post in enumerate(posts):
         if not post.get("video"):
@@ -110,6 +113,8 @@ def main():
         for ch in channels:
             tag = f"{post['lot']}@{ch['service'].lower()}"
             if tag in done:
+                continue
+            if ch["service"].lower() == "youtube" and n >= youtube_per_day:
                 continue
             inp = build_input(ch, post, caps, base, due, mode)
             if inp is None:
