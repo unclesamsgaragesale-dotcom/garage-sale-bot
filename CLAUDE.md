@@ -22,7 +22,9 @@ them, and hands those posts to Buffer for publishing.
     you don't overwrite a real day's `manifest.json`.
 - `generator.py` also keeps the **link-in-bio page** in `docs/` (`index.html`, `lots.json`,
   `img/`, `more.json`, `img/more/` thumbnails), served by GitHub Pages from `main` /docs at https://unclesamsgaragesale.com (domain at Porkbun;
-  root ALIAS and `www` CNAME point to unclesamsgaragesale-dotcom.github.io). Keep `docs/CNAME`. The page lists recent picks that are still
+  root ALIAS and `www` CNAME point to unclesamsgaragesale-dotcom.github.io). Keep `docs/CNAME`, and keep `docs/google25067afd9de7e8cb.html` (Google Search Console
+  ownership check for the project Google account; deleting it un-verifies the site). `docs/robots.txt`
+  and `docs/sitemap.xml` are static. The page lists recent picks that are still
   open, each with a button to its gsaauctions.gov listing. Lots drop off once they close, or 14
   days after posting. Instagram, TikTok and YouTube Shorts don't make caption links clickable, so
   the captions and images say "link in bio" and the profiles link to this page. Test runs write
