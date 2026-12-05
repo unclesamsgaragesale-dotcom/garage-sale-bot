@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-V-27-006-001",
+    "posted": "2026-12-05",
+    "title": "2020 Hyundai Santa Fe",
+    "category": "VEHICLE",
+    "bid": 4116.0,
+    "bidders": 11,
+    "closes": "2026-12-08T00:00:00",
+    "place": "Phoenix, AZ",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384825",
+    "img": "4-1-QSC-V-27-006-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCV27006001.jpg"
+  },
+  {
+    "lot": "4-1-QSC-I-27-087-001",
+    "posted": "2026-12-05",
+    "title": "1999 Cessna T206H",
+    "category": "AIRCRAFT",
+    "bid": 150000.0,
+    "bidders": 1,
+    "closes": "2026-12-08T00:00:00",
+    "place": "Fort Worth, TX",
+    "url": "https://www.gsaauctions.gov/auctions/preview/383916",
+    "img": "4-1-QSC-I-27-087-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27087001.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-083-025",
+    "posted": "2026-12-05",
+    "title": "Club Car Golf Cart",
+    "category": "POWERSPORTS",
+    "bid": 454.0,
+    "bidders": 8,
+    "closes": "2026-12-07T00:00:00",
+    "place": "Fort Smith, AR",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384602",
+    "img": "3-1-QSC-I-27-083-025.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083025.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-062-021",
     "posted": "2026-12-04",
     "title": "2000 International 2554 dump truck",
@@ -49,29 +88,5 @@
     "place": "Fort Duchesne, UT",
     "url": "https://www.gsaauctions.gov/auctions/preview/383716",
     "img": "3-1-QSC-I-27-086-008.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-059-047",
-    "posted": "2026-12-03",
-    "title": "2019 Kia Nero",
-    "category": "SURPLUS",
-    "bid": 6505.0,
-    "bidders": 11,
-    "closes": "2026-12-04T23:59:00",
-    "place": "Athens, GA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384527",
-    "img": "1-1-QSC-I-27-059-047.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-059-013",
-    "posted": "2026-12-03",
-    "title": "2019 Ram 1500 Classic Tradesman 4x4 Quad Cab",
-    "category": "VEHICLE",
-    "bid": 4010.0,
-    "bidders": 11,
-    "closes": "2026-12-04T23:59:00",
-    "place": "Waupun, WI",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384494",
-    "img": "1-1-QSC-I-27-059-013.jpg"
   }
 ]
