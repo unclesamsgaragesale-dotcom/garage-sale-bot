@@ -1,5 +1,44 @@
 [
   {
+    "lot": "3-1-QSC-I-27-106-002",
+    "posted": "2026-12-06",
+    "title": "1996 Volva ACL64F Dump Truck",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 5080.0,
+    "bidders": 4,
+    "closes": "2026-12-09T00:00:00",
+    "place": "Saint Ignatius, MT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385127",
+    "img": "3-1-QSC-I-27-106-002.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106002.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-086-002",
+    "posted": "2026-12-06",
+    "title": "2010 Ford F-250 Pickup 4 door Truck",
+    "category": "VEHICLE",
+    "bid": 7186.0,
+    "bidders": 10,
+    "closes": "2026-12-07T00:00:00",
+    "place": "Logan, UT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/383564",
+    "img": "3-1-QSC-I-27-086-002.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27086002.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-083-027",
+    "posted": "2026-12-06",
+    "title": "Club Car Golf Cart",
+    "category": "POWERSPORTS",
+    "bid": 470.0,
+    "bidders": 7,
+    "closes": "2026-12-07T00:00:00",
+    "place": "Fort Smith, AR",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384604",
+    "img": "3-1-QSC-I-27-083-027.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083027.jpg"
+  },
+  {
     "lot": "4-1-QSC-V-27-006-001",
     "posted": "2026-12-05",
     "title": "2020 Hyundai Santa Fe",
