@@ -1,5 +1,44 @@
 [
   {
+    "lot": "3-1-QSC-I-27-106-030",
+    "posted": "2026-12-07",
+    "title": "2010 Star Golf Cart",
+    "category": "POWERSPORTS",
+    "bid": 120.0,
+    "bidders": 4,
+    "closes": "2026-12-09T00:00:00",
+    "place": "Houston, TX",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385149",
+    "img": "3-1-QSC-I-27-106-030.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106030.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-078-021",
+    "posted": "2026-12-07",
+    "title": "Bobcat 743B loader",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 3700.0,
+    "bidders": 5,
+    "closes": "2026-12-11T00:00:00",
+    "place": "Lowell, MA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385302",
+    "img": "2-1-QSC-I-27-078-021.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27078021.jpg"
+  },
+  {
+    "lot": "1-1-QSC-V-27-004-007",
+    "posted": "2026-12-07",
+    "title": "2018 Honda Accord",
+    "category": "VEHICLE",
+    "bid": 9550.0,
+    "bidders": 10,
+    "closes": "2026-12-09T00:00:00",
+    "place": "Medford , NY",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385111",
+    "img": "1-1-QSC-V-27-004-007.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCV27004007.jpg"
+  },
+  {
     "lot": "3-1-QSC-I-27-106-002",
     "posted": "2026-12-06",
     "title": "1996 Volva ACL64F Dump Truck",
@@ -11,32 +50,6 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385127",
     "img": "3-1-QSC-I-27-106-002.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106002.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-086-002",
-    "posted": "2026-12-06",
-    "title": "2010 Ford F-250 Pickup 4 door Truck",
-    "category": "VEHICLE",
-    "bid": 7186.0,
-    "bidders": 10,
-    "closes": "2026-12-07T00:00:00",
-    "place": "Logan, UT",
-    "url": "https://www.gsaauctions.gov/auctions/preview/383564",
-    "img": "3-1-QSC-I-27-086-002.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27086002.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-083-027",
-    "posted": "2026-12-06",
-    "title": "Club Car Golf Cart",
-    "category": "POWERSPORTS",
-    "bid": 470.0,
-    "bidders": 7,
-    "closes": "2026-12-07T00:00:00",
-    "place": "Fort Smith, AR",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384604",
-    "img": "3-1-QSC-I-27-083-027.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083027.jpg"
   },
   {
     "lot": "4-1-QSC-V-27-006-001",
@@ -65,19 +78,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27087001.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-083-025",
-    "posted": "2026-12-05",
-    "title": "Club Car Golf Cart",
-    "category": "POWERSPORTS",
-    "bid": 454.0,
-    "bidders": 8,
-    "closes": "2026-12-07T00:00:00",
-    "place": "Fort Smith, AR",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384602",
-    "img": "3-1-QSC-I-27-083-025.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083025.jpg"
-  },
-  {
     "lot": "4-1-QSC-I-27-062-021",
     "posted": "2026-12-04",
     "title": "2000 International 2554 dump truck",
@@ -89,32 +89,6 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/383936",
     "img": "4-1-QSC-I-27-062-021.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27062021.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-095-016",
-    "posted": "2026-12-04",
-    "title": "2018 Ram 2500 Truck",
-    "category": "VEHICLE",
-    "bid": 2075.0,
-    "bidders": 9,
-    "closes": "2026-12-07T00:00:00",
-    "place": "Brownsville, TX",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384894",
-    "img": "3-1-QSC-I-27-095-016.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27095016.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-083-028",
-    "posted": "2026-12-04",
-    "title": "Yamaha Golf Cart",
-    "category": "POWERSPORTS",
-    "bid": 510.0,
-    "bidders": 9,
-    "closes": "2026-12-07T00:00:00",
-    "place": "Fort Smith, AR",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384605",
-    "img": "3-1-QSC-I-27-083-028.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27083028.jpg"
   },
   {
     "lot": "3-1-QSC-I-27-086-008",
