@@ -1,29 +1,42 @@
 [
   {
-    "lot": "3-1-QSC-I-27-098-017",
-    "posted": "2026-12-08",
-    "title": "2017 Ford F350",
-    "category": "VEHICLE",
-    "bid": 18099.0,
-    "bidders": 10,
-    "closes": "2026-12-09T00:00:00",
-    "place": "Cedar City, UT",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385191",
-    "img": "3-1-QSC-I-27-098-017.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27098017.jpg"
+    "lot": "2-1-QSC-I-27-085-024",
+    "posted": "2026-12-09",
+    "title": "Vessel and Trailer",
+    "category": "BOAT",
+    "bid": 6100.0,
+    "bidders": 2,
+    "closes": "2026-12-15T00:00:00",
+    "place": "St Augustine, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385660",
+    "img": "2-1-QSC-I-27-085-024.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27085024.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-092-004",
-    "posted": "2026-12-08",
-    "title": "2015 Polaris Ranger XP 900 EPS Utility Vehicle",
-    "category": "POWERSPORTS",
-    "bid": 4750.0,
-    "bidders": 1,
-    "closes": "2026-12-09T00:00:00",
-    "place": "Cayuga, ND",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384914",
-    "img": "3-1-QSC-I-27-092-004.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27092004.jpg"
+    "lot": "2-1-QSC-I-27-078-010",
+    "posted": "2026-12-09",
+    "title": "2017 Jeep Grand Cherokee",
+    "category": "VEHICLE",
+    "bid": 9388.0,
+    "bidders": 10,
+    "closes": "2026-12-11T00:00:00",
+    "place": "Gahanna, OH",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385291",
+    "img": "2-1-QSC-I-27-078-010.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27078010.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-078-007",
+    "posted": "2026-12-09",
+    "title": "John Deere 850 Tractor with Frontier RC2060 Rotary Brush Mower",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 1099.0,
+    "bidders": 2,
+    "closes": "2026-12-11T00:00:00",
+    "place": "Buzzards Bay, MA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385288",
+    "img": "2-1-QSC-I-27-078-007.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27078007.jpg"
   },
   {
     "lot": "2-1-QSC-I-27-077-005",
@@ -39,19 +52,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27077005.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-106-030",
-    "posted": "2026-12-07",
-    "title": "2010 Star Golf Cart",
-    "category": "POWERSPORTS",
-    "bid": 120.0,
-    "bidders": 4,
-    "closes": "2026-12-09T00:00:00",
-    "place": "Houston, TX",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385149",
-    "img": "3-1-QSC-I-27-106-030.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106030.jpg"
-  },
-  {
     "lot": "2-1-QSC-I-27-078-021",
     "posted": "2026-12-07",
     "title": "Bobcat 743B loader",
@@ -63,31 +63,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385302",
     "img": "2-1-QSC-I-27-078-021.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27078021.jpg"
-  },
-  {
-    "lot": "1-1-QSC-V-27-004-007",
-    "posted": "2026-12-07",
-    "title": "2018 Honda Accord",
-    "category": "VEHICLE",
-    "bid": 9550.0,
-    "bidders": 10,
-    "closes": "2026-12-09T00:00:00",
-    "place": "Medford , NY",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385111",
-    "img": "1-1-QSC-V-27-004-007.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCV27004007.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-106-002",
-    "posted": "2026-12-06",
-    "title": "1996 Volva ACL64F Dump Truck",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 5080.0,
-    "bidders": 4,
-    "closes": "2026-12-09T00:00:00",
-    "place": "Saint Ignatius, MT",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385127",
-    "img": "3-1-QSC-I-27-106-002.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27106002.jpg"
   }
 ]
