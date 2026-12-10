@@ -1,5 +1,44 @@
 [
   {
+    "lot": "3-1-QSC-I-27-110-042",
+    "posted": "2026-12-10",
+    "title": "Bobcat T770 Compact Track Loader",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 13925.0,
+    "bidders": 13,
+    "closes": "2026-12-14T00:00:00",
+    "place": "Leavenworth, KS",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385534",
+    "img": "3-1-QSC-I-27-110-042.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27110042.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-078-003",
+    "posted": "2026-12-10",
+    "title": "2010 Dodge Dakota",
+    "category": "VEHICLE",
+    "bid": 4667.0,
+    "bidders": 7,
+    "closes": "2026-12-11T00:00:00",
+    "place": "Homosassa, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385284",
+    "img": "2-1-QSC-I-27-078-003.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27078003.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-073-033",
+    "posted": "2026-12-10",
+    "title": "2014 Polaris Gem Esv",
+    "category": "POWERSPORTS",
+    "bid": 600.0,
+    "bidders": 5,
+    "closes": "2026-12-14T00:00:00",
+    "place": "Marion, IL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384803",
+    "img": "1-1-QSC-I-27-073-033.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073033.jpg"
+  },
+  {
     "lot": "2-1-QSC-I-27-085-024",
     "posted": "2026-12-09",
     "title": "Vessel and Trailer",
