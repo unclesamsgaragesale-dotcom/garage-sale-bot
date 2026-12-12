@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-094-024",
+    "posted": "2026-12-12",
+    "title": "Aircraft Weather Radar",
+    "category": "AIRCRAFT",
+    "bid": 100.0,
+    "bidders": 1,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Redmond, OR",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386158",
+    "img": "4-1-QSC-I-27-094-024.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27094024.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-114-011",
+    "posted": "2026-12-12",
+    "title": "2017 Dodge Ram 2500",
+    "category": "VEHICLE",
+    "bid": 11025.0,
+    "bidders": 8,
+    "closes": "2026-12-16T00:00:00",
+    "place": "Lewistown, MT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385594",
+    "img": "3-1-QSC-I-27-114-011.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27114011.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-073-026",
+    "posted": "2026-12-12",
+    "title": "John Deere Tractor",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 3687.0,
+    "bidders": 9,
+    "closes": "2026-12-14T00:00:00",
+    "place": "Fort Mitchell, AL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/384796",
+    "img": "1-1-QSC-I-27-073-026.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073026.jpg"
+  },
+  {
     "lot": "3-1-QSC-I-27-108-015",
     "posted": "2026-12-11",
     "title": "2007 Polaris Ranger R07RF68AD 6x6 Off-Road Utility Vehicle",
