@@ -31,8 +31,23 @@ them, and hands those posts to Buffer for publishing.
   days after posting. Instagram, TikTok and YouTube Shorts don't make caption links clickable, so
   the captions and images say "link in bio" and the profiles link to this page. Test runs write
   a copy to `out/<date>/site-preview/` instead of `docs/`.
+- `seo.py` (called by the generator) writes search pages from every open lot in the feed: one
+  per category (`docs/c/<slug>/`), one per state (`docs/s/<xx>/`), `docs/browse/`, the sponsor page
+  `docs/advertise/` (contact: `contact_email`), and `docs/sitemap.xml`. `c/` and `s/` are rebuilt daily.
+- `sold.py` (called by the generator) tracks every posted lot in `state/tracked.json`, refreshes its
+  bid daily, and after it closes makes one follow-up short a day (`out/<date>/9N-closed-*`, manifest
+  `"kind": "closed"`): "Bidding closed... it went for at least $X". We only see morning bids, so the
+  wording must stay "at least", never "sold for".
+- `manager.py` runs every morning before the generator. It moves `config.json` `tuning.category_bonus`
+  (score points per category, at most 2 a day, within ±15) toward categories whose posts gained the
+  most new bidders (needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
+  finds credentials (`ANTHROPIC_API_KEY` in the local key file, or `ant auth login`), Claude
+  (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It must never change
+  `publish_mode`, posting volume or anything outside `tuning`. The generator writes
+  `state/feed_stats.json` for it.
 - `publish.py` reads today's manifest and creates Buffer posts (YouTube, Instagram, TikTok)
-  through Buffer's GraphQL API (`BUFFER_API_KEY`). Buffer fetches the media from this repo's
+  through Buffer's GraphQL API (`BUFFER_API_KEY`). Instagram is sent as a Reel; if Buffer refuses
+  the Reel it retries as a photo post. Buffer fetches the media from this repo's
   public raw GitHub URLs, so the files must be pushed first. Each post is recorded in
   `state/published.json` so it is not sent twice.
 - `newsletter.py` drafts the weekly Beehiiv email. It picks the best lots from `docs/lots.json`
@@ -55,11 +70,11 @@ built on this Mac because GSA's photo server refuses cloud servers. The script d
 
 1. reads the GSA key from a local key file
 2. runs `git pull --rebase`
-3. runs `generator.py`, and on Mondays also `newsletter.py` (then shows a Mac notification)
-4. commits `out/`, `state/`, `fonts/` and `docs/`
+3. runs `manager.py`, then `generator.py`, and on Mondays also `newsletter.py` (then shows a Mac notification)
+4. commits `out/`, `state/`, `fonts/`, `docs/`, `reports/` and `config.json`
 5. pushes to `main` over SSH with a deploy key
 
-Logs go to `../logs/`.
+Logs go to `../logs/`. A failed run shows a Mac notification.
 
 The push includes any local commits that haven't been pushed yet, and the push also starts
 the publish workflow. Don't leave unfinished commits on `main`.

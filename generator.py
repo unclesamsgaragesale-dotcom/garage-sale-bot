@@ -238,8 +238,9 @@ def load_lots(sample, api_key, file=None):
     return [normalize(l) for l in data.get("Results", data.get("results", []))]
 
 
-def score(lot, now, min_days):
-    """Higher is better. Returns None when the lot should not be posted."""
+def score(lot, now, min_days, bonus=None):
+    """Higher is better. Returns None when the lot should not be posted.
+    `bonus` is config.json's tuning.category_bonus, set each week by manager.py."""
     name = lot.get("ItemName") or ""
     if not name.strip():
         return None
@@ -249,7 +250,8 @@ def score(lot, now, min_days):
     days_left = (end.date() - now.date()).days
     if days_left < min_days:
         return None  # closes too soon for followers to act
-    _, pts = categorize(name)
+    cat, pts = categorize(name)
+    pts += int((bonus or {}).get(cat, 0))
     if is_dull(name):
         pts -= DULL_PENALTY
     pts += min(int(lot.get("BiddersCount") or 0), 25)
@@ -488,7 +490,8 @@ def captions(lot, cfg):
     short_name = clip(name, 48)
     a = "an" if short_name[:1].lower() in "aeiou" else "a"
     stop = "" if short_name.endswith("…") else "."
-    tag_list = list(dict.fromkeys(cfg["hashtags"] + CATEGORY_TAGS.get(cat, [])))
+    extra = cfg.get("tuning", {}).get("extra_tags", {}).get(cat, [])
+    tag_list = list(dict.fromkeys(cfg["hashtags"] + CATEGORY_TAGS.get(cat, []) + extra))
     tags = " ".join(tag_list)
     follow = "Follow for a new government auction find every day."
 
@@ -865,6 +868,7 @@ def site_html(entries, now, cfg, more=()):
   </section>{signup_html(cfg, e)}{more_html(more, now, e)}
   <footer>
     <div class="social">{social_links}</div>
+    <p><a href="browse/">Browse every open lot by category or state</a> · <a href="advertise/">Advertise with us</a></p>
     <p>{brand} is an independent auction discovery service. It is not affiliated with or endorsed by the
     U.S. government or GSA. All bidding happens on gsaauctions.gov.</p>
     <p>Bids and closing dates are from when the page was last updated and may have changed. Check the listing before you bid.</p>
@@ -904,11 +908,23 @@ def main():
     posted = set(json.loads(state_file.read_text())) if state_file.exists() else set()
 
     lots = load_lots(args.sample, os.environ.get("GSA_API_KEY"), args.file)
+    if not (args.sample or args.file):           # daily market snapshot for manager.py
+        stats_file = ROOT / "state" / "feed_stats.json"
+        stats = json.loads(stats_file.read_text()) if stats_file.exists() else {}
+        today_stats = {}
+        for lot in lots:
+            c = today_stats.setdefault(categorize(lot.get("ItemName", ""))[0], {"lots": 0, "bidders": 0})
+            c["lots"] += 1
+            c["bidders"] += int(lot.get("BiddersCount") or 0)
+        stats[now.strftime("%Y-%m-%d")] = {c: {"lots": v["lots"], "avg_bidders": round(v["bidders"] / v["lots"], 2)}
+                                           for c, v in today_stats.items()}
+        keep = (now - timedelta(days=30)).strftime("%Y-%m-%d")
+        stats_file.write_text(json.dumps({d: v for d, v in sorted(stats.items()) if d >= keep}, indent=2))
     ranked = []
     for lot in lots:
         if lot_id(lot) in posted:
             continue
-        s = score(lot, now, cfg["min_days_before_close"])
+        s = score(lot, now, cfg["min_days_before_close"], cfg.get("tuning", {}).get("category_bonus"))
         if s is not None:
             ranked.append((s, lot))
     ranked.sort(key=lambda t: (-t[0], lot_id(t[1])))
@@ -925,7 +941,7 @@ def main():
     out_dir = ROOT / "out" / day
     # The live link-in-bio page lives in docs/ (served by GitHub Pages). Test runs get a preview copy.
     site_dir = (out_dir / "site-preview") if (args.sample or args.file) else (ROOT / "docs")
-    manifest, site_entries = [], []
+    manifest, site_entries, new_posts = [], [], []
     for n, (s, lot) in enumerate(picks, 1):
         slug = re.sub(r"[^a-z0-9]+", "-", nice_title(lot["ItemName"]).lower()).strip("-")[:40]
         folder = out_dir / f"{n:02d}-{slug}"
@@ -945,16 +961,28 @@ def main():
         manifest.append({"lot": lot_id(lot), "score": s, "folder": str(folder.relative_to(ROOT)),
                          "video": bool(video), "listing": lot.get("ItemDescURL", "")})
         posted.add(lot_id(lot))
+        new_posts.append((lot, str(folder.relative_to(ROOT))))
         print(f"{n}. score {s:>3}  {lot_id(lot):<14} {nice_title(lot['ItemName'])[:60]}")
 
     if manifest:
-        (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
         state_file.write_text(json.dumps(sorted(posted), indent=2))
+    if not (args.sample or args.file):           # follow-up "it closed at $X" posts for earlier picks
+        import sold
+        tracked = sold.update(sold.load(), lots, new_posts, day)
+        try:
+            manifest += sold.make_followups(tracked, now, out_dir, cfg, cfg.get("followups_per_day", 1))
+        except Exception as err:                 # a follow-up must never block the day's posts
+            print(f"follow-up failed: {type(err).__name__}: {err}")
+        sold.save(tracked)
+    if manifest:
+        (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
     more = pick_more(ranked, {lot_id(l) for _, l in picks}, day)
     if not (args.sample or args.file):
         more = add_more_thumbs(more, site_dir)
     build_site(site_dir, site_entries, now, cfg, more)
     print(f"link-in-bio page updated: {site_dir / 'index.html'}")
+    import seo
+    print(f"search pages: {seo.build(site_dir, lots, now, cfg, cfg.get('followers'))} in sitemap")
     print(f"{len(manifest)} post(s) written to {out_dir}  ({len(lots)} lots read, {len(ranked)} eligible)")
 
 

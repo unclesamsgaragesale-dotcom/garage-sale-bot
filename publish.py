@@ -49,7 +49,7 @@ def gql(key, query, variables=None):
     return body["data"]
 
 
-def build_input(channel, post, caps, base, due, mode):
+def build_input(channel, post, caps, base, due, mode, ig_reel=True):
     service = channel["service"].lower()
     inp = {"channelId": channel["id"], "schedulingType": "automatic", "mode": "customScheduled",
            "dueAt": due.strftime("%Y-%m-%dT%H:%M:%S.000Z"), "needsApproval": False}
@@ -60,6 +60,10 @@ def build_input(channel, post, caps, base, due, mode):
             "title": caps["youtube_title"], "categoryId": "22", "madeForKids": False,
             "privacy": "private" if mode == "test" else "public",
             "notifySubscribers": mode != "test"}})
+    elif service == "instagram" and ig_reel and post.get("video"):
+        # Reels reach far more people than photo posts. If Buffer refuses, main() retries as a photo.
+        inp.update(text=caps["instagram"], assets=[video],
+                   metadata={"instagram": {"type": "reel", "shouldShareToFeed": True}})
     elif service == "instagram":
         inp.update(text=caps["instagram"], assets=[image],
                    metadata={"instagram": {"type": "post", "shouldShareToFeed": True}})
@@ -123,6 +127,13 @@ def main():
                 res = gql(key, M_CREATE, {"input": inp})["createPost"]
             except RuntimeError as e:
                 res = {"message": str(e)}
+            if not res.get("post") and ch["service"].lower() == "instagram" and inp["metadata"]["instagram"]["type"] == "reel":
+                print(f"reel refused for {tag} ({res.get('message', res)}); posting the image instead")
+                inp = build_input(ch, post, caps, base, due, mode, ig_reel=False)
+                try:
+                    res = gql(key, M_CREATE, {"input": inp})["createPost"]
+                except RuntimeError as e:
+                    res = {"message": str(e)}
             if res.get("post"):
                 done[tag] = {"buffer_post": res["post"]["id"], "due": inp["dueAt"], "mode": mode}
                 print(f"queued {tag} for {inp['dueAt']}  (Buffer post {res['post']['id']})")

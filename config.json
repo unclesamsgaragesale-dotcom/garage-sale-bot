@@ -14,5 +14,11 @@
     "#reselling",
     "#sidehustle",
     "#auction"
-  ]
+  ],
+  "contact_email": "unclesamsgaragesale@gmail.com",
+  "followups_per_day": 1,
+  "tuning": {
+    "category_bonus": {},
+    "extra_tags": {}
+  }
 }
