@@ -10,7 +10,9 @@ them, and hands those posts to Buffer for publishing.
   motors, parts and pallets lose points. It picks `posts_per_day` lots, one per category first,
   and skips lots that are already in `state/posted.json`. For each pick it writes
   `out/YYYY-MM-DD/NN-slug/` with
-  `portrait.png` (1080x1350), `vertical.png` (1080x1920), `short.mp4` (silent, needs ffmpeg)
+  `portrait.png` (1080x1350), `vertical.png` (1080x1920), `hook.jpg` (the video's opening
+  frame: photo plus "Guess the bid?"), `short.mp4` (about 8 s, silent, needs ffmpeg: the hook
+  slides up into the price card)
   and `captions.json` (one caption per platform). It also writes `out/YYYY-MM-DD/manifest.json`.
   Titles go through `nice_title()`, which strips serial numbers, tail numbers and VINs.
   `fetch_photo()` tries each photo up to three times (GSA's photo storage sometimes

@@ -88,6 +88,19 @@ HOOKS = {
 # Caption length limits. Instagram 2,200 and Threads 500 are from Meta's docs;
 # TikTok photo title 90 / description 4,000 are from TikTok's API reference.
 # X, YouTube and Pinterest limits are commonly cited values: confirm before going live.
+# Hashtags people who'd want each kind of lot actually follow, added to config.json's general ones.
+CATEGORY_TAGS = {
+    "AIRCRAFT": ["#aviation", "#airplane", "#pilotlife"],
+    "BOAT": ["#boats", "#boatlife", "#fishing"],
+    "HEAVY EQUIPMENT": ["#heavyequipment", "#tractor", "#construction"],
+    "VEHICLE": ["#trucks", "#carsforsale", "#cheapcars"],
+    "POWERSPORTS": ["#golfcart", "#snowmobile", "#offroad"],
+    "LAB GEAR": ["#science", "#lab", "#thrift"],
+    "ELECTRONICS": ["#tech", "#electronics", "#flipping"],
+    "FURNITURE": ["#officefurniture", "#thrift", "#flipping"],
+    "SURPLUS": ["#thrift", "#flipping", "#deals"],
+}
+
 LIMITS = {"instagram": 2200, "facebook": 2200, "threads": 500, "x": 280,
           "tiktok_title": 90, "tiktok": 4000, "youtube_title": 100, "youtube": 4000,
           "pinterest_title": 100, "pinterest": 500}
@@ -403,17 +416,51 @@ def render(lot, size, cfg, sample=False, photo=None):
     return img
 
 
-def make_video(still_path, out_path, seconds=7):
-    """Slow push-in on the vertical image. Silent H.264, 30 fps."""
+def render_hook(lot, photo, size=(1080, 1920)):
+    """Opening frame of the short: the whole photo and a question, before the price shows."""
+    W, H = size
+    cat, _ = categorize(lot.get("ItemName", ""))
+    img = Image.new("RGB", size, NAVY)
+    d = ImageDraw.Draw(img)
+    M = 72
+    y = 230                                                    # below the app's top bar
+    d.text((M, y), "UNCLE SAM IS SELLING", font=font("Inter-Bold.otf", 40), fill=GOLD)
+    y += 66
+    tf = font("InterDisplay-Black.otf", 88)
+    lines = wrap(d, nice_title(lot.get("ItemName", "")), tf, W - 2 * M, 3)
+    for line in lines:
+        d.text((M, y), line, font=tf, fill=WHITE)
+        y += 100
+    ph = 820
+    py = max(y + 40, 560)
+    pic = ImageOps.fit(photo, (W, ph), Image.LANCZOS) if photo else placeholder((W, ph), cat)
+    img.paste(pic, (0, py))
+    y = py + ph + 70
+    q = "Guess the bid?"
+    qf = fit_font(d, q, "InterDisplay-Black.otf", 120, W - 2 * M)
+    d.text((M, y), q, font=qf, fill=GOLD)
+    d.text((M, y + 150), "Comment your guess, then keep watching.",
+           font=font("Inter-SemiBold.otf", 38), fill=CREAM)
+    return img
+
+
+def make_video(hook_path, card_path, out_path, hook_s=3, card_s=5):
+    """Two scenes: the hook (photo + question), then the price card, each with a slow push-in.
+    Silent H.264, 30 fps, about 8 seconds."""
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return False
-    frames = seconds * 30
-    vf = (f"scale=2160:3840,zoompan=z='1+0.06*on/{frames}':x='iw/2-(iw/zoom/2)':"
-          f"y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,format=yuv420p")
-    cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(still_path), "-vf", vf,
-           "-frames:v", str(frames), "-c:v", "libx264", "-preset", "medium", "-crf", "20",
-           "-movflags", "+faststart", str(out_path)]
+    fade = 0.4
+
+    def scene(n, secs):
+        frames = int(secs * 30)
+        return (f"[{n}:v]scale=2160:3840,zoompan=z='1+0.05*on/{frames}':x='iw/2-(iw/zoom/2)':"
+                f"y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,setsar=1[v{n}]")
+    graph = ";".join([scene(0, hook_s), scene(1, card_s),
+                      f"[v0][v1]xfade=transition=slideup:duration={fade}:offset={hook_s - fade},format=yuv420p[out]"])
+    cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(hook_path), "-i", str(card_path),
+           "-filter_complex", graph, "-map", "[out]", "-c:v", "libx264", "-preset", "medium",
+           "-crf", "20", "-movflags", "+faststart", str(out_path)]
     return subprocess.run(cmd).returncode == 0
 
 
@@ -437,17 +484,26 @@ def captions(lot, cfg):
              "with or endorsed by the U.S. government. All bidding and purchases take place through the "
              "official government auction websites. Prices and availability are subject to change.")
     hook = HOOKS[cat]
-    tags = " ".join(cfg["hashtags"])
+    question = f"Guess what this {name} is going for 👇"
+    short_name = clip(name, 48)
+    a = "an" if short_name[:1].lower() in "aeiou" else "a"
+    stop = "" if short_name.endswith("…") else "."
+    tag_list = list(dict.fromkeys(cfg["hashtags"] + CATEGORY_TAGS.get(cat, [])))
+    tags = " ".join(tag_list)
+    follow = "Follow for a new government auction find every day."
 
     facts = [name, bid_line, close_line]
     if place:
         facts.append(f"Location: {place}")
     if agency:
         facts.append(f"Seller: {agency}")
-    long = "\n".join([hook, "", *facts, "", find, cfg["signup_line"], "", legal])
+    long = "\n".join([question, "", hook, *facts, "", "What's your max bid? Comment it.", follow,
+                      "", find, cfg["signup_line"], "", legal])
     long_link = "\n".join([hook, "", *facts, "", f"Listing: {url}", "", legal])
     # YouTube Shorts do not make description links clickable, so point to the channel link too.
-    long_yt = "\n".join([hook, "", *facts, "", "Bid link: tap the link on our channel page.",
+    long_yt = "\n".join([question, "", hook, *facts, "", "What's your max bid? Comment it.",
+                          "Subscribe for a new government auction find every day.",
+                          "", "Bid link: tap the link on our channel page.",
                           f"Listing: {url}", "", legal])
     short = f"{hook} {name}. {bid_line}. {close_line.replace('Closes: ', 'Closes ')}."
 
@@ -456,9 +512,9 @@ def captions(lot, cfg):
         "facebook": clip(long_link, LIMITS["facebook"]),
         "threads": clip(f"{short}\n\n{url}\nNot affiliated with GSA.", LIMITS["threads"]),
         "x": clip(f"{hook} {name}. {bid_line}.", LIMITS["x"] - 25) + " " + url,
-        "tiktok_title": clip(f"{hook} {name}", LIMITS["tiktok_title"]),
+        "tiktok_title": clip(f"Uncle Sam is selling {a} {short_name}{stop} Guess the bid?", LIMITS["tiktok_title"]),
         "tiktok": clip(long + "\n\n" + tags, LIMITS["tiktok"]),
-        "youtube_title": clip(f"{name} | {f'${bid:,.0f} bid' if bid else 'Open for bids'}",
+        "youtube_title": clip(f"The government is selling {a} {short_name}{stop} Guess the bid?",
                               LIMITS["youtube_title"] - 8) + " #Shorts",
         "youtube": clip(long_yt, LIMITS["youtube"]),
         "pinterest_title": clip(name, LIMITS["pinterest_title"]),
@@ -878,7 +934,9 @@ def main():
         watermark = args.sample
         render(lot, (1080, 1350), cfg, watermark, photo).save(folder / "portrait.png")
         render(lot, (1080, 1920), cfg, watermark, photo).save(folder / "vertical.png")
-        video = False if args.no_video else make_video(folder / "vertical.png", folder / "short.mp4")
+        render_hook(lot, photo).save(folder / "hook.jpg", quality=88)
+        video = False if args.no_video else make_video(folder / "hook.jpg", folder / "vertical.png",
+                                                       folder / "short.mp4")
         caps = captions(lot, cfg)
         (folder / "captions.json").write_text(json.dumps(caps, indent=2, ensure_ascii=False))
         img_name = re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(lot)) + ".jpg"
