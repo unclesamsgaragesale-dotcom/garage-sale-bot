@@ -18,7 +18,10 @@
   "contact_email": "unclesamsgaragesale@gmail.com",
   "followups_per_day": 1,
   "tuning": {
-    "category_bonus": {},
+    "category_bonus": {
+      "HEAVY EQUIPMENT": 2,
+      "VEHICLE": -2
+    },
     "extra_tags": {}
   }
 }

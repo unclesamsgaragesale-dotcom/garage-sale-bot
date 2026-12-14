@@ -41,8 +41,22 @@
     "start_bidders": 5,
     "title": "2014 Polaris Gem Esv"
   },
+  "2-1-QSC-I-27-081-003": {
+    "bid": 5710.0,
+    "bidders": 9,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-18T00:00:00",
+    "folder": "out/2026-12-14/01-john-deere-tractor",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27081003.jpg",
+    "place": "Bedford, MA",
+    "posted": "2026-12-14",
+    "start_bid": 5710.0,
+    "start_bidders": 9,
+    "title": "John Deere Tractor"
+  },
   "2-1-QSC-I-27-085-024": {
-    "bid": 23100.0,
+    "bid": 23700.0,
     "bidders": 7,
     "category": "BOAT",
     "closes": "2026-12-15T00:00:00",
@@ -54,6 +68,34 @@
     "start_bid": 6100.0,
     "start_bidders": 2,
     "title": "Vessel and Trailer"
+  },
+  "2-1-QSC-I-27-091-012": {
+    "bid": 15600.0,
+    "bidders": 12,
+    "category": "VEHICLE",
+    "closes": "2026-12-18T00:00:00",
+    "folder": "out/2026-12-14/02-2021-chevrolet-silverado",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091012.jpg",
+    "place": "Ludington, MI",
+    "posted": "2026-12-14",
+    "start_bid": 15600.0,
+    "start_bidders": 12,
+    "title": "2021 Chevrolet Silverado"
+  },
+  "2-1-QSC-I-27-091-025": {
+    "bid": 200.0,
+    "bidders": 2,
+    "category": "BOAT",
+    "closes": "2026-12-18T00:00:00",
+    "folder": "out/2026-12-14/03-1992-aluminum-14-jon-boat-and-boat-trail",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091025.jpg",
+    "place": "Oakland City, IN",
+    "posted": "2026-12-14",
+    "start_bid": 200.0,
+    "start_bidders": 2,
+    "title": "1992 Aluminum 14' Jon Boat and Boat Trailer"
   },
   "2-1-QSC-I-27-095-009": {
     "bid": 5600.0,
@@ -84,8 +126,8 @@
     "title": "1979 Backhoe, Case 580C"
   },
   "3-1-QSC-I-27-108-015": {
-    "bid": 1500.0,
-    "bidders": 2,
+    "bid": 1573.0,
+    "bidders": 3,
     "category": "POWERSPORTS",
     "closes": "2026-12-16T00:00:00",
     "folder": "out/2026-12-11/03-2007-polaris-ranger-r07rf68ad-6x6-off-ro",
@@ -98,7 +140,7 @@
     "title": "2007 Polaris Ranger R07RF68AD 6x6 Off-Road Utility Vehicle"
   },
   "3-1-QSC-I-27-110-042": {
-    "bid": 20225.0,
+    "bid": 22585.0,
     "bidders": 18,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-14T00:00:00",
@@ -112,8 +154,8 @@
     "title": "Bobcat T770 Compact Track Loader"
   },
   "3-1-QSC-I-27-114-011": {
-    "bid": 11025.0,
-    "bidders": 8,
+    "bid": 15520.0,
+    "bidders": 9,
     "category": "VEHICLE",
     "closes": "2026-12-16T00:00:00",
     "folder": "out/2026-12-12/02-2017-dodge-ram-2500",

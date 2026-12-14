@@ -1,5 +1,44 @@
 [
   {
+    "lot": "2-1-QSC-I-27-091-025",
+    "posted": "2026-12-14",
+    "title": "1992 Aluminum 14' Jon Boat and Boat Trailer",
+    "category": "BOAT",
+    "bid": 200.0,
+    "bidders": 2,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Oakland City, IN",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385781",
+    "img": "2-1-QSC-I-27-091-025.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091025.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-012",
+    "posted": "2026-12-14",
+    "title": "2021 Chevrolet Silverado",
+    "category": "VEHICLE",
+    "bid": 15600.0,
+    "bidders": 12,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Ludington, MI",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385771",
+    "img": "2-1-QSC-I-27-091-012.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091012.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-081-003",
+    "posted": "2026-12-14",
+    "title": "John Deere Tractor",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 5710.0,
+    "bidders": 9,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Bedford, MA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386092",
+    "img": "2-1-QSC-I-27-081-003.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27081003.jpg"
+  },
+  {
     "lot": "3-1-QSC-I-27-120-019",
     "posted": "2026-12-13",
     "title": "Skytrak Forklift",
@@ -65,19 +104,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27114011.jpg"
   },
   {
-    "lot": "1-1-QSC-I-27-073-026",
-    "posted": "2026-12-12",
-    "title": "John Deere Tractor",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 3687.0,
-    "bidders": 9,
-    "closes": "2026-12-14T00:00:00",
-    "place": "Fort Mitchell, AL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384796",
-    "img": "1-1-QSC-I-27-073-026.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073026.jpg"
-  },
-  {
     "lot": "3-1-QSC-I-27-108-015",
     "posted": "2026-12-11",
     "title": "2007 Polaris Ranger R07RF68AD 6x6 Off-Road Utility Vehicle",
@@ -89,58 +115,6 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385759",
     "img": "3-1-QSC-I-27-108-015.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27108015.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-105-026",
-    "posted": "2026-12-11",
-    "title": "1979 Backhoe, Case 580C",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 10100.0,
-    "bidders": 12,
-    "closes": "2026-12-14T00:00:00",
-    "place": "Loveland, CO",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385333",
-    "img": "3-1-QSC-I-27-105-026.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27105026.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-073-027",
-    "posted": "2026-12-11",
-    "title": "Mahindra Retriever UTV",
-    "category": "VEHICLE",
-    "bid": 2510.0,
-    "bidders": 6,
-    "closes": "2026-12-14T00:00:00",
-    "place": "Fort Mitchell, AL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384797",
-    "img": "1-1-QSC-I-27-073-027.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073027.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-110-042",
-    "posted": "2026-12-10",
-    "title": "Bobcat T770 Compact Track Loader",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 13925.0,
-    "bidders": 13,
-    "closes": "2026-12-14T00:00:00",
-    "place": "Leavenworth, KS",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385534",
-    "img": "3-1-QSC-I-27-110-042.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27110042.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-073-033",
-    "posted": "2026-12-10",
-    "title": "2014 Polaris Gem Esv",
-    "category": "POWERSPORTS",
-    "bid": 600.0,
-    "bidders": 5,
-    "closes": "2026-12-14T00:00:00",
-    "place": "Marion, IL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/384803",
-    "img": "1-1-QSC-I-27-073-033.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073033.jpg"
   },
   {
     "lot": "2-1-QSC-I-27-085-024",
