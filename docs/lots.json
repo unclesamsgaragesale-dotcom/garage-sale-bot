@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-114-004",
+    "posted": "2026-12-15",
+    "title": "Lowe Model 16 Aluminum Boat",
+    "category": "BOAT",
+    "bid": 60.0,
+    "bidders": 1,
+    "closes": "2026-12-17T00:00:00",
+    "place": "Togiak, AK",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385862",
+    "img": "4-1-QSC-I-27-114-004.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27114004.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-010",
+    "posted": "2026-12-15",
+    "title": "2017 Ford F150",
+    "category": "VEHICLE",
+    "bid": 4544.0,
+    "bidders": 11,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Tallahassee, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385769",
+    "img": "2-1-QSC-I-27-091-010.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091010.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-013",
+    "posted": "2026-12-15",
+    "title": "2003 New Holland Tractor TL100",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 7510.0,
+    "bidders": 8,
+    "closes": "2026-12-19T00:00:00",
+    "place": "Holloman, NM",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385726",
+    "img": "1-1-QSC-I-27-083-013.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083013.jpg"
+  },
+  {
     "lot": "2-1-QSC-I-27-091-025",
     "posted": "2026-12-14",
     "title": "1992 Aluminum 14' Jon Boat and Boat Trailer",
@@ -115,18 +154,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385759",
     "img": "3-1-QSC-I-27-108-015.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27108015.jpg"
-  },
-  {
-    "lot": "2-1-QSC-I-27-085-024",
-    "posted": "2026-12-09",
-    "title": "Vessel and Trailer",
-    "category": "BOAT",
-    "bid": 6100.0,
-    "bidders": 2,
-    "closes": "2026-12-15T00:00:00",
-    "place": "St Augustine, FL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385660",
-    "img": "2-1-QSC-I-27-085-024.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27085024.jpg"
   }
 ]

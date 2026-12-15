@@ -41,9 +41,23 @@
     "start_bidders": 5,
     "title": "2014 Polaris Gem Esv"
   },
+  "1-1-QSC-I-27-083-013": {
+    "bid": 7510.0,
+    "bidders": 8,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-19T00:00:00",
+    "folder": "out/2026-12-15/01-2003-new-holland-tractor-tl100",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083013.jpg",
+    "place": "Holloman, NM",
+    "posted": "2026-12-15",
+    "start_bid": 7510.0,
+    "start_bidders": 8,
+    "title": "2003 New Holland Tractor TL100"
+  },
   "2-1-QSC-I-27-081-003": {
-    "bid": 5710.0,
-    "bidders": 9,
+    "bid": 7000.0,
+    "bidders": 11,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/01-john-deere-tractor",
@@ -56,8 +70,8 @@
     "title": "John Deere Tractor"
   },
   "2-1-QSC-I-27-085-024": {
-    "bid": 23700.0,
-    "bidders": 7,
+    "bid": 24400.0,
+    "bidders": 8,
     "category": "BOAT",
     "closes": "2026-12-15T00:00:00",
     "folder": "out/2026-12-09/03-vessel-and-trailer",
@@ -69,8 +83,22 @@
     "start_bidders": 2,
     "title": "Vessel and Trailer"
   },
+  "2-1-QSC-I-27-091-010": {
+    "bid": 4544.0,
+    "bidders": 11,
+    "category": "VEHICLE",
+    "closes": "2026-12-18T00:00:00",
+    "folder": "out/2026-12-15/02-2017-ford-f150",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091010.jpg",
+    "place": "Tallahassee, FL",
+    "posted": "2026-12-15",
+    "start_bid": 4544.0,
+    "start_bidders": 11,
+    "title": "2017 Ford F150"
+  },
   "2-1-QSC-I-27-091-012": {
-    "bid": 15600.0,
+    "bid": 20100.0,
     "bidders": 12,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
@@ -98,8 +126,8 @@
     "title": "1992 Aluminum 14' Jon Boat and Boat Trailer"
   },
   "2-1-QSC-I-27-095-009": {
-    "bid": 5600.0,
-    "bidders": 8,
+    "bid": 6162.0,
+    "bidders": 9,
     "category": "VEHICLE",
     "closes": "2026-12-17T00:00:00",
     "folder": "out/2026-12-13/01-2013-ford-f-350",
@@ -145,7 +173,7 @@
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-14T00:00:00",
     "folder": "out/2026-12-10/01-bobcat-t770-compact-track-loader",
-    "followup": null,
+    "followup": "2026-12-15",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27110042.jpg",
     "place": "Leavenworth, KS",
     "posted": "2026-12-10",
@@ -182,8 +210,8 @@
     "title": "Aircraft Tow Bars 2EA"
   },
   "3-1-QSC-I-27-120-019": {
-    "bid": 2065.0,
-    "bidders": 7,
+    "bid": 2277.0,
+    "bidders": 8,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-16T00:00:00",
     "folder": "out/2026-12-13/02-skytrak-forklift",
@@ -208,5 +236,19 @@
     "start_bid": 100.0,
     "start_bidders": 1,
     "title": "Aircraft Weather Radar"
+  },
+  "4-1-QSC-I-27-114-004": {
+    "bid": 60.0,
+    "bidders": 1,
+    "category": "BOAT",
+    "closes": "2026-12-17T00:00:00",
+    "folder": "out/2026-12-15/03-lowe-model-16-aluminum-boat",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27114004.jpg",
+    "place": "Togiak, AK",
+    "posted": "2026-12-15",
+    "start_bid": 60.0,
+    "start_bidders": 1,
+    "title": "Lowe Model 16 Aluminum Boat"
   }
 }

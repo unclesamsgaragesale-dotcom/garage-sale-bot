@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-083-013",
+    "score": 87,
+    "folder": "out/2026-12-15/01-2003-new-holland-tractor-tl100",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385726"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-010",
+    "score": 82,
+    "folder": "out/2026-12-15/02-2017-ford-f150",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385769"
+  },
+  {
+    "lot": "4-1-QSC-I-27-114-004",
+    "score": 81,
+    "folder": "out/2026-12-15/03-lowe-model-16-aluminum-boat",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385862"
+  },
+  {
+    "lot": "3-1-QSC-I-27-110-042-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-15/91-closed-bobcat-t770-compact-track-loader",
+    "video": true,
+    "listing": ""
+  }
+]
