@@ -55,9 +55,23 @@
     "start_bidders": 8,
     "title": "2003 New Holland Tractor TL100"
   },
+  "1-1-QSC-I-27-083-036": {
+    "bid": 4990.0,
+    "bidders": 10,
+    "category": "SURPLUS",
+    "closes": "2026-12-19T00:00:00",
+    "folder": "out/2026-12-16/03-international-4800",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083036.jpg",
+    "place": "Zanesville, OH",
+    "posted": "2026-12-16",
+    "start_bid": 4990.0,
+    "start_bidders": 10,
+    "title": "International 4800"
+  },
   "2-1-QSC-I-27-081-003": {
-    "bid": 7000.0,
-    "bidders": 11,
+    "bid": 9020.0,
+    "bidders": 12,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/01-john-deere-tractor",
@@ -75,7 +89,7 @@
     "category": "BOAT",
     "closes": "2026-12-15T00:00:00",
     "folder": "out/2026-12-09/03-vessel-and-trailer",
-    "followup": null,
+    "followup": "2026-12-16",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27085024.jpg",
     "place": "St Augustine, FL",
     "posted": "2026-12-09",
@@ -83,9 +97,23 @@
     "start_bidders": 2,
     "title": "Vessel and Trailer"
   },
+  "2-1-QSC-I-27-090-021": {
+    "bid": 1300.0,
+    "bidders": 4,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-18T00:00:00",
+    "folder": "out/2026-12-16/01-clark-caterpillar-forklifts",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27090021.jpg",
+    "place": "Newport News, VA",
+    "posted": "2026-12-16",
+    "start_bid": 1300.0,
+    "start_bidders": 4,
+    "title": "Clark & Caterpillar Forklifts"
+  },
   "2-1-QSC-I-27-091-010": {
-    "bid": 4544.0,
-    "bidders": 11,
+    "bid": 5900.0,
+    "bidders": 13,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-15/02-2017-ford-f150",
@@ -94,6 +122,20 @@
     "place": "Tallahassee, FL",
     "posted": "2026-12-15",
     "start_bid": 4544.0,
+    "start_bidders": 11,
+    "title": "2017 Ford F150"
+  },
+  "2-1-QSC-I-27-091-011": {
+    "bid": 7100.0,
+    "bidders": 11,
+    "category": "VEHICLE",
+    "closes": "2026-12-18T00:00:00",
+    "folder": "out/2026-12-16/02-2017-ford-f150",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091011.jpg",
+    "place": "Tallahassee, FL",
+    "posted": "2026-12-16",
+    "start_bid": 7100.0,
     "start_bidders": 11,
     "title": "2017 Ford F150"
   },
@@ -126,7 +168,7 @@
     "title": "1992 Aluminum 14' Jon Boat and Boat Trailer"
   },
   "2-1-QSC-I-27-095-009": {
-    "bid": 6162.0,
+    "bid": 7850.0,
     "bidders": 9,
     "category": "VEHICLE",
     "closes": "2026-12-17T00:00:00",
@@ -182,8 +224,8 @@
     "title": "Bobcat T770 Compact Track Loader"
   },
   "3-1-QSC-I-27-114-011": {
-    "bid": 15520.0,
-    "bidders": 9,
+    "bid": 16000.0,
+    "bidders": 10,
     "category": "VEHICLE",
     "closes": "2026-12-16T00:00:00",
     "folder": "out/2026-12-12/02-2017-dodge-ram-2500",
@@ -210,8 +252,8 @@
     "title": "Aircraft Tow Bars 2EA"
   },
   "3-1-QSC-I-27-120-019": {
-    "bid": 2277.0,
-    "bidders": 8,
+    "bid": 3908.0,
+    "bidders": 12,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-16T00:00:00",
     "folder": "out/2026-12-13/02-skytrak-forklift",

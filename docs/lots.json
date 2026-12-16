@@ -1,5 +1,44 @@
 [
   {
+    "lot": "2-1-QSC-I-27-091-011",
+    "posted": "2026-12-16",
+    "title": "2017 Ford F150",
+    "category": "VEHICLE",
+    "bid": 7100.0,
+    "bidders": 11,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Tallahassee, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385770",
+    "img": "2-1-QSC-I-27-091-011.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091011.jpg"
+  },
+  {
+    "lot": "2-1-QSC-I-27-090-021",
+    "posted": "2026-12-16",
+    "title": "Clark & Caterpillar Forklifts",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 1300.0,
+    "bidders": 4,
+    "closes": "2026-12-18T00:00:00",
+    "place": "Newport News, VA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385804",
+    "img": "2-1-QSC-I-27-090-021.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27090021.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-036",
+    "posted": "2026-12-16",
+    "title": "International 4800",
+    "category": "SURPLUS",
+    "bid": 4990.0,
+    "bidders": 10,
+    "closes": "2026-12-19T00:00:00",
+    "place": "Zanesville, OH",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385747",
+    "img": "1-1-QSC-I-27-083-036.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083036.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-114-004",
     "posted": "2026-12-15",
     "title": "Lowe Model 16 Aluminum Boat",
@@ -78,32 +117,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27081003.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-120-019",
-    "posted": "2026-12-13",
-    "title": "Skytrak Forklift",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 2065.0,
-    "bidders": 7,
-    "closes": "2026-12-16T00:00:00",
-    "place": "North Little Rock, AR",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385643",
-    "img": "3-1-QSC-I-27-120-019.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27120019.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-120-013",
-    "posted": "2026-12-13",
-    "title": "Aircraft Tow Bars 2EA",
-    "category": "AIRCRAFT",
-    "bid": 0.0,
-    "bidders": 0,
-    "closes": "2026-12-16T00:00:00",
-    "place": "North Little Rock, AR",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385637",
-    "img": "3-1-QSC-I-27-120-013.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27120013.jpg"
-  },
-  {
     "lot": "2-1-QSC-I-27-095-009",
     "posted": "2026-12-13",
     "title": "2013 Ford F-350",
@@ -128,31 +141,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386158",
     "img": "4-1-QSC-I-27-094-024.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27094024.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-114-011",
-    "posted": "2026-12-12",
-    "title": "2017 Dodge Ram 2500",
-    "category": "VEHICLE",
-    "bid": 11025.0,
-    "bidders": 8,
-    "closes": "2026-12-16T00:00:00",
-    "place": "Lewistown, MT",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385594",
-    "img": "3-1-QSC-I-27-114-011.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27114011.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-108-015",
-    "posted": "2026-12-11",
-    "title": "2007 Polaris Ranger R07RF68AD 6x6 Off-Road Utility Vehicle",
-    "category": "POWERSPORTS",
-    "bid": 1500.0,
-    "bidders": 2,
-    "closes": "2026-12-16T00:00:00",
-    "place": "Cayuga, ND",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385759",
-    "img": "3-1-QSC-I-27-108-015.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27108015.jpg"
   }
 ]

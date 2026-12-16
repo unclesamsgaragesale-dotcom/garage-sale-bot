@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "2-1-QSC-I-27-090-021",
+    "score": 81,
+    "folder": "out/2026-12-16/01-clark-caterpillar-forklifts",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385804"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-011",
+    "score": 80,
+    "folder": "out/2026-12-16/02-2017-ford-f150",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385770"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-036",
+    "score": 65,
+    "folder": "out/2026-12-16/03-international-4800",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385747"
+  },
+  {
+    "lot": "2-1-QSC-I-27-085-024-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-16/91-closed-vessel-and-trailer",
+    "video": true,
+    "listing": ""
+  }
+]
