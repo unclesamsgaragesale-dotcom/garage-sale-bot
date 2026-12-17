@@ -41,9 +41,23 @@
     "start_bidders": 5,
     "title": "2014 Polaris Gem Esv"
   },
+  "1-1-QSC-I-27-083-009": {
+    "bid": 4730.0,
+    "bidders": 3,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-19T00:00:00",
+    "folder": "out/2026-12-17/01-2009-hyster-h50ft-forklift",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083009.jpg",
+    "place": "Eglin Afb, FL",
+    "posted": "2026-12-17",
+    "start_bid": 4730.0,
+    "start_bidders": 3,
+    "title": "2009 Hyster H50FT Forklift"
+  },
   "1-1-QSC-I-27-083-013": {
-    "bid": 7510.0,
-    "bidders": 8,
+    "bid": 9360.0,
+    "bidders": 10,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-19T00:00:00",
     "folder": "out/2026-12-15/01-2003-new-holland-tractor-tl100",
@@ -54,6 +68,34 @@
     "start_bid": 7510.0,
     "start_bidders": 8,
     "title": "2003 New Holland Tractor TL100"
+  },
+  "1-1-QSC-I-27-083-015": {
+    "bid": 4010.0,
+    "bidders": 10,
+    "category": "VEHICLE",
+    "closes": "2026-12-19T00:00:00",
+    "folder": "out/2026-12-17/02-2004-chevrolet-tahoe",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083015.jpg",
+    "place": "Eglin Afb, FL",
+    "posted": "2026-12-17",
+    "start_bid": 4010.0,
+    "start_bidders": 10,
+    "title": "2004 Chevrolet Tahoe"
+  },
+  "1-1-QSC-I-27-083-032": {
+    "bid": 2610.0,
+    "bidders": 10,
+    "category": "SURPLUS",
+    "closes": "2026-12-19T00:00:00",
+    "folder": "out/2026-12-17/03-2011-volvo-dd22",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083032.jpg",
+    "place": "Beale Afb, CA",
+    "posted": "2026-12-17",
+    "start_bid": 2610.0,
+    "start_bidders": 10,
+    "title": "2011 Volvo DD22"
   },
   "1-1-QSC-I-27-083-036": {
     "bid": 4990.0,
@@ -70,8 +112,8 @@
     "title": "International 4800"
   },
   "2-1-QSC-I-27-081-003": {
-    "bid": 9020.0,
-    "bidders": 12,
+    "bid": 9910.0,
+    "bidders": 13,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/01-john-deere-tractor",
@@ -98,8 +140,8 @@
     "title": "Vessel and Trailer"
   },
   "2-1-QSC-I-27-090-021": {
-    "bid": 1300.0,
-    "bidders": 4,
+    "bid": 1850.0,
+    "bidders": 6,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-16/01-clark-caterpillar-forklifts",
@@ -112,8 +154,8 @@
     "title": "Clark & Caterpillar Forklifts"
   },
   "2-1-QSC-I-27-091-010": {
-    "bid": 5900.0,
-    "bidders": 13,
+    "bid": 8100.0,
+    "bidders": 15,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-15/02-2017-ford-f150",
@@ -126,8 +168,8 @@
     "title": "2017 Ford F150"
   },
   "2-1-QSC-I-27-091-011": {
-    "bid": 7100.0,
-    "bidders": 11,
+    "bid": 8400.0,
+    "bidders": 15,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-16/02-2017-ford-f150",
@@ -229,7 +271,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-16T00:00:00",
     "folder": "out/2026-12-12/02-2017-dodge-ram-2500",
-    "followup": null,
+    "followup": "2026-12-17",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27114011.jpg",
     "place": "Lewistown, MT",
     "posted": "2026-12-12",
@@ -280,8 +322,8 @@
     "title": "Aircraft Weather Radar"
   },
   "4-1-QSC-I-27-114-004": {
-    "bid": 60.0,
-    "bidders": 1,
+    "bid": 80.0,
+    "bidders": 2,
     "category": "BOAT",
     "closes": "2026-12-17T00:00:00",
     "folder": "out/2026-12-15/03-lowe-model-16-aluminum-boat",

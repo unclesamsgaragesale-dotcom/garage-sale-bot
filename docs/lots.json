@@ -1,5 +1,44 @@
 [
   {
+    "lot": "1-1-QSC-I-27-083-032",
+    "posted": "2026-12-17",
+    "title": "2011 Volvo DD22",
+    "category": "SURPLUS",
+    "bid": 2610.0,
+    "bidders": 10,
+    "closes": "2026-12-19T00:00:00",
+    "place": "Beale Afb, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385744",
+    "img": "1-1-QSC-I-27-083-032.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083032.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-015",
+    "posted": "2026-12-17",
+    "title": "2004 Chevrolet Tahoe",
+    "category": "VEHICLE",
+    "bid": 4010.0,
+    "bidders": 10,
+    "closes": "2026-12-19T00:00:00",
+    "place": "Eglin Afb, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385728",
+    "img": "1-1-QSC-I-27-083-015.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083015.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-009",
+    "posted": "2026-12-17",
+    "title": "2009 Hyster H50FT Forklift",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 4730.0,
+    "bidders": 3,
+    "closes": "2026-12-19T00:00:00",
+    "place": "Eglin Afb, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385722",
+    "img": "1-1-QSC-I-27-083-009.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083009.jpg"
+  },
+  {
     "lot": "2-1-QSC-I-27-091-011",
     "posted": "2026-12-16",
     "title": "2017 Ford F150",
@@ -37,19 +76,6 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385747",
     "img": "1-1-QSC-I-27-083-036.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083036.jpg"
-  },
-  {
-    "lot": "4-1-QSC-I-27-114-004",
-    "posted": "2026-12-15",
-    "title": "Lowe Model 16 Aluminum Boat",
-    "category": "BOAT",
-    "bid": 60.0,
-    "bidders": 1,
-    "closes": "2026-12-17T00:00:00",
-    "place": "Togiak, AK",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385862",
-    "img": "4-1-QSC-I-27-114-004.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27114004.jpg"
   },
   {
     "lot": "2-1-QSC-I-27-091-010",
@@ -115,19 +141,6 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386092",
     "img": "2-1-QSC-I-27-081-003.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27081003.jpg"
-  },
-  {
-    "lot": "2-1-QSC-I-27-095-009",
-    "posted": "2026-12-13",
-    "title": "2013 Ford F-350",
-    "category": "VEHICLE",
-    "bid": 5600.0,
-    "bidders": 8,
-    "closes": "2026-12-17T00:00:00",
-    "place": "Brunswick, GA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386021",
-    "img": "2-1-QSC-I-27-095-009.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27095009.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-094-024",

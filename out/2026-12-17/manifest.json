@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-083-009",
+    "score": 80,
+    "folder": "out/2026-12-17/01-2009-hyster-h50ft-forklift",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385722"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-015",
+    "score": 80,
+    "folder": "out/2026-12-17/02-2004-chevrolet-tahoe",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385728"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-032",
+    "score": 65,
+    "folder": "out/2026-12-17/03-2011-volvo-dd22",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385744"
+  },
+  {
+    "lot": "3-1-QSC-I-27-114-011-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-17/91-closed-2017-dodge-ram-2500",
+    "video": true,
+    "listing": ""
+  }
+]
