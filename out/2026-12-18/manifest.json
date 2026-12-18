@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-083-025",
+    "score": 83,
+    "folder": "out/2026-12-18/01-2012-chevrolet-colorado",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385737"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-004",
+    "score": 75,
+    "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386319"
+  },
+  {
+    "lot": "4-1-QSC-I-27-116-001",
+    "score": 65,
+    "folder": "out/2026-12-18/03-1983-cessna-u206g",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385685"
+  },
+  {
+    "lot": "3-1-QSC-I-27-105-026-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-18/91-closed-1979-backhoe-case-580c",
+    "video": true,
+    "listing": ""
+  }
+]

@@ -83,6 +83,20 @@
     "start_bidders": 10,
     "title": "2004 Chevrolet Tahoe"
   },
+  "1-1-QSC-I-27-083-025": {
+    "bid": 2110.0,
+    "bidders": 11,
+    "category": "VEHICLE",
+    "closes": "2026-12-19T00:00:00",
+    "folder": "out/2026-12-18/01-2012-chevrolet-colorado",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083025.jpg",
+    "place": "Columbus, MS",
+    "posted": "2026-12-18",
+    "start_bid": 2110.0,
+    "start_bidders": 11,
+    "title": "2012 Chevrolet Colorado"
+  },
   "1-1-QSC-I-27-083-032": {
     "bid": 2610.0,
     "bidders": 10,
@@ -98,8 +112,8 @@
     "title": "2011 Volvo DD22"
   },
   "1-1-QSC-I-27-083-036": {
-    "bid": 4990.0,
-    "bidders": 10,
+    "bid": 5140.0,
+    "bidders": 12,
     "category": "SURPLUS",
     "closes": "2026-12-19T00:00:00",
     "folder": "out/2026-12-16/03-international-4800",
@@ -112,8 +126,8 @@
     "title": "International 4800"
   },
   "2-1-QSC-I-27-081-003": {
-    "bid": 9910.0,
-    "bidders": 13,
+    "bid": 10110.0,
+    "bidders": 15,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/01-john-deere-tractor",
@@ -140,8 +154,8 @@
     "title": "Vessel and Trailer"
   },
   "2-1-QSC-I-27-090-021": {
-    "bid": 1850.0,
-    "bidders": 6,
+    "bid": 4500.0,
+    "bidders": 7,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-16/01-clark-caterpillar-forklifts",
@@ -154,7 +168,7 @@
     "title": "Clark & Caterpillar Forklifts"
   },
   "2-1-QSC-I-27-091-010": {
-    "bid": 8100.0,
+    "bid": 8378.0,
     "bidders": 15,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
@@ -168,7 +182,7 @@
     "title": "2017 Ford F150"
   },
   "2-1-QSC-I-27-091-011": {
-    "bid": 8400.0,
+    "bid": 8700.0,
     "bidders": 15,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
@@ -182,8 +196,8 @@
     "title": "2017 Ford F150"
   },
   "2-1-QSC-I-27-091-012": {
-    "bid": 20100.0,
-    "bidders": 12,
+    "bid": 25408.0,
+    "bidders": 14,
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/02-2021-chevrolet-silverado",
@@ -229,7 +243,7 @@
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-14T00:00:00",
     "folder": "out/2026-12-11/01-1979-backhoe-case-580c",
-    "followup": null,
+    "followup": "2026-12-18",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27105026.jpg",
     "place": "Loveland, CO",
     "posted": "2026-12-11",
@@ -307,6 +321,20 @@
     "start_bidders": 7,
     "title": "Skytrak Forklift"
   },
+  "3-1-QSC-I-27-124-004": {
+    "bid": 15025.0,
+    "bidders": 9,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124004.jpg",
+    "place": "Worland, WY",
+    "posted": "2026-12-18",
+    "start_bid": 15025.0,
+    "start_bidders": 9,
+    "title": "2016 Bobcat Loader Skidsteer"
+  },
   "4-1-QSC-I-27-094-024": {
     "bid": 1425.0,
     "bidders": 2,
@@ -334,5 +362,19 @@
     "start_bid": 60.0,
     "start_bidders": 1,
     "title": "Lowe Model 16 Aluminum Boat"
+  },
+  "4-1-QSC-I-27-116-001": {
+    "bid": 0.0,
+    "bidders": 0,
+    "category": "AIRCRAFT",
+    "closes": "2026-12-24T00:00:00",
+    "folder": "out/2026-12-18/03-1983-cessna-u206g",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116001.jpg",
+    "place": "Fort Worth, TX",
+    "posted": "2026-12-18",
+    "start_bid": 0.0,
+    "start_bidders": 0,
+    "title": "1983 Cessna U206G"
   }
 }

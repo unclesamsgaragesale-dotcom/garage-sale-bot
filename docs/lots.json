@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-116-001",
+    "posted": "2026-12-18",
+    "title": "1983 Cessna U206G",
+    "category": "AIRCRAFT",
+    "bid": 0.0,
+    "bidders": 0,
+    "closes": "2026-12-24T00:00:00",
+    "place": "Fort Worth, TX",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385685",
+    "img": "4-1-QSC-I-27-116-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116001.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-004",
+    "posted": "2026-12-18",
+    "title": "2016 Bobcat Loader Skidsteer",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 15025.0,
+    "bidders": 9,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Worland, WY",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386319",
+    "img": "3-1-QSC-I-27-124-004.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124004.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-025",
+    "posted": "2026-12-18",
+    "title": "2012 Chevrolet Colorado",
+    "category": "VEHICLE",
+    "bid": 2110.0,
+    "bidders": 11,
+    "closes": "2026-12-19T00:00:00",
+    "place": "Columbus, MS",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385737",
+    "img": "1-1-QSC-I-27-083-025.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083025.jpg"
+  },
+  {
     "lot": "1-1-QSC-I-27-083-032",
     "posted": "2026-12-17",
     "title": "2011 Volvo DD22",
@@ -39,32 +78,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083009.jpg"
   },
   {
-    "lot": "2-1-QSC-I-27-091-011",
-    "posted": "2026-12-16",
-    "title": "2017 Ford F150",
-    "category": "VEHICLE",
-    "bid": 7100.0,
-    "bidders": 11,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Tallahassee, FL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385770",
-    "img": "2-1-QSC-I-27-091-011.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091011.jpg"
-  },
-  {
-    "lot": "2-1-QSC-I-27-090-021",
-    "posted": "2026-12-16",
-    "title": "Clark & Caterpillar Forklifts",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 1300.0,
-    "bidders": 4,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Newport News, VA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385804",
-    "img": "2-1-QSC-I-27-090-021.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27090021.jpg"
-  },
-  {
     "lot": "1-1-QSC-I-27-083-036",
     "posted": "2026-12-16",
     "title": "International 4800",
@@ -78,19 +91,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083036.jpg"
   },
   {
-    "lot": "2-1-QSC-I-27-091-010",
-    "posted": "2026-12-15",
-    "title": "2017 Ford F150",
-    "category": "VEHICLE",
-    "bid": 4544.0,
-    "bidders": 11,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Tallahassee, FL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385769",
-    "img": "2-1-QSC-I-27-091-010.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091010.jpg"
-  },
-  {
     "lot": "1-1-QSC-I-27-083-013",
     "posted": "2026-12-15",
     "title": "2003 New Holland Tractor TL100",
@@ -102,57 +102,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385726",
     "img": "1-1-QSC-I-27-083-013.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083013.jpg"
-  },
-  {
-    "lot": "2-1-QSC-I-27-091-025",
-    "posted": "2026-12-14",
-    "title": "1992 Aluminum 14' Jon Boat and Boat Trailer",
-    "category": "BOAT",
-    "bid": 200.0,
-    "bidders": 2,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Oakland City, IN",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385781",
-    "img": "2-1-QSC-I-27-091-025.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091025.jpg"
-  },
-  {
-    "lot": "2-1-QSC-I-27-091-012",
-    "posted": "2026-12-14",
-    "title": "2021 Chevrolet Silverado",
-    "category": "VEHICLE",
-    "bid": 15600.0,
-    "bidders": 12,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Ludington, MI",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385771",
-    "img": "2-1-QSC-I-27-091-012.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091012.jpg"
-  },
-  {
-    "lot": "2-1-QSC-I-27-081-003",
-    "posted": "2026-12-14",
-    "title": "John Deere Tractor",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 5710.0,
-    "bidders": 9,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Bedford, MA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386092",
-    "img": "2-1-QSC-I-27-081-003.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27081003.jpg"
-  },
-  {
-    "lot": "4-1-QSC-I-27-094-024",
-    "posted": "2026-12-12",
-    "title": "Aircraft Weather Radar",
-    "category": "AIRCRAFT",
-    "bid": 100.0,
-    "bidders": 1,
-    "closes": "2026-12-18T00:00:00",
-    "place": "Redmond, OR",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386158",
-    "img": "4-1-QSC-I-27-094-024.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27094024.jpg"
   }
 ]
