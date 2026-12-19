@@ -41,6 +41,20 @@
     "start_bidders": 5,
     "title": "2014 Polaris Gem Esv"
   },
+  "1-1-QSC-I-27-081-006": {
+    "bid": 5040.0,
+    "bidders": 10,
+    "category": "VEHICLE",
+    "closes": "2026-12-21T00:00:00",
+    "folder": "out/2026-12-19/01-2017-ford-transit-van",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27081006.jpg",
+    "place": "Wilmington, DE",
+    "posted": "2026-12-19",
+    "start_bid": 5040.0,
+    "start_bidders": 10,
+    "title": "2017 Ford Transit Van"
+  },
   "1-1-QSC-I-27-083-009": {
     "bid": 4730.0,
     "bidders": 3,
@@ -56,8 +70,8 @@
     "title": "2009 Hyster H50FT Forklift"
   },
   "1-1-QSC-I-27-083-013": {
-    "bid": 9360.0,
-    "bidders": 10,
+    "bid": 9706.0,
+    "bidders": 11,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-19T00:00:00",
     "folder": "out/2026-12-15/01-2003-new-holland-tractor-tl100",
@@ -98,8 +112,8 @@
     "title": "2012 Chevrolet Colorado"
   },
   "1-1-QSC-I-27-083-032": {
-    "bid": 2610.0,
-    "bidders": 10,
+    "bid": 4310.0,
+    "bidders": 11,
     "category": "SURPLUS",
     "closes": "2026-12-19T00:00:00",
     "folder": "out/2026-12-17/03-2011-volvo-dd22",
@@ -112,7 +126,7 @@
     "title": "2011 Volvo DD22"
   },
   "1-1-QSC-I-27-083-036": {
-    "bid": 5140.0,
+    "bid": 5570.0,
     "bidders": 12,
     "category": "SURPLUS",
     "closes": "2026-12-19T00:00:00",
@@ -201,7 +215,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/02-2021-chevrolet-silverado",
-    "followup": null,
+    "followup": "2026-12-19",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091012.jpg",
     "place": "Ludington, MI",
     "posted": "2026-12-14",
@@ -322,8 +336,8 @@
     "title": "Skytrak Forklift"
   },
   "3-1-QSC-I-27-124-004": {
-    "bid": 15025.0,
-    "bidders": 9,
+    "bid": 18025.0,
+    "bidders": 10,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
@@ -376,5 +390,33 @@
     "start_bid": 0.0,
     "start_bidders": 0,
     "title": "1983 Cessna U206G"
+  },
+  "4-1-QSC-I-27-120-019": {
+    "bid": 4710.0,
+    "bidders": 6,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-19/02-skidsteer-loader",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120019.jpg",
+    "place": "Sausalito, CA",
+    "posted": "2026-12-19",
+    "start_bid": 4710.0,
+    "start_bidders": 6,
+    "title": "Skidsteer Loader"
+  },
+  "4-1-QSC-I-27-122-004": {
+    "bid": 5500.0,
+    "bidders": 3,
+    "category": "BOAT",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-19/03-24-foot-rigid-inflatable-boat-hull-no-24",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122004.jpg",
+    "place": "San Diego, CA",
+    "posted": "2026-12-19",
+    "start_bid": 5500.0,
+    "start_bidders": 3,
+    "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629"
   }
 }

@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-081-006",
+    "score": 84,
+    "folder": "out/2026-12-19/01-2017-ford-transit-van",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385404"
+  },
+  {
+    "lot": "4-1-QSC-I-27-120-019",
+    "score": 84,
+    "folder": "out/2026-12-19/02-skidsteer-loader",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386306"
+  },
+  {
+    "lot": "4-1-QSC-I-27-122-004",
+    "score": 66,
+    "folder": "out/2026-12-19/03-24-foot-rigid-inflatable-boat-hull-no-24",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386274"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-012-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-19/91-closed-2021-chevrolet-silverado",
+    "video": true,
+    "listing": ""
+  }
+]

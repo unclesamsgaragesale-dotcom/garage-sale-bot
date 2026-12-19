@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-122-004",
+    "posted": "2026-12-19",
+    "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629",
+    "category": "BOAT",
+    "bid": 5500.0,
+    "bidders": 3,
+    "closes": "2026-12-29T00:00:00",
+    "place": "San Diego, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386274",
+    "img": "4-1-QSC-I-27-122-004.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122004.jpg"
+  },
+  {
+    "lot": "4-1-QSC-I-27-120-019",
+    "posted": "2026-12-19",
+    "title": "Skidsteer Loader",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 4710.0,
+    "bidders": 6,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Sausalito, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386306",
+    "img": "4-1-QSC-I-27-120-019.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120019.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-081-006",
+    "posted": "2026-12-19",
+    "title": "2017 Ford Transit Van",
+    "category": "VEHICLE",
+    "bid": 5040.0,
+    "bidders": 10,
+    "closes": "2026-12-21T00:00:00",
+    "place": "Wilmington, DE",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385404",
+    "img": "1-1-QSC-I-27-081-006.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27081006.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-116-001",
     "posted": "2026-12-18",
     "title": "1983 Cessna U206G",
@@ -24,83 +63,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386319",
     "img": "3-1-QSC-I-27-124-004.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124004.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-083-025",
-    "posted": "2026-12-18",
-    "title": "2012 Chevrolet Colorado",
-    "category": "VEHICLE",
-    "bid": 2110.0,
-    "bidders": 11,
-    "closes": "2026-12-19T00:00:00",
-    "place": "Columbus, MS",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385737",
-    "img": "1-1-QSC-I-27-083-025.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083025.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-083-032",
-    "posted": "2026-12-17",
-    "title": "2011 Volvo DD22",
-    "category": "SURPLUS",
-    "bid": 2610.0,
-    "bidders": 10,
-    "closes": "2026-12-19T00:00:00",
-    "place": "Beale Afb, CA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385744",
-    "img": "1-1-QSC-I-27-083-032.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083032.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-083-015",
-    "posted": "2026-12-17",
-    "title": "2004 Chevrolet Tahoe",
-    "category": "VEHICLE",
-    "bid": 4010.0,
-    "bidders": 10,
-    "closes": "2026-12-19T00:00:00",
-    "place": "Eglin Afb, FL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385728",
-    "img": "1-1-QSC-I-27-083-015.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083015.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-083-009",
-    "posted": "2026-12-17",
-    "title": "2009 Hyster H50FT Forklift",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 4730.0,
-    "bidders": 3,
-    "closes": "2026-12-19T00:00:00",
-    "place": "Eglin Afb, FL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385722",
-    "img": "1-1-QSC-I-27-083-009.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083009.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-083-036",
-    "posted": "2026-12-16",
-    "title": "International 4800",
-    "category": "SURPLUS",
-    "bid": 4990.0,
-    "bidders": 10,
-    "closes": "2026-12-19T00:00:00",
-    "place": "Zanesville, OH",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385747",
-    "img": "1-1-QSC-I-27-083-036.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083036.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-083-013",
-    "posted": "2026-12-15",
-    "title": "2003 New Holland Tractor TL100",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 7510.0,
-    "bidders": 8,
-    "closes": "2026-12-19T00:00:00",
-    "place": "Holloman, NM",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385726",
-    "img": "1-1-QSC-I-27-083-013.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083013.jpg"
   }
 ]
