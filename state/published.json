@@ -64,6 +64,16 @@
     "due": "2026-12-10T23:02:49.000Z",
     "mode": "live"
   },
+  "1-1-QSC-I-27-079-016@instagram": {
+    "buffer_post": "6b27d221425e7504c4a74067",
+    "due": "2026-12-20T18:03:25.000Z",
+    "mode": "live"
+  },
+  "1-1-QSC-I-27-079-016@tiktok": {
+    "buffer_post": "6b27d220425e7504c4a74065",
+    "due": "2026-12-20T18:03:25.000Z",
+    "mode": "live"
+  },
   "1-1-QSC-I-27-081-006@instagram": {
     "buffer_post": "6b26808eb69b913abbc8f4e9",
     "due": "2026-12-19T13:18:08.000Z",
@@ -222,6 +232,16 @@
   "2-1-QSC-I-27-078-021@tiktok": {
     "buffer_post": "6b16ae6b4f61affd200219c6",
     "due": "2026-12-07T18:02:31.000Z",
+    "mode": "live"
+  },
+  "2-1-QSC-I-27-081-003-closed@instagram": {
+    "buffer_post": "6b27d223544619e1600bc90e",
+    "due": "2026-12-20T23:03:25.000Z",
+    "mode": "live"
+  },
+  "2-1-QSC-I-27-081-003-closed@tiktok": {
+    "buffer_post": "6b27d223c7a6e541bd38574b",
+    "due": "2026-12-20T23:03:25.000Z",
     "mode": "live"
   },
   "2-1-QSC-I-27-081-003@instagram": {
@@ -574,6 +594,21 @@
     "due": "2026-12-18T18:03:06.000Z",
     "mode": "live"
   },
+  "3-1-QSC-I-27-124-006@instagram": {
+    "buffer_post": "6b27d2208853afb10b32084a",
+    "due": "2026-12-20T13:18:25.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-124-006@tiktok": {
+    "buffer_post": "6b27d21e425e7504c4a73f70",
+    "due": "2026-12-20T13:18:25.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-124-006@youtube": {
+    "buffer_post": "6b27d21e425e7504c4a73f73",
+    "due": "2026-12-20T13:18:25.000Z",
+    "mode": "live"
+  },
   "4-1-QSC-I-27-062-021@instagram": {
     "buffer_post": "6b12b9f752f78f3bb21f6f30",
     "due": "2026-12-04T23:02:41.000Z",
@@ -632,6 +667,16 @@
   "4-1-QSC-I-27-116-001@tiktok": {
     "buffer_post": "6b252f0e897aab219c5c8998",
     "due": "2026-12-18T23:03:06.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-116-003@instagram": {
+    "buffer_post": "6b27d222425e7504c4a74097",
+    "due": "2026-12-20T23:03:25.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-116-003@tiktok": {
+    "buffer_post": "6b27d222425e7504c4a7407f",
+    "due": "2026-12-20T23:03:25.000Z",
     "mode": "live"
   },
   "4-1-QSC-I-27-120-019@instagram": {
