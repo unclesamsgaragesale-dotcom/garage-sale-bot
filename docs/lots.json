@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-116-003",
+    "posted": "2026-12-20",
+    "title": "2004 Cessna 206H - 2068226",
+    "category": "AIRCRAFT",
+    "bid": 0.0,
+    "bidders": 0,
+    "closes": "2026-12-24T00:00:00",
+    "place": "Fort Worth, TX",
+    "url": "https://www.gsaauctions.gov/auctions/preview/385687",
+    "img": "4-1-QSC-I-27-116-003.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116003.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-006",
+    "posted": "2026-12-20",
+    "title": "2018 Ford F-150",
+    "category": "VEHICLE",
+    "bid": 8325.0,
+    "bidders": 11,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Casper, WY",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386321",
+    "img": "3-1-QSC-I-27-124-006.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124006.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-079-016",
+    "posted": "2026-12-20",
+    "title": "Gantry Crane",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 132.0,
+    "bidders": 5,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Montevallo, AL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386169",
+    "img": "1-1-QSC-I-27-079-016.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27079016.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-122-004",
     "posted": "2026-12-19",
     "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629",

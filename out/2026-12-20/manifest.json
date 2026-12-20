@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "3-1-QSC-I-27-124-006",
+    "score": 86,
+    "folder": "out/2026-12-20/01-2018-ford-f-150",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386321"
+  },
+  {
+    "lot": "1-1-QSC-I-27-079-016",
+    "score": 85,
+    "folder": "out/2026-12-20/02-gantry-crane",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386169"
+  },
+  {
+    "lot": "4-1-QSC-I-27-116-003",
+    "score": 71,
+    "folder": "out/2026-12-20/03-2004-cessna-206h-2068226",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/385687"
+  },
+  {
+    "lot": "2-1-QSC-I-27-081-003-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-20/91-closed-john-deere-tractor",
+    "video": true,
+    "listing": ""
+  }
+]

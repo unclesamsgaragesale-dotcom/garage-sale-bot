@@ -41,6 +41,20 @@
     "start_bidders": 5,
     "title": "2014 Polaris Gem Esv"
   },
+  "1-1-QSC-I-27-079-016": {
+    "bid": 132.0,
+    "bidders": 5,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-20/02-gantry-crane",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27079016.jpg",
+    "place": "Montevallo, AL",
+    "posted": "2026-12-20",
+    "start_bid": 132.0,
+    "start_bidders": 5,
+    "title": "Gantry Crane"
+  },
   "1-1-QSC-I-27-081-006": {
     "bid": 5040.0,
     "bidders": 10,
@@ -145,7 +159,7 @@
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-14/01-john-deere-tractor",
-    "followup": null,
+    "followup": "2026-12-20",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27081003.jpg",
     "place": "Bedford, MA",
     "posted": "2026-12-14",
@@ -336,8 +350,8 @@
     "title": "Skytrak Forklift"
   },
   "3-1-QSC-I-27-124-004": {
-    "bid": 18025.0,
-    "bidders": 10,
+    "bid": 22064.0,
+    "bidders": 12,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
@@ -348,6 +362,20 @@
     "start_bid": 15025.0,
     "start_bidders": 9,
     "title": "2016 Bobcat Loader Skidsteer"
+  },
+  "3-1-QSC-I-27-124-006": {
+    "bid": 8325.0,
+    "bidders": 11,
+    "category": "VEHICLE",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-20/01-2018-ford-f-150",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124006.jpg",
+    "place": "Casper, WY",
+    "posted": "2026-12-20",
+    "start_bid": 8325.0,
+    "start_bidders": 11,
+    "title": "2018 Ford F-150"
   },
   "4-1-QSC-I-27-094-024": {
     "bid": 1425.0,
@@ -391,9 +419,23 @@
     "start_bidders": 0,
     "title": "1983 Cessna U206G"
   },
+  "4-1-QSC-I-27-116-003": {
+    "bid": 0.0,
+    "bidders": 0,
+    "category": "AIRCRAFT",
+    "closes": "2026-12-24T00:00:00",
+    "folder": "out/2026-12-20/03-2004-cessna-206h-2068226",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116003.jpg",
+    "place": "Fort Worth, TX",
+    "posted": "2026-12-20",
+    "start_bid": 0.0,
+    "start_bidders": 0,
+    "title": "2004 Cessna 206H - 2068226"
+  },
   "4-1-QSC-I-27-120-019": {
-    "bid": 4710.0,
-    "bidders": 6,
+    "bid": 4910.0,
+    "bidders": 7,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-19/02-skidsteer-loader",
