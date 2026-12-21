@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-120-013",
+    "posted": "2026-12-21",
+    "title": "Pettibone Forklift",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 760.0,
+    "bidders": 5,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Lower Lake, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386301",
+    "img": "4-1-QSC-I-27-120-013.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120013.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-007",
+    "posted": "2026-12-21",
+    "title": "2018 Dodge Ram",
+    "category": "VEHICLE",
+    "bid": 6775.0,
+    "bidders": 8,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Rock Springs, WY",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386322",
+    "img": "3-1-QSC-I-27-124-007.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124007.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-032",
+    "posted": "2026-12-21",
+    "title": "2006 Lund Boat",
+    "category": "BOAT",
+    "bid": 1100.0,
+    "bidders": 2,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Gaylord, MI",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386697",
+    "img": "1-1-QSC-I-27-086-032.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086032.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-116-003",
     "posted": "2026-12-20",
     "title": "2004 Cessna 206H - 2068226",
@@ -63,19 +102,6 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386306",
     "img": "4-1-QSC-I-27-120-019.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120019.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-081-006",
-    "posted": "2026-12-19",
-    "title": "2017 Ford Transit Van",
-    "category": "VEHICLE",
-    "bid": 5040.0,
-    "bidders": 10,
-    "closes": "2026-12-21T00:00:00",
-    "place": "Wilmington, DE",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385404",
-    "img": "1-1-QSC-I-27-081-006.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27081006.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-116-001",

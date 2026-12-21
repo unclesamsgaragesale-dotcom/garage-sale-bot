@@ -56,8 +56,8 @@
     "title": "Gantry Crane"
   },
   "1-1-QSC-I-27-081-006": {
-    "bid": 5040.0,
-    "bidders": 10,
+    "bid": 7798.0,
+    "bidders": 13,
     "category": "VEHICLE",
     "closes": "2026-12-21T00:00:00",
     "folder": "out/2026-12-19/01-2017-ford-transit-van",
@@ -89,7 +89,7 @@
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-19T00:00:00",
     "folder": "out/2026-12-15/01-2003-new-holland-tractor-tl100",
-    "followup": null,
+    "followup": "2026-12-21",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27083013.jpg",
     "place": "Holloman, NM",
     "posted": "2026-12-15",
@@ -152,6 +152,20 @@
     "start_bid": 4990.0,
     "start_bidders": 10,
     "title": "International 4800"
+  },
+  "1-1-QSC-I-27-086-032": {
+    "bid": 1100.0,
+    "bidders": 2,
+    "category": "BOAT",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-21/03-2006-lund-boat",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086032.jpg",
+    "place": "Gaylord, MI",
+    "posted": "2026-12-21",
+    "start_bid": 1100.0,
+    "start_bidders": 2,
+    "title": "2006 Lund Boat"
   },
   "2-1-QSC-I-27-081-003": {
     "bid": 10110.0,
@@ -350,8 +364,8 @@
     "title": "Skytrak Forklift"
   },
   "3-1-QSC-I-27-124-004": {
-    "bid": 22064.0,
-    "bidders": 12,
+    "bid": 27025.0,
+    "bidders": 15,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
@@ -364,8 +378,8 @@
     "title": "2016 Bobcat Loader Skidsteer"
   },
   "3-1-QSC-I-27-124-006": {
-    "bid": 8325.0,
-    "bidders": 11,
+    "bid": 9100.0,
+    "bidders": 13,
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-20/01-2018-ford-f-150",
@@ -376,6 +390,20 @@
     "start_bid": 8325.0,
     "start_bidders": 11,
     "title": "2018 Ford F-150"
+  },
+  "3-1-QSC-I-27-124-007": {
+    "bid": 6775.0,
+    "bidders": 8,
+    "category": "VEHICLE",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-21/02-2018-dodge-ram",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124007.jpg",
+    "place": "Rock Springs, WY",
+    "posted": "2026-12-21",
+    "start_bid": 6775.0,
+    "start_bidders": 8,
+    "title": "2018 Dodge Ram"
   },
   "4-1-QSC-I-27-094-024": {
     "bid": 1425.0,
@@ -433,9 +461,23 @@
     "start_bidders": 0,
     "title": "2004 Cessna 206H - 2068226"
   },
+  "4-1-QSC-I-27-120-013": {
+    "bid": 760.0,
+    "bidders": 5,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-21/01-pettibone-forklift",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120013.jpg",
+    "place": "Lower Lake, CA",
+    "posted": "2026-12-21",
+    "start_bid": 760.0,
+    "start_bidders": 5,
+    "title": "Pettibone Forklift"
+  },
   "4-1-QSC-I-27-120-019": {
-    "bid": 4910.0,
-    "bidders": 7,
+    "bid": 6010.0,
+    "bidders": 8,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-19/02-skidsteer-loader",

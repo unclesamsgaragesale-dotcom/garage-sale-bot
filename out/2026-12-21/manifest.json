@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "4-1-QSC-I-27-120-013",
+    "score": 87,
+    "folder": "out/2026-12-21/01-pettibone-forklift",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386301"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-007",
+    "score": 82,
+    "folder": "out/2026-12-21/02-2018-dodge-ram",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386322"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-032",
+    "score": 74,
+    "folder": "out/2026-12-21/03-2006-lund-boat",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386697"
+  },
+  {
+    "lot": "1-1-QSC-I-27-083-013-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-21/91-closed-2003-new-holland-tractor-tl100",
+    "video": true,
+    "listing": ""
+  }
+]
