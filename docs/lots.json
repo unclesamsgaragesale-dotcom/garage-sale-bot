@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-120-012",
+    "posted": "2026-12-22",
+    "title": "Hyster Forklift",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 1110.0,
+    "bidders": 4,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Paynes Creek, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386300",
+    "img": "4-1-QSC-I-27-120-012.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120012.jpg"
+  },
+  {
+    "lot": "4-1-QSC-I-27-120-005",
+    "posted": "2026-12-22",
+    "title": "2024 Nissan Titan",
+    "category": "VEHICLE",
+    "bid": 25030.0,
+    "bidders": 10,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Prescott Valley, AZ",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386293",
+    "img": "4-1-QSC-I-27-120-005.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120005.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-009",
+    "posted": "2026-12-22",
+    "title": "2007 Polaris R07RF68AF",
+    "category": "POWERSPORTS",
+    "bid": 1000.0,
+    "bidders": 1,
+    "closes": "2026-12-23T00:00:00",
+    "place": "Saint George, UT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386324",
+    "img": "3-1-QSC-I-27-124-009.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124009.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-120-013",
     "posted": "2026-12-21",
     "title": "Pettibone Forklift",

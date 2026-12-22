@@ -20,9 +20,8 @@
   "tuning": {
     "category_bonus": {
       "HEAVY EQUIPMENT": 7,
-      "BOAT": 2,
-      "AIRCRAFT": -6,
-      "VEHICLE": -1
+      "AIRCRAFT": -8,
+      "VEHICLE": 1
     },
     "extra_tags": {}
   }

@@ -42,7 +42,7 @@
     "title": "2014 Polaris Gem Esv"
   },
   "1-1-QSC-I-27-079-016": {
-    "bid": 132.0,
+    "bid": 225.0,
     "bidders": 5,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
@@ -154,8 +154,8 @@
     "title": "International 4800"
   },
   "1-1-QSC-I-27-086-032": {
-    "bid": 1100.0,
-    "bidders": 2,
+    "bid": 1300.0,
+    "bidders": 4,
     "category": "BOAT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-21/03-2006-lund-boat",
@@ -229,7 +229,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-16/02-2017-ford-f150",
-    "followup": null,
+    "followup": "2026-12-22",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091011.jpg",
     "place": "Tallahassee, FL",
     "posted": "2026-12-16",
@@ -364,8 +364,8 @@
     "title": "Skytrak Forklift"
   },
   "3-1-QSC-I-27-124-004": {
-    "bid": 27025.0,
-    "bidders": 15,
+    "bid": 41525.0,
+    "bidders": 18,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
@@ -378,8 +378,8 @@
     "title": "2016 Bobcat Loader Skidsteer"
   },
   "3-1-QSC-I-27-124-006": {
-    "bid": 9100.0,
-    "bidders": 13,
+    "bid": 10000.0,
+    "bidders": 14,
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-20/01-2018-ford-f-150",
@@ -392,7 +392,7 @@
     "title": "2018 Ford F-150"
   },
   "3-1-QSC-I-27-124-007": {
-    "bid": 6775.0,
+    "bid": 7520.0,
     "bidders": 8,
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
@@ -404,6 +404,20 @@
     "start_bid": 6775.0,
     "start_bidders": 8,
     "title": "2018 Dodge Ram"
+  },
+  "3-1-QSC-I-27-124-009": {
+    "bid": 1000.0,
+    "bidders": 1,
+    "category": "POWERSPORTS",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-22/03-2007-polaris-r07rf68af",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124009.jpg",
+    "place": "Saint George, UT",
+    "posted": "2026-12-22",
+    "start_bid": 1000.0,
+    "start_bidders": 1,
+    "title": "2007 Polaris R07RF68AF"
   },
   "4-1-QSC-I-27-094-024": {
     "bid": 1425.0,
@@ -461,9 +475,37 @@
     "start_bidders": 0,
     "title": "2004 Cessna 206H - 2068226"
   },
+  "4-1-QSC-I-27-120-005": {
+    "bid": 25030.0,
+    "bidders": 10,
+    "category": "VEHICLE",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-22/01-2024-nissan-titan",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120005.jpg",
+    "place": "Prescott Valley, AZ",
+    "posted": "2026-12-22",
+    "start_bid": 25030.0,
+    "start_bidders": 10,
+    "title": "2024 Nissan Titan"
+  },
+  "4-1-QSC-I-27-120-012": {
+    "bid": 1110.0,
+    "bidders": 4,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-23T00:00:00",
+    "folder": "out/2026-12-22/02-hyster-forklift",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120012.jpg",
+    "place": "Paynes Creek, CA",
+    "posted": "2026-12-22",
+    "start_bid": 1110.0,
+    "start_bidders": 4,
+    "title": "Hyster Forklift"
+  },
   "4-1-QSC-I-27-120-013": {
-    "bid": 760.0,
-    "bidders": 5,
+    "bid": 790.0,
+    "bidders": 8,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-21/01-pettibone-forklift",
@@ -476,7 +518,7 @@
     "title": "Pettibone Forklift"
   },
   "4-1-QSC-I-27-120-019": {
-    "bid": 6010.0,
+    "bid": 10000.0,
     "bidders": 8,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
@@ -490,8 +532,8 @@
     "title": "Skidsteer Loader"
   },
   "4-1-QSC-I-27-122-004": {
-    "bid": 5500.0,
-    "bidders": 3,
+    "bid": 5800.0,
+    "bidders": 4,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-19/03-24-foot-rigid-inflatable-boat-hull-no-24",

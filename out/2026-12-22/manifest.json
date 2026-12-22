@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "4-1-QSC-I-27-120-005",
+    "score": 86,
+    "folder": "out/2026-12-22/01-2024-nissan-titan",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386293"
+  },
+  {
+    "lot": "4-1-QSC-I-27-120-012",
+    "score": 86,
+    "folder": "out/2026-12-22/02-hyster-forklift",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386300"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-009",
+    "score": 76,
+    "folder": "out/2026-12-22/03-2007-polaris-r07rf68af",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386324"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-011-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-22/91-closed-2017-ford-f150",
+    "video": true,
+    "listing": ""
+  }
+]
