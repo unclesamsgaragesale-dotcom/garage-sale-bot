@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "4-1-QSC-V-27-011-001",
+    "score": 83,
+    "folder": "out/2026-12-23/01-2009-chevrolet-malibu",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386220"
+  },
+  {
+    "lot": "1-1-QSC-I-27-094-015",
+    "score": 80,
+    "folder": "out/2026-12-23/02-2009-john-deere-310j-backhoe",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386742"
+  },
+  {
+    "lot": "4-1-QSC-I-27-122-001",
+    "score": 74,
+    "folder": "out/2026-12-23/03-7-meter-rigid-inflatable-boat-hull-no-7m",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386271"
+  },
+  {
+    "lot": "2-1-QSC-I-27-091-010-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-23/91-closed-2017-ford-f150",
+    "video": true,
+    "listing": ""
+  }
+]

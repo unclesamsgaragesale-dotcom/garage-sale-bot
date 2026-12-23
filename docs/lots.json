@@ -1,68 +1,42 @@
 [
   {
-    "lot": "4-1-QSC-I-27-120-012",
-    "posted": "2026-12-22",
-    "title": "Hyster Forklift",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 1110.0,
-    "bidders": 4,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Paynes Creek, CA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386300",
-    "img": "4-1-QSC-I-27-120-012.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120012.jpg"
-  },
-  {
-    "lot": "4-1-QSC-I-27-120-005",
-    "posted": "2026-12-22",
-    "title": "2024 Nissan Titan",
+    "lot": "4-1-QSC-V-27-011-001",
+    "posted": "2026-12-23",
+    "title": "2009 Chevrolet Malibu",
     "category": "VEHICLE",
-    "bid": 25030.0,
-    "bidders": 10,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Prescott Valley, AZ",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386293",
-    "img": "4-1-QSC-I-27-120-005.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120005.jpg"
+    "bid": 2755.0,
+    "bidders": 7,
+    "closes": "2026-12-24T00:00:00",
+    "place": "Phoenix, AZ",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386220",
+    "img": "4-1-QSC-V-27-011-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCV27011001.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-124-009",
-    "posted": "2026-12-22",
-    "title": "2007 Polaris R07RF68AF",
-    "category": "POWERSPORTS",
-    "bid": 1000.0,
-    "bidders": 1,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Saint George, UT",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386324",
-    "img": "3-1-QSC-I-27-124-009.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124009.jpg"
+    "lot": "4-1-QSC-I-27-122-001",
+    "posted": "2026-12-23",
+    "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0113",
+    "category": "BOAT",
+    "bid": 7000.0,
+    "bidders": 2,
+    "closes": "2026-12-29T00:00:00",
+    "place": "San Diego, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386271",
+    "img": "4-1-QSC-I-27-122-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122001.jpg"
   },
   {
-    "lot": "4-1-QSC-I-27-120-013",
-    "posted": "2026-12-21",
-    "title": "Pettibone Forklift",
+    "lot": "1-1-QSC-I-27-094-015",
+    "posted": "2026-12-23",
+    "title": "2009 John Deere 310J Backhoe",
     "category": "HEAVY EQUIPMENT",
-    "bid": 760.0,
-    "bidders": 5,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Lower Lake, CA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386301",
-    "img": "4-1-QSC-I-27-120-013.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120013.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-124-007",
-    "posted": "2026-12-21",
-    "title": "2018 Dodge Ram",
-    "category": "VEHICLE",
-    "bid": 6775.0,
-    "bidders": 8,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Rock Springs, WY",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386322",
-    "img": "3-1-QSC-I-27-124-007.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124007.jpg"
+    "bid": 7577.0,
+    "bidders": 6,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Montevallo, AL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386742",
+    "img": "1-1-QSC-I-27-094-015.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094015.jpg"
   },
   {
     "lot": "1-1-QSC-I-27-086-032",
@@ -91,32 +65,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116003.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-124-006",
-    "posted": "2026-12-20",
-    "title": "2018 Ford F-150",
-    "category": "VEHICLE",
-    "bid": 8325.0,
-    "bidders": 11,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Casper, WY",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386321",
-    "img": "3-1-QSC-I-27-124-006.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124006.jpg"
-  },
-  {
-    "lot": "1-1-QSC-I-27-079-016",
-    "posted": "2026-12-20",
-    "title": "Gantry Crane",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 132.0,
-    "bidders": 5,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Montevallo, AL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386169",
-    "img": "1-1-QSC-I-27-079-016.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27079016.jpg"
-  },
-  {
     "lot": "4-1-QSC-I-27-122-004",
     "posted": "2026-12-19",
     "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629",
@@ -130,19 +78,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122004.jpg"
   },
   {
-    "lot": "4-1-QSC-I-27-120-019",
-    "posted": "2026-12-19",
-    "title": "Skidsteer Loader",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 4710.0,
-    "bidders": 6,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Sausalito, CA",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386306",
-    "img": "4-1-QSC-I-27-120-019.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120019.jpg"
-  },
-  {
     "lot": "4-1-QSC-I-27-116-001",
     "posted": "2026-12-18",
     "title": "1983 Cessna U206G",
@@ -154,18 +89,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/385685",
     "img": "4-1-QSC-I-27-116-001.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116001.jpg"
-  },
-  {
-    "lot": "3-1-QSC-I-27-124-004",
-    "posted": "2026-12-18",
-    "title": "2016 Bobcat Loader Skidsteer",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 15025.0,
-    "bidders": 9,
-    "closes": "2026-12-23T00:00:00",
-    "place": "Worland, WY",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386319",
-    "img": "3-1-QSC-I-27-124-004.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124004.jpg"
   }
 ]

@@ -42,8 +42,8 @@
     "title": "2014 Polaris Gem Esv"
   },
   "1-1-QSC-I-27-079-016": {
-    "bid": 225.0,
-    "bidders": 5,
+    "bid": 301.0,
+    "bidders": 6,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-20/02-gantry-crane",
@@ -154,8 +154,8 @@
     "title": "International 4800"
   },
   "1-1-QSC-I-27-086-032": {
-    "bid": 1300.0,
-    "bidders": 4,
+    "bid": 3103.0,
+    "bidders": 8,
     "category": "BOAT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-21/03-2006-lund-boat",
@@ -166,6 +166,20 @@
     "start_bid": 1100.0,
     "start_bidders": 2,
     "title": "2006 Lund Boat"
+  },
+  "1-1-QSC-I-27-094-015": {
+    "bid": 7577.0,
+    "bidders": 6,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-23/02-2009-john-deere-310j-backhoe",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094015.jpg",
+    "place": "Montevallo, AL",
+    "posted": "2026-12-23",
+    "start_bid": 7577.0,
+    "start_bidders": 6,
+    "title": "2009 John Deere 310J Backhoe"
   },
   "2-1-QSC-I-27-081-003": {
     "bid": 10110.0,
@@ -215,7 +229,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-18T00:00:00",
     "folder": "out/2026-12-15/02-2017-ford-f150",
-    "followup": null,
+    "followup": "2026-12-23",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27091010.jpg",
     "place": "Tallahassee, FL",
     "posted": "2026-12-15",
@@ -364,8 +378,8 @@
     "title": "Skytrak Forklift"
   },
   "3-1-QSC-I-27-124-004": {
-    "bid": 41525.0,
-    "bidders": 18,
+    "bid": 46525.0,
+    "bidders": 20,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
@@ -378,8 +392,8 @@
     "title": "2016 Bobcat Loader Skidsteer"
   },
   "3-1-QSC-I-27-124-006": {
-    "bid": 10000.0,
-    "bidders": 14,
+    "bid": 10525.0,
+    "bidders": 16,
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-20/01-2018-ford-f-150",
@@ -392,8 +406,8 @@
     "title": "2018 Ford F-150"
   },
   "3-1-QSC-I-27-124-007": {
-    "bid": 7520.0,
-    "bidders": 8,
+    "bid": 12520.0,
+    "bidders": 10,
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-21/02-2018-dodge-ram",
@@ -476,8 +490,8 @@
     "title": "2004 Cessna 206H - 2068226"
   },
   "4-1-QSC-I-27-120-005": {
-    "bid": 25030.0,
-    "bidders": 10,
+    "bid": 28510.0,
+    "bidders": 12,
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-22/01-2024-nissan-titan",
@@ -504,8 +518,8 @@
     "title": "Hyster Forklift"
   },
   "4-1-QSC-I-27-120-013": {
-    "bid": 790.0,
-    "bidders": 8,
+    "bid": 1000.0,
+    "bidders": 9,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-21/01-pettibone-forklift",
@@ -531,6 +545,20 @@
     "start_bidders": 6,
     "title": "Skidsteer Loader"
   },
+  "4-1-QSC-I-27-122-001": {
+    "bid": 7000.0,
+    "bidders": 2,
+    "category": "BOAT",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-23/03-7-meter-rigid-inflatable-boat-hull-no-7m",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122001.jpg",
+    "place": "San Diego, CA",
+    "posted": "2026-12-23",
+    "start_bid": 7000.0,
+    "start_bidders": 2,
+    "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0113"
+  },
   "4-1-QSC-I-27-122-004": {
     "bid": 5800.0,
     "bidders": 4,
@@ -544,5 +572,19 @@
     "start_bid": 5500.0,
     "start_bidders": 3,
     "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629"
+  },
+  "4-1-QSC-V-27-011-001": {
+    "bid": 2755.0,
+    "bidders": 7,
+    "category": "VEHICLE",
+    "closes": "2026-12-24T00:00:00",
+    "folder": "out/2026-12-23/01-2009-chevrolet-malibu",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCV27011001.jpg",
+    "place": "Phoenix, AZ",
+    "posted": "2026-12-23",
+    "start_bid": 2755.0,
+    "start_bidders": 7,
+    "title": "2009 Chevrolet Malibu"
   }
 }
