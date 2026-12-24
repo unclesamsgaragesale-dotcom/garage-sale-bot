@@ -21,9 +21,9 @@
     "category_bonus": {
       "HEAVY EQUIPMENT": 9,
       "AIRCRAFT": -8,
-      "VEHICLE": 1,
-      "POWERSPORTS": -2,
-      "BOAT": 2
+      "VEHICLE": 2,
+      "POWERSPORTS": -4,
+      "BOAT": 4
     },
     "extra_tags": {}
   }

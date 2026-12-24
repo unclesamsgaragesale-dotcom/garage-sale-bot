@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-086-011",
+    "score": 91,
+    "folder": "out/2026-12-24/01-2018-ram-2500",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386675"
+  },
+  {
+    "lot": "1-1-QSC-I-27-094-003",
+    "score": 89,
+    "folder": "out/2026-12-24/02-john-deere-770-tractor",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386730"
+  },
+  {
+    "lot": "4-1-QSC-I-27-122-002",
+    "score": 76,
+    "folder": "out/2026-12-24/03-7-meter-rigid-inflatable-boat-hull-no-7m",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386272"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-004-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-24/91-closed-2016-bobcat-loader-skidsteer",
+    "video": true,
+    "listing": ""
+  }
+]

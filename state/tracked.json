@@ -153,9 +153,23 @@
     "start_bidders": 10,
     "title": "International 4800"
   },
+  "1-1-QSC-I-27-086-011": {
+    "bid": 15300.0,
+    "bidders": 14,
+    "category": "VEHICLE",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-24/01-2018-ram-2500",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086011.jpg",
+    "place": "Saucier, MS",
+    "posted": "2026-12-24",
+    "start_bid": 15300.0,
+    "start_bidders": 14,
+    "title": "2018 Ram 2500"
+  },
   "1-1-QSC-I-27-086-032": {
-    "bid": 3103.0,
-    "bidders": 8,
+    "bid": 4288.0,
+    "bidders": 9,
     "category": "BOAT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-21/03-2006-lund-boat",
@@ -167,9 +181,23 @@
     "start_bidders": 2,
     "title": "2006 Lund Boat"
   },
+  "1-1-QSC-I-27-094-003": {
+    "bid": 2700.0,
+    "bidders": 5,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-24/02-john-deere-770-tractor",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094003.jpg",
+    "place": "West Haven, CT",
+    "posted": "2026-12-24",
+    "start_bid": 2700.0,
+    "start_bidders": 5,
+    "title": "John Deere 770 Tractor"
+  },
   "1-1-QSC-I-27-094-015": {
-    "bid": 7577.0,
-    "bidders": 6,
+    "bid": 14600.0,
+    "bidders": 9,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-23/02-2009-john-deere-310j-backhoe",
@@ -383,7 +411,7 @@
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-18/02-2016-bobcat-loader-skidsteer",
-    "followup": null,
+    "followup": "2026-12-24",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124004.jpg",
     "place": "Worland, WY",
     "posted": "2026-12-18",
@@ -462,8 +490,8 @@
     "title": "Lowe Model 16 Aluminum Boat"
   },
   "4-1-QSC-I-27-116-001": {
-    "bid": 0.0,
-    "bidders": 0,
+    "bid": 150200.0,
+    "bidders": 2,
     "category": "AIRCRAFT",
     "closes": "2026-12-24T00:00:00",
     "folder": "out/2026-12-18/03-1983-cessna-u206g",
@@ -558,6 +586,20 @@
     "start_bid": 7000.0,
     "start_bidders": 2,
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0113"
+  },
+  "4-1-QSC-I-27-122-002": {
+    "bid": 9600.0,
+    "bidders": 2,
+    "category": "BOAT",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-24/03-7-meter-rigid-inflatable-boat-hull-no-7m",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122002.jpg",
+    "place": "San Diego, CA",
+    "posted": "2026-12-24",
+    "start_bid": 9600.0,
+    "start_bidders": 2,
+    "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228"
   },
   "4-1-QSC-I-27-122-004": {
     "bid": 5800.0,

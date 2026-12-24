@@ -1,16 +1,42 @@
 [
   {
-    "lot": "4-1-QSC-V-27-011-001",
-    "posted": "2026-12-23",
-    "title": "2009 Chevrolet Malibu",
+    "lot": "4-1-QSC-I-27-122-002",
+    "posted": "2026-12-24",
+    "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228",
+    "category": "BOAT",
+    "bid": 9600.0,
+    "bidders": 2,
+    "closes": "2026-12-29T00:00:00",
+    "place": "San Diego, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386272",
+    "img": "4-1-QSC-I-27-122-002.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122002.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-094-003",
+    "posted": "2026-12-24",
+    "title": "John Deere 770 Tractor",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 2700.0,
+    "bidders": 5,
+    "closes": "2026-12-28T00:00:00",
+    "place": "West Haven, CT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386730",
+    "img": "1-1-QSC-I-27-094-003.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094003.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-011",
+    "posted": "2026-12-24",
+    "title": "2018 Ram 2500",
     "category": "VEHICLE",
-    "bid": 2755.0,
-    "bidders": 7,
-    "closes": "2026-12-24T00:00:00",
-    "place": "Phoenix, AZ",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386220",
-    "img": "4-1-QSC-V-27-011-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCV27011001.jpg"
+    "bid": 15300.0,
+    "bidders": 14,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Saucier, MS",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386675",
+    "img": "1-1-QSC-I-27-086-011.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086011.jpg"
   },
   {
     "lot": "4-1-QSC-I-27-122-001",
@@ -52,19 +78,6 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086032.jpg"
   },
   {
-    "lot": "4-1-QSC-I-27-116-003",
-    "posted": "2026-12-20",
-    "title": "2004 Cessna 206H - 2068226",
-    "category": "AIRCRAFT",
-    "bid": 0.0,
-    "bidders": 0,
-    "closes": "2026-12-24T00:00:00",
-    "place": "Fort Worth, TX",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385687",
-    "img": "4-1-QSC-I-27-116-003.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116003.jpg"
-  },
-  {
     "lot": "4-1-QSC-I-27-122-004",
     "posted": "2026-12-19",
     "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629",
@@ -76,18 +89,5 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386274",
     "img": "4-1-QSC-I-27-122-004.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122004.jpg"
-  },
-  {
-    "lot": "4-1-QSC-I-27-116-001",
-    "posted": "2026-12-18",
-    "title": "1983 Cessna U206G",
-    "category": "AIRCRAFT",
-    "bid": 0.0,
-    "bidders": 0,
-    "closes": "2026-12-24T00:00:00",
-    "place": "Fort Worth, TX",
-    "url": "https://www.gsaauctions.gov/auctions/preview/385685",
-    "img": "4-1-QSC-I-27-116-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116001.jpg"
   }
 ]
