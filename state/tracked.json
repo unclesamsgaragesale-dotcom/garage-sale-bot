@@ -1,46 +1,4 @@
 {
-  "1-1-QSC-I-27-073-026": {
-    "bid": 3687.0,
-    "bidders": 9,
-    "category": "HEAVY EQUIPMENT",
-    "closes": "2026-12-14T00:00:00",
-    "folder": "out/2026-12-12/01-john-deere-tractor",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073026.jpg",
-    "place": "Fort Mitchell, AL",
-    "posted": "2026-12-12",
-    "start_bid": 3687.0,
-    "start_bidders": 9,
-    "title": "John Deere Tractor"
-  },
-  "1-1-QSC-I-27-073-027": {
-    "bid": 4310.0,
-    "bidders": 6,
-    "category": "VEHICLE",
-    "closes": "2026-12-14T00:00:00",
-    "folder": "out/2026-12-11/02-mahindra-retriever-utv",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073027.jpg",
-    "place": "Fort Mitchell, AL",
-    "posted": "2026-12-11",
-    "start_bid": 2510.0,
-    "start_bidders": 6,
-    "title": "Mahindra Retriever UTV"
-  },
-  "1-1-QSC-I-27-073-033": {
-    "bid": 600.0,
-    "bidders": 5,
-    "category": "POWERSPORTS",
-    "closes": "2026-12-14T00:00:00",
-    "folder": "out/2026-12-10/03-2014-polaris-gem-esv",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27073033.jpg",
-    "place": "Marion, IL",
-    "posted": "2026-12-10",
-    "start_bid": 600.0,
-    "start_bidders": 5,
-    "title": "2014 Polaris Gem Esv"
-  },
   "1-1-QSC-I-27-079-016": {
     "bid": 301.0,
     "bidders": 6,
@@ -154,8 +112,8 @@
     "title": "International 4800"
   },
   "1-1-QSC-I-27-086-011": {
-    "bid": 15300.0,
-    "bidders": 14,
+    "bid": 16100.0,
+    "bidders": 15,
     "category": "VEHICLE",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-24/01-2018-ram-2500",
@@ -167,9 +125,23 @@
     "start_bidders": 14,
     "title": "2018 Ram 2500"
   },
+  "1-1-QSC-I-27-086-021": {
+    "bid": 4600.0,
+    "bidders": 12,
+    "category": "VEHICLE",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-25/01-dodge-m37-truck",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086021.jpg",
+    "place": "Woodland, PA",
+    "posted": "2026-12-25",
+    "start_bid": 4600.0,
+    "start_bidders": 12,
+    "title": "DODGE M37 Truck"
+  },
   "1-1-QSC-I-27-086-032": {
-    "bid": 4288.0,
-    "bidders": 9,
+    "bid": 5600.0,
+    "bidders": 10,
     "category": "BOAT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-21/03-2006-lund-boat",
@@ -196,7 +168,7 @@
     "title": "John Deere 770 Tractor"
   },
   "1-1-QSC-I-27-094-015": {
-    "bid": 14600.0,
+    "bid": 16500.0,
     "bidders": 9,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-28T00:00:00",
@@ -321,20 +293,6 @@
     "start_bidders": 8,
     "title": "2013 Ford F-350"
   },
-  "3-1-QSC-I-27-105-026": {
-    "bid": 10100.0,
-    "bidders": 12,
-    "category": "HEAVY EQUIPMENT",
-    "closes": "2026-12-14T00:00:00",
-    "folder": "out/2026-12-11/01-1979-backhoe-case-580c",
-    "followup": "2026-12-18",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27105026.jpg",
-    "place": "Loveland, CO",
-    "posted": "2026-12-11",
-    "start_bid": 10100.0,
-    "start_bidders": 12,
-    "title": "1979 Backhoe, Case 580C"
-  },
   "3-1-QSC-I-27-108-015": {
     "bid": 1573.0,
     "bidders": 3,
@@ -348,20 +306,6 @@
     "start_bid": 1500.0,
     "start_bidders": 2,
     "title": "2007 Polaris Ranger R07RF68AD 6x6 Off-Road Utility Vehicle"
-  },
-  "3-1-QSC-I-27-110-042": {
-    "bid": 22585.0,
-    "bidders": 18,
-    "category": "HEAVY EQUIPMENT",
-    "closes": "2026-12-14T00:00:00",
-    "folder": "out/2026-12-10/01-bobcat-t770-compact-track-loader",
-    "followup": "2026-12-15",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27110042.jpg",
-    "place": "Leavenworth, KS",
-    "posted": "2026-12-10",
-    "start_bid": 13925.0,
-    "start_bidders": 13,
-    "title": "Bobcat T770 Compact Track Loader"
   },
   "3-1-QSC-I-27-114-011": {
     "bid": 16000.0,
@@ -404,6 +348,20 @@
     "start_bid": 2065.0,
     "start_bidders": 7,
     "title": "Skytrak Forklift"
+  },
+  "3-1-QSC-I-27-123-027": {
+    "bid": 697.0,
+    "bidders": 3,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-25/02-1991-ford-f-800-heavy-duty-dump-truck",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123027.jpg",
+    "place": "Saint Ignatius, MT",
+    "posted": "2026-12-25",
+    "start_bid": 697.0,
+    "start_bidders": 3,
+    "title": "1991 Ford F-800 Heavy Duty Dump Truck"
   },
   "3-1-QSC-I-27-124-004": {
     "bid": 46525.0,
@@ -495,7 +453,7 @@
     "category": "AIRCRAFT",
     "closes": "2026-12-24T00:00:00",
     "folder": "out/2026-12-18/03-1983-cessna-u206g",
-    "followup": null,
+    "followup": "2026-12-25",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27116001.jpg",
     "place": "Fort Worth, TX",
     "posted": "2026-12-18",
@@ -600,6 +558,20 @@
     "start_bid": 9600.0,
     "start_bidders": 2,
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228"
+  },
+  "4-1-QSC-I-27-122-003": {
+    "bid": 5800.0,
+    "bidders": 2,
+    "category": "BOAT",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-25/03-7-meter-rigid-inflatable-boat-hull-no-7m",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122003.jpg",
+    "place": "San Diego, CA",
+    "posted": "2026-12-25",
+    "start_bid": 5800.0,
+    "start_bidders": 2,
+    "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0237"
   },
   "4-1-QSC-I-27-122-004": {
     "bid": 5800.0,

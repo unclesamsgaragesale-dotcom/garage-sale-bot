@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-122-003",
+    "posted": "2026-12-25",
+    "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0237",
+    "category": "BOAT",
+    "bid": 5800.0,
+    "bidders": 2,
+    "closes": "2026-12-29T00:00:00",
+    "place": "San Diego, CA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386273",
+    "img": "4-1-QSC-I-27-122-003.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122003.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-123-027",
+    "posted": "2026-12-25",
+    "title": "1991 Ford F-800 Heavy Duty Dump Truck",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 697.0,
+    "bidders": 3,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Saint Ignatius, MT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386607",
+    "img": "3-1-QSC-I-27-123-027.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123027.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-021",
+    "posted": "2026-12-25",
+    "title": "DODGE M37 Truck",
+    "category": "VEHICLE",
+    "bid": 4600.0,
+    "bidders": 12,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Woodland, PA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386683",
+    "img": "1-1-QSC-I-27-086-021.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086021.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-122-002",
     "posted": "2026-12-24",
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228",

@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-086-021",
+    "score": 88,
+    "folder": "out/2026-12-25/01-dodge-m37-truck",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386683"
+  },
+  {
+    "lot": "3-1-QSC-I-27-123-027",
+    "score": 86,
+    "folder": "out/2026-12-25/02-1991-ford-f-800-heavy-duty-dump-truck",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386607"
+  },
+  {
+    "lot": "4-1-QSC-I-27-122-003",
+    "score": 86,
+    "folder": "out/2026-12-25/03-7-meter-rigid-inflatable-boat-hull-no-7m",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386273"
+  },
+  {
+    "lot": "4-1-QSC-I-27-116-001-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-25/91-closed-1983-cessna-u206g",
+    "video": true,
+    "listing": ""
+  }
+]
