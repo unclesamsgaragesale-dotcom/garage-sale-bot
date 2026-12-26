@@ -492,5 +492,43 @@
       "lots": 4,
       "avg_bidders": 2.5
     }
+  },
+  "2026-12-26": {
+    "FURNITURE": {
+      "lots": 46,
+      "avg_bidders": 1.04
+    },
+    "BOAT": {
+      "lots": 10,
+      "avg_bidders": 3.4
+    },
+    "VEHICLE": {
+      "lots": 104,
+      "avg_bidders": 3.2
+    },
+    "ELECTRONICS": {
+      "lots": 75,
+      "avg_bidders": 1.83
+    },
+    "SURPLUS": {
+      "lots": 191,
+      "avg_bidders": 1.17
+    },
+    "LAB GEAR": {
+      "lots": 2,
+      "avg_bidders": 0.0
+    },
+    "AIRCRAFT": {
+      "lots": 1,
+      "avg_bidders": 2.0
+    },
+    "HEAVY EQUIPMENT": {
+      "lots": 8,
+      "avg_bidders": 3.88
+    },
+    "POWERSPORTS": {
+      "lots": 4,
+      "avg_bidders": 2.75
+    }
   }
 }

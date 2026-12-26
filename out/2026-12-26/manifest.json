@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-086-012",
+    "score": 85,
+    "folder": "out/2026-12-26/01-2019-ford-f-350",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386676"
+  },
+  {
+    "lot": "3-1-QSC-I-27-123-034",
+    "score": 85,
+    "folder": "out/2026-12-26/02-997-volvo-wg-dump-truck",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386613"
+  },
+  {
+    "lot": "4-1-QSC-I-27-123-001",
+    "score": 81,
+    "folder": "out/2026-12-26/03-c-146a-dornier-328-100-aircraft",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386199"
+  },
+  {
+    "lot": "4-1-QSC-I-27-120-005-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-26/91-closed-2024-nissan-titan",
+    "video": true,
+    "listing": ""
+  }
+]

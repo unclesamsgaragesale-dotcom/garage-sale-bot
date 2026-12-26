@@ -1,7 +1,7 @@
 [
   {
     "lot": "1-1-QSC-I-27-080-004",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Elitebooks & Monitors",
     "category": "ELECTRONICS",
     "bid": 120.0,
@@ -13,21 +13,8 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27080004.jpg"
   },
   {
-    "lot": "1-1-QSC-I-27-080-011",
-    "posted": "2026-12-25",
-    "title": "Workstations and Laptops",
-    "category": "ELECTRONICS",
-    "bid": 510.0,
-    "bidders": 3,
-    "closes": "2026-12-28T00:00:00",
-    "place": "Madison, WI",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386568",
-    "img": "more/1-1-QSC-I-27-080-011.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27080011.jpg"
-  },
-  {
     "lot": "1-1-QSC-I-27-080-038",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Nikon Camera",
     "category": "ELECTRONICS",
     "bid": 115.0,
@@ -40,7 +27,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-006",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2016 Ford Expedition",
     "category": "VEHICLE",
     "bid": 3100.0,
@@ -53,7 +40,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-007",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2016 Chevrolet Silverado K1500",
     "category": "VEHICLE",
     "bid": 3800.0,
@@ -66,10 +53,10 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-008",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2017 Ram 1500",
     "category": "VEHICLE",
-    "bid": 7366.0,
+    "bid": 7555.0,
     "bidders": 7,
     "closes": "2026-12-28T00:00:00",
     "place": "Juneau, WI",
@@ -78,21 +65,8 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086008.jpg"
   },
   {
-    "lot": "1-1-QSC-I-27-086-012",
-    "posted": "2026-12-25",
-    "title": "2019 Ford F-350",
-    "category": "VEHICLE",
-    "bid": 26387.0,
-    "bidders": 10,
-    "closes": "2026-12-28T00:00:00",
-    "place": "Saucier, MS",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386676",
-    "img": "more/1-1-QSC-I-27-086-012.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086012.jpg"
-  },
-  {
     "lot": "1-1-QSC-I-27-086-013",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2019 Chevrolet Silverado 2500HD 4WD Double Cab",
     "category": "VEHICLE",
     "bid": 4800.0,
@@ -105,7 +79,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-017",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2016 Dodge Charger 4dr Sdn SE AWD",
     "category": "VEHICLE",
     "bid": 6599.0,
@@ -118,7 +92,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-022",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2017 Polaris Indy Voyageur",
     "category": "POWERSPORTS",
     "bid": 900.0,
@@ -131,7 +105,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-025",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2018 Ram 1500 Tradesman 4x4 Quad Cab",
     "category": "VEHICLE",
     "bid": 6577.0,
@@ -144,10 +118,10 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-026",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2021 Chevrolet Silverado 1500 4WD Double Cab Work Truck",
     "category": "VEHICLE",
-    "bid": 6877.0,
+    "bid": 7477.0,
     "bidders": 9,
     "closes": "2026-12-28T00:00:00",
     "place": "Gaylord, MI",
@@ -157,7 +131,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-030",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Argo 6x6 Frontier 650",
     "category": "SURPLUS",
     "bid": 1106.0,
@@ -170,7 +144,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-086-031",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2018 Ford F-150 4WD SuperCab 4 DR",
     "category": "VEHICLE",
     "bid": 10200.0,
@@ -182,8 +156,21 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086031.jpg"
   },
   {
+    "lot": "1-1-QSC-I-27-094-002",
+    "posted": "2026-12-26",
+    "title": "John Deere 6x4 Gator",
+    "category": "SURPLUS",
+    "bid": 1650.0,
+    "bidders": 4,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Salem, VA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386729",
+    "img": "more/1-1-QSC-I-27-094-002.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094002.jpg"
+  },
+  {
     "lot": "1-1-QSC-I-27-094-005",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "John Deere Tractor 770",
     "category": "HEAVY EQUIPMENT",
     "bid": 1000.0,
@@ -196,11 +183,11 @@
   },
   {
     "lot": "1-1-QSC-I-27-094-010",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Moto Electric Golf Cart",
     "category": "POWERSPORTS",
-    "bid": 550.0,
-    "bidders": 4,
+    "bid": 650.0,
+    "bidders": 5,
     "closes": "2026-12-28T00:00:00",
     "place": "Montevallo, AL",
     "url": "https://www.gsaauctions.gov/auctions/preview/386737",
@@ -209,7 +196,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-094-011",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Moto Electric Golf Cart",
     "category": "POWERSPORTS",
     "bid": 800.0,
@@ -222,10 +209,10 @@
   },
   {
     "lot": "1-1-QSC-I-27-094-012",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Fiori DF40 Dumper",
     "category": "SURPLUS",
-    "bid": 800.0,
+    "bid": 1200.0,
     "bidders": 7,
     "closes": "2026-12-28T00:00:00",
     "place": "Montevallo, AL",
@@ -235,10 +222,10 @@
   },
   {
     "lot": "1-1-QSC-I-27-094-013",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Fiori DF40 Dumper",
     "category": "SURPLUS",
-    "bid": 800.0,
+    "bid": 1200.0,
     "bidders": 8,
     "closes": "2026-12-28T00:00:00",
     "place": "Montevallo, AL",
@@ -248,7 +235,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-097-001",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "1995 AM General",
     "category": "SURPLUS",
     "bid": 3600.0,
@@ -261,7 +248,7 @@
   },
   {
     "lot": "1-1-QSC-I-27-097-002",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "1995 AM General",
     "category": "SURPLUS",
     "bid": 3800.0,
@@ -274,7 +261,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-019",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Desktops and Laptops",
     "category": "ELECTRONICS",
     "bid": 530.0,
@@ -287,7 +274,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-026",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Kaivac 17 Gallon Cleaning System",
     "category": "SURPLUS",
     "bid": 91.0,
@@ -300,7 +287,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-045",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "53 HP ProDesk 600 Mini Computers",
     "category": "ELECTRONICS",
     "bid": 2510.0,
@@ -313,7 +300,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-046",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "53 HP ProDesk 600 Mini Computers",
     "category": "ELECTRONICS",
     "bid": 1010.0,
@@ -326,7 +313,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-047",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "53 HP ProDesk 600 Mini Computers",
     "category": "ELECTRONICS",
     "bid": 1010.0,
@@ -339,7 +326,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-049",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "53 HP ProDesk 600 Mini Computers",
     "category": "ELECTRONICS",
     "bid": 1010.0,
@@ -352,7 +339,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-050",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "53 HP ProDesk 600 Mini Computers",
     "category": "ELECTRONICS",
     "bid": 1010.0,
@@ -365,11 +352,11 @@
   },
   {
     "lot": "3-1-QSC-I-27-112-051",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2005 Nikon D70 Digital Camera",
     "category": "ELECTRONICS",
-    "bid": 44.0,
-    "bidders": 4,
+    "bid": 54.0,
+    "bidders": 5,
     "closes": "2026-12-28T00:00:00",
     "place": "Grand Island, NE",
     "url": "https://www.gsaauctions.gov/auctions/preview/385990",
@@ -378,7 +365,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-123-002",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2007 Chevrolet 1500 Pickup Truck 4 Door",
     "category": "VEHICLE",
     "bid": 1512.0,
@@ -390,8 +377,21 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123002.jpg"
   },
   {
+    "lot": "3-1-QSC-I-27-123-021",
+    "posted": "2026-12-26",
+    "title": "1990 Ford F-350 Utility Truck",
+    "category": "VEHICLE",
+    "bid": 1025.0,
+    "bidders": 8,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Saint Ignatius, MT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386349",
+    "img": "more/3-1-QSC-I-27-123-021.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123021.jpg"
+  },
+  {
     "lot": "3-1-QSC-I-27-123-022",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2010 Chevrolet Silverado K1500 4-Door Pickup Truck",
     "category": "VEHICLE",
     "bid": 2075.0,
@@ -404,7 +404,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-123-026",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "2001 Dodge RAM 2500 Pickup 2 Door Truck",
     "category": "VEHICLE",
     "bid": 8091.0,
@@ -417,7 +417,7 @@
   },
   {
     "lot": "3-1-QSC-I-27-123-033",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "1997 Volvo WG64 Tandem Dump Truck.",
     "category": "HEAVY EQUIPMENT",
     "bid": 420.0,
@@ -429,21 +429,8 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123033.jpg"
   },
   {
-    "lot": "3-1-QSC-I-27-123-034",
-    "posted": "2026-12-25",
-    "title": "997 Volvo WG Dump Truck",
-    "category": "HEAVY EQUIPMENT",
-    "bid": 575.0,
-    "bidders": 3,
-    "closes": "2026-12-28T00:00:00",
-    "place": "Saint Ignatius, MT",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386613",
-    "img": "more/3-1-QSC-I-27-123-034.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123034.jpg"
-  },
-  {
     "lot": "3-1-QSC-I-27-128-004",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "1996 Caterpillar D6R Dozer",
     "category": "HEAVY EQUIPMENT",
     "bid": 36682.0,
@@ -455,8 +442,21 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27128004.jpg"
   },
   {
+    "lot": "3-1-QSC-I-27-128-015",
+    "posted": "2026-12-26",
+    "title": "Vision 2525 Engraver/Router Machine",
+    "category": "SURPLUS",
+    "bid": 216.0,
+    "bidders": 5,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Big Spring, TX",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386522",
+    "img": "more/3-1-QSC-I-27-128-015.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27128015.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-109-001",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "1970 Tractor",
     "category": "HEAVY EQUIPMENT",
     "bid": 421.0,
@@ -469,7 +469,7 @@
   },
   {
     "lot": "4-1-QSC-I-27-109-002",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "SALVAGE Snowmobiles",
     "category": "POWERSPORTS",
     "bid": 100.0,
@@ -482,11 +482,11 @@
   },
   {
     "lot": "4-1-QSC-I-27-109-005",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "HP Printers",
     "category": "ELECTRONICS",
-    "bid": 810.0,
-    "bidders": 4,
+    "bid": 830.0,
+    "bidders": 5,
     "closes": "2026-12-29T00:00:00",
     "place": "White City, OR",
     "url": "https://www.gsaauctions.gov/auctions/preview/386233",
@@ -495,7 +495,7 @@
   },
   {
     "lot": "4-1-QSC-I-27-109-011",
-    "posted": "2026-12-25",
+    "posted": "2026-12-26",
     "title": "Dell Precision 7540 Laptops",
     "category": "ELECTRONICS",
     "bid": 5136.0,
@@ -507,16 +507,16 @@
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109011.jpg"
   },
   {
-    "lot": "4-1-QSC-I-27-123-001",
-    "posted": "2026-12-25",
-    "title": "C-146A (Dornier 328-100) Aircraft",
-    "category": "AIRCRAFT",
-    "bid": 500100.0,
-    "bidders": 2,
-    "closes": "2026-12-29T00:00:00",
-    "place": "Crestview, FL",
-    "url": "https://www.gsaauctions.gov/auctions/preview/386199",
-    "img": "more/4-1-QSC-I-27-123-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27123001.jpg"
+    "lot": "4-1-QSC-I-27-110-020",
+    "posted": "2026-12-26",
+    "title": "HP EliteBook Laptops",
+    "category": "ELECTRONICS",
+    "bid": 340.0,
+    "bidders": 5,
+    "closes": "2026-12-30T00:00:00",
+    "place": "Portland, OR",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386395",
+    "img": "more/4-1-QSC-I-27-110-020.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27110020.jpg"
   }
 ]

@@ -125,8 +125,22 @@
     "start_bidders": 14,
     "title": "2018 Ram 2500"
   },
+  "1-1-QSC-I-27-086-012": {
+    "bid": 26387.0,
+    "bidders": 10,
+    "category": "VEHICLE",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-26/01-2019-ford-f-350",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086012.jpg",
+    "place": "Saucier, MS",
+    "posted": "2026-12-26",
+    "start_bid": 26387.0,
+    "start_bidders": 10,
+    "title": "2019 Ford F-350"
+  },
   "1-1-QSC-I-27-086-021": {
-    "bid": 4600.0,
+    "bid": 4847.0,
     "bidders": 12,
     "category": "VEHICLE",
     "closes": "2026-12-28T00:00:00",
@@ -140,7 +154,7 @@
     "title": "DODGE M37 Truck"
   },
   "1-1-QSC-I-27-086-032": {
-    "bid": 5600.0,
+    "bid": 8000.0,
     "bidders": 10,
     "category": "BOAT",
     "closes": "2026-12-28T00:00:00",
@@ -194,20 +208,6 @@
     "start_bid": 5710.0,
     "start_bidders": 9,
     "title": "John Deere Tractor"
-  },
-  "2-1-QSC-I-27-085-024": {
-    "bid": 24400.0,
-    "bidders": 8,
-    "category": "BOAT",
-    "closes": "2026-12-15T00:00:00",
-    "folder": "out/2026-12-09/03-vessel-and-trailer",
-    "followup": "2026-12-16",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27085024.jpg",
-    "place": "St Augustine, FL",
-    "posted": "2026-12-09",
-    "start_bid": 6100.0,
-    "start_bidders": 2,
-    "title": "Vessel and Trailer"
   },
   "2-1-QSC-I-27-090-021": {
     "bid": 4500.0,
@@ -363,6 +363,20 @@
     "start_bidders": 3,
     "title": "1991 Ford F-800 Heavy Duty Dump Truck"
   },
+  "3-1-QSC-I-27-123-034": {
+    "bid": 820.0,
+    "bidders": 4,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-26/02-997-volvo-wg-dump-truck",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123034.jpg",
+    "place": "Saint Ignatius, MT",
+    "posted": "2026-12-26",
+    "start_bid": 820.0,
+    "start_bidders": 4,
+    "title": "997 Volvo WG Dump Truck"
+  },
   "3-1-QSC-I-27-124-004": {
     "bid": 46525.0,
     "bidders": 20,
@@ -481,7 +495,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-22/01-2024-nissan-titan",
-    "followup": null,
+    "followup": "2026-12-26",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27120005.jpg",
     "place": "Prescott Valley, AZ",
     "posted": "2026-12-22",
@@ -560,8 +574,8 @@
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228"
   },
   "4-1-QSC-I-27-122-003": {
-    "bid": 5800.0,
-    "bidders": 2,
+    "bid": 7200.0,
+    "bidders": 4,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-25/03-7-meter-rigid-inflatable-boat-hull-no-7m",
@@ -574,8 +588,8 @@
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0237"
   },
   "4-1-QSC-I-27-122-004": {
-    "bid": 5800.0,
-    "bidders": 4,
+    "bid": 6700.0,
+    "bidders": 6,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-19/03-24-foot-rigid-inflatable-boat-hull-no-24",
@@ -586,6 +600,20 @@
     "start_bid": 5500.0,
     "start_bidders": 3,
     "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629"
+  },
+  "4-1-QSC-I-27-123-001": {
+    "bid": 500100.0,
+    "bidders": 2,
+    "category": "AIRCRAFT",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-26/03-c-146a-dornier-328-100-aircraft",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27123001.jpg",
+    "place": "Crestview, FL",
+    "posted": "2026-12-26",
+    "start_bid": 500100.0,
+    "start_bidders": 2,
+    "title": "C-146A (Dornier 328-100) Aircraft"
   },
   "4-1-QSC-V-27-011-001": {
     "bid": 2755.0,

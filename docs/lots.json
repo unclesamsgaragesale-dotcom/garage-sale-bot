@@ -1,5 +1,44 @@
 [
   {
+    "lot": "4-1-QSC-I-27-123-001",
+    "posted": "2026-12-26",
+    "title": "C-146A (Dornier 328-100) Aircraft",
+    "category": "AIRCRAFT",
+    "bid": 500100.0,
+    "bidders": 2,
+    "closes": "2026-12-29T00:00:00",
+    "place": "Crestview, FL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386199",
+    "img": "4-1-QSC-I-27-123-001.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27123001.jpg"
+  },
+  {
+    "lot": "3-1-QSC-I-27-123-034",
+    "posted": "2026-12-26",
+    "title": "997 Volvo WG Dump Truck",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 820.0,
+    "bidders": 4,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Saint Ignatius, MT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386613",
+    "img": "3-1-QSC-I-27-123-034.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123034.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-012",
+    "posted": "2026-12-26",
+    "title": "2019 Ford F-350",
+    "category": "VEHICLE",
+    "bid": 26387.0,
+    "bidders": 10,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Saucier, MS",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386676",
+    "img": "1-1-QSC-I-27-086-012.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086012.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-122-003",
     "posted": "2026-12-25",
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0237",
