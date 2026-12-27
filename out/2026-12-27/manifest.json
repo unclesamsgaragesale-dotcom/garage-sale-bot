@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-086-013",
+    "score": 86,
+    "folder": "out/2026-12-27/01-2019-chevrolet-silverado-2500hd-4wd-doub",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386677"
+  },
+  {
+    "lot": "3-1-QSC-I-27-123-033",
+    "score": 83,
+    "folder": "out/2026-12-27/02-1997-volvo-wg64-tandem-dump-truck",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386612"
+  },
+  {
+    "lot": "1-1-QSC-I-27-094-010",
+    "score": 75,
+    "folder": "out/2026-12-27/03-moto-electric-golf-cart",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386737"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-007-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-27/91-closed-2018-dodge-ram",
+    "video": true,
+    "listing": ""
+  }
+]

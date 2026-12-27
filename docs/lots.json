@@ -1,5 +1,44 @@
 [
   {
+    "lot": "3-1-QSC-I-27-123-033",
+    "posted": "2026-12-27",
+    "title": "1997 Volvo WG64 Tandem Dump Truck.",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 420.0,
+    "bidders": 3,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Saint Ignatius, MT",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386612",
+    "img": "3-1-QSC-I-27-123-033.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123033.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-094-010",
+    "posted": "2026-12-27",
+    "title": "Moto Electric Golf Cart",
+    "category": "POWERSPORTS",
+    "bid": 750.0,
+    "bidders": 6,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Montevallo, AL",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386737",
+    "img": "1-1-QSC-I-27-094-010.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094010.jpg"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-013",
+    "posted": "2026-12-27",
+    "title": "2019 Chevrolet Silverado 2500HD 4WD Double Cab",
+    "category": "VEHICLE",
+    "bid": 5677.0,
+    "bidders": 11,
+    "closes": "2026-12-28T00:00:00",
+    "place": "Augusta, ME",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386677",
+    "img": "1-1-QSC-I-27-086-013.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086013.jpg"
+  },
+  {
     "lot": "4-1-QSC-I-27-123-001",
     "posted": "2026-12-26",
     "title": "C-146A (Dornier 328-100) Aircraft",

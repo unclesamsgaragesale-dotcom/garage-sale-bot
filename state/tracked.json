@@ -112,8 +112,8 @@
     "title": "International 4800"
   },
   "1-1-QSC-I-27-086-011": {
-    "bid": 16100.0,
-    "bidders": 15,
+    "bid": 18600.0,
+    "bidders": 17,
     "category": "VEHICLE",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-24/01-2018-ram-2500",
@@ -138,6 +138,20 @@
     "start_bid": 26387.0,
     "start_bidders": 10,
     "title": "2019 Ford F-350"
+  },
+  "1-1-QSC-I-27-086-013": {
+    "bid": 5677.0,
+    "bidders": 11,
+    "category": "VEHICLE",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-27/01-2019-chevrolet-silverado-2500hd-4wd-doub",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27086013.jpg",
+    "place": "Augusta, ME",
+    "posted": "2026-12-27",
+    "start_bid": 5677.0,
+    "start_bidders": 11,
+    "title": "2019 Chevrolet Silverado 2500HD 4WD Double Cab"
   },
   "1-1-QSC-I-27-086-021": {
     "bid": 4847.0,
@@ -180,6 +194,20 @@
     "start_bid": 2700.0,
     "start_bidders": 5,
     "title": "John Deere 770 Tractor"
+  },
+  "1-1-QSC-I-27-094-010": {
+    "bid": 750.0,
+    "bidders": 6,
+    "category": "POWERSPORTS",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-27/03-moto-electric-golf-cart",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27094010.jpg",
+    "place": "Montevallo, AL",
+    "posted": "2026-12-27",
+    "start_bid": 750.0,
+    "start_bidders": 6,
+    "title": "Moto Electric Golf Cart"
   },
   "1-1-QSC-I-27-094-015": {
     "bid": 16500.0,
@@ -293,65 +321,9 @@
     "start_bidders": 8,
     "title": "2013 Ford F-350"
   },
-  "3-1-QSC-I-27-108-015": {
-    "bid": 1573.0,
-    "bidders": 3,
-    "category": "POWERSPORTS",
-    "closes": "2026-12-16T00:00:00",
-    "folder": "out/2026-12-11/03-2007-polaris-ranger-r07rf68ad-6x6-off-ro",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27108015.jpg",
-    "place": "Cayuga, ND",
-    "posted": "2026-12-11",
-    "start_bid": 1500.0,
-    "start_bidders": 2,
-    "title": "2007 Polaris Ranger R07RF68AD 6x6 Off-Road Utility Vehicle"
-  },
-  "3-1-QSC-I-27-114-011": {
-    "bid": 16000.0,
-    "bidders": 10,
-    "category": "VEHICLE",
-    "closes": "2026-12-16T00:00:00",
-    "folder": "out/2026-12-12/02-2017-dodge-ram-2500",
-    "followup": "2026-12-17",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27114011.jpg",
-    "place": "Lewistown, MT",
-    "posted": "2026-12-12",
-    "start_bid": 11025.0,
-    "start_bidders": 8,
-    "title": "2017 Dodge Ram 2500"
-  },
-  "3-1-QSC-I-27-120-013": {
-    "bid": 0.0,
-    "bidders": 0,
-    "category": "AIRCRAFT",
-    "closes": "2026-12-16T00:00:00",
-    "folder": "out/2026-12-13/03-aircraft-tow-bars-2ea",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27120013.jpg",
-    "place": "North Little Rock, AR",
-    "posted": "2026-12-13",
-    "start_bid": 0.0,
-    "start_bidders": 0,
-    "title": "Aircraft Tow Bars 2EA"
-  },
-  "3-1-QSC-I-27-120-019": {
-    "bid": 3908.0,
-    "bidders": 12,
-    "category": "HEAVY EQUIPMENT",
-    "closes": "2026-12-16T00:00:00",
-    "folder": "out/2026-12-13/02-skytrak-forklift",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27120019.jpg",
-    "place": "North Little Rock, AR",
-    "posted": "2026-12-13",
-    "start_bid": 2065.0,
-    "start_bidders": 7,
-    "title": "Skytrak Forklift"
-  },
   "3-1-QSC-I-27-123-027": {
-    "bid": 697.0,
-    "bidders": 3,
+    "bid": 1500.0,
+    "bidders": 4,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-25/02-1991-ford-f-800-heavy-duty-dump-truck",
@@ -362,6 +334,20 @@
     "start_bid": 697.0,
     "start_bidders": 3,
     "title": "1991 Ford F-800 Heavy Duty Dump Truck"
+  },
+  "3-1-QSC-I-27-123-033": {
+    "bid": 420.0,
+    "bidders": 3,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-28T00:00:00",
+    "folder": "out/2026-12-27/02-1997-volvo-wg64-tandem-dump-truck",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27123033.jpg",
+    "place": "Saint Ignatius, MT",
+    "posted": "2026-12-27",
+    "start_bid": 420.0,
+    "start_bidders": 3,
+    "title": "1997 Volvo WG64 Tandem Dump Truck."
   },
   "3-1-QSC-I-27-123-034": {
     "bid": 820.0,
@@ -411,7 +397,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-21/02-2018-dodge-ram",
-    "followup": null,
+    "followup": "2026-12-27",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124007.jpg",
     "place": "Rock Springs, WY",
     "posted": "2026-12-21",
@@ -546,8 +532,8 @@
     "title": "Skidsteer Loader"
   },
   "4-1-QSC-I-27-122-001": {
-    "bid": 7000.0,
-    "bidders": 2,
+    "bid": 8100.0,
+    "bidders": 3,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-23/03-7-meter-rigid-inflatable-boat-hull-no-7m",
