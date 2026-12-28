@@ -30,7 +30,7 @@ import subprocess
 from datetime import datetime, timedelta
 from email.header import decode_header, make_header
 from email.message import EmailMessage
-from email.utils import parseaddr, make_msgid, formatdate
+from email.utils import getaddresses, parseaddr, make_msgid, formatdate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -42,8 +42,7 @@ SIGNATURE = ("Thanks,\nUncle Sam's Garage Sale\nhttps://unclesamsgaragesale.com\
 
 AUTOMATED_SENDERS = re.compile(r"(no-?reply|do-?not-?reply|mailer-daemon|postmaster|notifications?@|"
                                r"updates?@|news(letter)?@|info@.*(google|tiktok|instagram|facebook|youtube|"
-                               r"buffer|beehiiv|github|porkbun)|@(.*\.)?(google|tiktok|instagram|facebookmail|"
-                               r"youtube|buffer|beehiiv|github|porkbun|accounts\.google)\.com$)", re.I)
+                               r"buffer|beehiiv|github|porkbun))", re.I)      # a person at one of these goes to the owner: see OFFICIAL
 SPONSOR = re.compile(r"\b(advertis\w*|sponsor\w*|partner\w*|promot\w*|collab\w*|rate card|media kit|"
                      r"placement|shout ?out|feature (my|our)|paid post)\b", re.I)
 BIDDING = re.compile(r"\b(how (do|can) i (bid|buy)|where (do|can) i (bid|buy)|is this (real|legit)|"
@@ -58,7 +57,7 @@ WARNING = re.compile(r"\b(expir\w*|fail(ed|ure)|suspend\w*|violat\w*|disabled|de
 # Never answered automatically: government and platform staff, and anyone upset or raising money, law, press or privacy.
 OFFICIAL = re.compile(r"@([\w-]+\.)*(gov|mil|buffer\.com|buffermail\.com|beehiiv\.com|github\.com|porkbun\.com|google\.com|youtube\.com|"
                       r"tiktok\.com|instagram\.com|facebookmail\.com)$", re.I)
-SENSITIVE = re.compile(r"\b(refund\w*|money back|charge ?back|scam\w*|stole\w*|steal\w*|fraud\w*|complain\w*|rip(ped)?[ -]?off|misleading|cheat\w*|"
+SENSITIVE = re.compile(r"\b(refund\w*|money back|charged (me|us|twice)|double[ -]charg\w*|overcharg\w*|me cobr\w*|cobraron|cobro doble|charge ?back|scam\w*|stole\w*|steal\w*|fraud\w*|complain\w*|rip(ped)?[ -]?off|misleading|cheat\w*|"
                        r"never (got|received|arrived|came|answered)|lawyer|attorney|lawsuit|sue|legal (action|notice|team)|cease and desist|illegal|"
                        r"police|copyright\w*|dmca|trademark\w*|journalist|reporter|unsubscribe|remove my|delete my|privacy request|personal data|"
                        r"angry|unacceptable|terrible|disappoint\w*|injur\w*|"
@@ -118,7 +117,7 @@ def is_automated(msg, sender, me):
 
 
 def classify_rules(subject, body):
-    text = f"{subject}\n{body[:4000]}"
+    text = f"{subject}\n{body}"
     sponsor, bidding = bool(SPONSOR.search(text)), bool(BIDDING.search(text))
     if sponsor == bidding:                        # neither, or a mix that one fixed reply would only half answer
         return "other"
@@ -155,9 +154,11 @@ def classify_claude(subject, body, sender_name):
         return None
 
 
-def classify(subject, body, sender, name):
-    """Which fixed reply fits, or "other" for the owner. Anything sensitive goes to the owner before any sorting."""
-    if OFFICIAL.search(sender) or SENSITIVE.search(f"{subject}\n{body}"):
+def classify(subject, body, senders, name):
+    """Which fixed reply fits, or "other" for the owner. `senders` is every address the mail claims to come from or wants
+    its reply sent to. Officials, sensitive mail and mixed questions go to the owner before Claude sees anything."""
+    text = f"{subject}\n{body}"
+    if any(OFFICIAL.search(s) for s in senders) or SENSITIVE.search(text) or (SPONSOR.search(text) and BIDDING.search(text)):
         return "other"
     return classify_claude(subject, body, name) or classify_rules(subject, body)
 
@@ -216,7 +217,8 @@ def main():
     # every tab, because warnings land in Updates; automated mail is filtered below
     typ, data = imap.search(None, "X-GM-RAW", '"in:inbox newer_than:14d"')
     ids = data[0].split() if typ == "OK" else []
-    sent, flagged = [], []
+    sent = []
+    flagged = state.setdefault("alerts", [])      # saved with the state, so a crash can't lose one; cleared once shown
     smtp = None
     for num in ids:
         typ, raw = imap.fetch(num, "(BODY.PEEK[])")    # PEEK: don't mark as read
@@ -227,6 +229,7 @@ def main():
         if not mid or mid in state["handled"]:
             continue
         name, sender = parseaddr(msg.get("Reply-To") or msg.get("From", ""))
+        senders = {address.lower() for _, address in getaddresses(msg.get_all("From", []) + msg.get_all("Reply-To", []) + msg.get_all("Sender", []))}
         subject = str(make_header(decode_header(msg.get("Subject", ""))))
         if is_automated(msg, sender, me):
             warn = bool(SERVICES.search(sender) and WARNING.search(subject))
@@ -239,7 +242,7 @@ def main():
             state["handled"][mid] = "follow-up"
             flagged.append(f"{name or sender}: {subject}")
             continue
-        kind = classify(subject, body, sender, name or sender)
+        kind = classify(subject, body, senders, name or sender)
         if kind == "other":
             state["handled"][mid] = "flagged"
             flagged.append(f"{name or sender}: {subject}")
@@ -282,6 +285,8 @@ def main():
         notify("Garage sale bot answered email", f"{len(sent)} automatic repl{'y' if len(sent) == 1 else 'ies'} sent.")
     if flagged and not args.dry_run:
         notify("Garage sale bot: email needs you", "; ".join(flagged[:3]))
+        state["alerts"] = []
+        save_state(state)
 
 
 if __name__ == "__main__":

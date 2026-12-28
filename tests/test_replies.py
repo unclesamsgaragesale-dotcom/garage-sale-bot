@@ -20,13 +20,14 @@ class Sorting(unittest.TestCase):
     def test_simple_questions_still_get_their_answer(self):
         for text, kind in {"How much?": "price", "Where is it?": "where", "how do i bid": "how", "do you ship?": "ship", "Is this real?": "real", "$4,500": "guess",
                            "¿Cuánto cuesta?": "price", "¿Dónde está?": "where", "cómo puedo comprar": "how", "hacen envíos?": "ship", "es real?": "real",
-                           "link?": "how", "I'd say 5000": "guess", "where do i register": "how", "dónde puedo comprar": "how"}.items():
+                           "link?": "how", "I'd say 5000": "guess", "where do i register": "how", "dónde puedo comprar": "how", "Where is the link?": "how", "¿Dónde está el link?": "how", "link please": "how"}.items():
             self.assertEqual(c.classify(text), kind, text)
 
     def test_complaints_and_mixed_comments_go_to_the_owner(self):
         for text in ("Is this real? You stole my money", "I want a refund, how do I register", "scammed me, where is it", "I never received it, do you ship?",
                      "how much and where is it?", "is this real and how do i bid", "worst site ever, link?", "¿Es real? Me robaron", "quiero mi reembolso, cuánto cuesta",
-                     "nunca llegó, dónde está", "cuánto cuesta y dónde está?", "son unos ladrones, precio?", "does it run? how much"):
+                     "nunca llegó, dónde está", "cuánto cuesta y dónde está?", "son unos ladrones, precio?", "does it run? how much", "You charged me twice, how do I bid?", "Me cobraron dos veces, ¿cuánto cuesta?",
+                     "How much is the deposit?", "¿Cuánto cuesta el transporte?", "how much are the fees", "how much is shipping?", "Is this real? Link?"):
             self.assertIsNone(c.classify(text), text)
             self.assertTrue(c.needs_person(text), text)
 
@@ -43,11 +44,14 @@ class Sorting(unittest.TestCase):
                 ("Pickup", "shipping terms", "x@sub.agency.mil", "other"), ("Queja", "How do I register? nunca llegó", "a@x.com", "other"),
                 ("Legal notice", "partner", "a@law.com", "other"), ("Hello", "nice page", "a@x.com", "other"), ("Partnership", "from our team", "a@notgsa.gov.example.com", "sponsor")):
             with patch.object(m, "classify_claude", return_value=None):
-                self.assertEqual(m.classify(subject, body, sender, ""), kind, (subject, body, sender))
+                self.assertEqual(m.classify(subject, body, {sender}, ""), kind, (subject, body, sender))
 
     def test_sensitive_mail_never_reaches_the_model(self):
         with patch.object(m, "classify_claude", side_effect=AssertionError):
-            self.assertEqual(m.classify("Refund", "refund please", "a@x.com", ""), "other")
+            self.assertEqual(m.classify("Refund", "refund please", {"a@x.com"}, ""), "other")
+            self.assertEqual(m.classify("Hi", "advertise? how do I bid?", {"a@x.com"}, ""), "other")
+            self.assertEqual(m.classify("Hi", "how do I bid", {"a@x.com", "jo@gsa.gov"}, ""), "other")
+            self.assertEqual(m.classify("Bill", "You charged me twice. How do I register?", {"a@x.com"}, ""), "other")
 
 
 class Sending(unittest.TestCase):
@@ -89,11 +93,16 @@ class Sending(unittest.TestCase):
         self.comments([("1", "somebody", "how do i bid")])
         self.assertNotRegex((self.dir / "community.json").read_text(), "somebody|how do i")
 
+    shown = []
+
     def mail(self, letters, crash_at=None):
+        self.shown = []
         raws, sent = [], []
-        for n, (sender, subject, body) in enumerate(letters):
+        for n, (sender, subject, body, *reply_to) in enumerate(letters):
             e = EmailMessage()
             e["From"], e["Subject"], e["Message-ID"] = sender, subject, f"<{n}@x>"
+            if reply_to:
+                e["Reply-To"] = reply_to[0]
             e.set_content(body)
             raws.append(e.as_bytes())
 
@@ -114,7 +123,7 @@ class Sending(unittest.TestCase):
                     raise KeyboardInterrupt
                 sent.append(out)
         with patch.object(m, "STATE", self.dir / "mail.json"), patch.object(m.imaplib, "IMAP4_SSL", Imap), patch.object(m.smtplib, "SMTP_SSL", Smtp), \
-                patch.object(m, "classify_claude", return_value=None), patch.object(m, "notify"), patch.object(m, "check_jobs"), \
+                patch.object(m, "classify_claude", return_value=None), patch.object(m, "notify", lambda title, text: self.shown.append((title, text))), patch.object(m, "check_jobs"), \
                 patch.dict(m.os.environ, {"GMAIL_APP_PASSWORD": "x"}), patch("sys.argv", ["mailbot.py"]), contextlib.redirect_stdout(io.StringIO()):
             with contextlib.suppress(KeyboardInterrupt):
                 m.main()
@@ -129,6 +138,22 @@ class Sending(unittest.TestCase):
         self.assertEqual([to for to, _ in second], ["c@shop.com"])
         self.assertEqual(self.mail(letters), [])
         self.assertIn("gsaauctions.gov", first[0][1])
+
+    def test_officials_behind_another_reply_address_and_platform_people_reach_the_owner(self):
+        self.assertEqual(self.mail([("jo@gsa.gov", "Photos", "how does this work", "jo.private@mail.com"), ("sam@tiktok.com", "Partnership", "we'd like to promote you"),
+                                    ("no-reply@tiktok.com", "Your weekly update", "promote more")]), [])
+        self.assertIn("Photos", self.shown[0][1])
+        self.assertIn("Partnership", self.shown[0][1])
+        self.assertNotIn("weekly", self.shown[0][1])
+
+    def test_an_alert_survives_a_crash_and_is_shown_once(self):
+        letters = [("b@x.com", "Refund now", "refund"), ("a@x.com", "Q", "How do I bid?"), ("c@x.com", "Q", "How do I bid?")]
+        self.mail(letters, crash_at=1)
+        self.assertEqual(self.shown, [])
+        self.mail(letters)
+        self.assertIn("Refund now", str(self.shown))
+        self.mail(letters)
+        self.assertEqual(self.shown, [])
 
     def test_a_strange_subject_cannot_change_the_notification_script(self):
         with patch.object(m.subprocess, "run") as run:

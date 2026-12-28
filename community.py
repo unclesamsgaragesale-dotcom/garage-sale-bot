@@ -86,12 +86,12 @@ KINDS = [
                          r"qu[eé] precio|precio\??$|presio\??$)", re.I)),
 ]
 # Questions these fixed answers can't handle honestly, and anything heated.
-LEAVE = re.compile(r"\b(title|titulo|título|run|runs|miles|mileage|hours|engine|motor|rust|condition|work|works|funciona|scammers?|weigh|weighs|weight|police|"
+LEAVE = re.compile(r"\b(deposits?|fees?|tax(es)?|premium|transport\w*|haul\w*|tow(ing)?|dep[oó]sito|comisi[oó]n|tarifas?|impuestos?|flete|grúa|title|titulo|título|run|runs|miles|mileage|hours|engine|motor|rust|condition|work|works|funciona|scammers?|weigh|weighs|weight|police|"
                    r"lawyer|sue|report(ed|ing)?|stolen|robado|fuck\w*|shit\w*|bitch|idiot|puta|mierda|pendejo)\b", re.I)
 
 
 # Someone upset, or a claim about money, law or safety: never a standard answer.
-COMPLAINT = re.compile(r"\b(refund\w*|money back|scammed|stole|steal\w*|thie(f|ves)|rip(ped)?[ -]?off|fraud\w*|complain\w*|cheat\w*|liars?|misleading|"
+COMPLAINT = re.compile(r"\b(refund\w*|money back|charged (me|us|twice)|double[ -]charg\w*|overcharg\w*|me cobr\w*|cobraron|cobro doble|scammed|stole|steal\w*|thie(f|ves)|rip(ped)?[ -]?off|fraud\w*|complain\w*|cheat\w*|liars?|misleading|"
                        r"never (got|received|arrived|came|answered)|illegal|attorney|disgust\w*|terrible|worst|shame|hacked|unsubscribe|"
                        r"reembols\w*|devu[eé]lv\w*|devoluci[oó]n|denunci\w*|roban|robaron|robo|ladr[oó]n\w*|queja\w*|abogad\w*|fraude|estafaron|estafador\w*|"
                        r"mentiros\w*|nunca (lleg|recib|respond|contest)\w*|ilegal|verg[uü]enza)\b", re.I)
@@ -121,12 +121,17 @@ def money(n):
     return f"${n:,.0f}"
 
 
+LINK = re.compile(r"^\W*((where|what)('?s| is| are)?\s+(the |a |your )?|(d[oó]nde|cu[aá]l) (est[aá] |queda |es )?(el |la |su )?)?(link|enlace)\W*(please|pls|por favor)?\W*$", re.I)
+
+
 def classify(text):
     t = (text or "").strip()
     if not t or len(t) > 140 or LEAVE.search(t) or COMPLAINT.search(t):
         return None
     if AMOUNT.match(t) and not re.fullmatch(r"(19[5-9]\d|200[1-9]|201\d|202\d)", t):    # a bare year isn't a guess
         return "guess"
+    if LINK.match(t):
+        return "how"
     kinds = [kind for kind, pattern in KINDS if pattern.search(t)]
     return kinds[0] if len(kinds) == 1 else None          # two questions in one: a single fixed sentence would dodge one of them
 
@@ -245,7 +250,7 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
     save(state, dry)
 
 
-def collect_results(key, org, tags_by_post):
+def collect_results(key, org, tags_by_post, dry=False):
     since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     status = ["sent", "error"]
     posts = pages(key, Q_POSTS, "posts", {"input": {"organizationId": org, "filter": {"status": status, "dueAt": {"start": since}}}})
@@ -262,8 +267,9 @@ def collect_results(key, org, tags_by_post):
             failed.append(tag)
         else:
             results[tag] = {m["type"]: m["value"] for m in p.get("metrics") or [] if m["type"] in keep}
-    METRICS.write_text(json.dumps({"posts": results, "failed": sorted(failed), "counts": counts,
-                                   "collected": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1, sort_keys=True))
+    if not dry:
+        METRICS.write_text(json.dumps({"posts": results, "failed": sorted(failed), "counts": counts,
+                                       "collected": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1, sort_keys=True))
     print(f"results: {len(results)} posts, {sum('views' in r for r in results.values())} with views, {len(failed)} failed")
 
 
@@ -281,7 +287,7 @@ def main():
     lots_by_post = {post: tag.split("@")[0] for post, tag in tags_by_post.items()}
     org = gql(key, Q_ORGS)["account"]["organizations"][0]["id"]
     problems = []
-    jobs = [("results", lambda: collect_results(key, org, tags_by_post))] if args.results or results_due(datetime.now(timezone.utc)) else []
+    jobs = [("results", lambda: collect_results(key, org, tags_by_post, args.dry_run))] if args.results or results_due(datetime.now(timezone.utc)) else []
     for name, job in (*jobs,
                       ("comments", lambda: answer_comments(key, org, None, lots_by_post, cfg, args.dry_run))):
         try:
