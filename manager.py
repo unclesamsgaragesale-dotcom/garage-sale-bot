@@ -68,7 +68,7 @@ def youtube_views(cfg, now):
     settled = (now - timedelta(days=2)).strftime("%Y-%m-%d")     # newer videos are still gathering views
     per_cat = {}
     for v in seen.values():
-        if v["published"] <= settled and not v["title"].startswith("Bidding closed"):
+        if v["published"] <= settled and not re.match(r"Bidding closed|\d government", v["title"]):
             per_cat.setdefault(categorize(v["title"])[0], []).append(v["views"])
     return per_cat, sorted(seen.values(), key=lambda v: -v["views"])[:5]
 
@@ -103,6 +103,17 @@ def gather(now, cfg):
                               "bid_now": t["bid"], "bid_when_posted": t["start_bid"]} for t in posts),
                             key=lambda x: -x["new_bidders"])[:5],
     }
+
+
+def missing_on_youtube(now):
+    """Days in the last week when Buffer accepted a YouTube post but no video appeared on the channel."""
+    videos = load("youtube_views.json", {})
+    if not videos:
+        return []
+    live = {v["published"] for v in videos.values()}
+    after = max((now - timedelta(days=7)).strftime("%Y-%m-%d"), min(live))
+    due = {v["due"][:10] for k, v in load("published.json", {}).items() if k.endswith("@youtube")}
+    return sorted(d for d in due if after <= d < now.strftime("%Y-%m-%d") and d not in live)
 
 
 def opening_result(videos, start, now):
@@ -209,7 +220,7 @@ def ask_claude(metrics, tuning, rule_changes):
 
 def notify(text):
     try:
-        subprocess.run(["osascript", "-e", f'display notification "{text}" with title "Garage sale bot: weekly manager"'],
+        subprocess.run(["osascript", "-e", f'display notification "{text}" with title "Garage sale bot: manager"'],
                        timeout=10, check=False)
     except Exception:
         pass
@@ -242,6 +253,11 @@ def main():
         lines += [claude["report"], ""]
     lines += ["## Numbers", f"- Posts tracked (last 28 days): {metrics['posts_last_28_days']}",
               f"- Posts sent to platforms (last 7 days): {metrics['posts_sent_to_platforms_last_7_days']}", ""]
+    missing = missing_on_youtube(now)
+    if missing:
+        lines += ["## Needs attention", f"- Sent to Buffer but never appeared on YouTube: {', '.join(missing)}", ""]
+        if missing[-1] == (now - timedelta(days=1)).strftime("%Y-%m-%d"):
+            notify("Yesterday's YouTube video never went live. Check the queue in Buffer.")
     if test_note:
         lines += [f"## Opening test (\"Guess the bid?\" vs price first)", f"- {test_note}", ""]
     if metrics["top_youtube_videos"]:

@@ -48,6 +48,17 @@ def money(amount, over=True):
     return f"{'over ' if over and n != low else ''}{number(low)} dollars"
 
 
+def quick_money(amount):
+    """The shortest natural way to say a bid: 6,473 is "over sixty four hundred", 12,900 "over twelve thousand"."""
+    n = int(amount)
+    step = 1 if n < 100 else 100 if n < 10_000 else 1000
+    low = n - n % step
+    if low < 100:
+        return money(amount)
+    said = number(low) if low % 1000 == 0 or low < 1000 else pairs(low)
+    return f"{'over ' if n != low else ''}{said}"
+
+
 def spoken_name(title, max_words=5):
     """Turn a listing title into something that sounds natural out loud."""
     t = title.replace("…", " ").split(",")[0]

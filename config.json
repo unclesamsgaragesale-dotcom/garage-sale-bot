@@ -29,5 +29,20 @@
     "test_start": "2026-12-29"
   },
   "youtube_truck_first": true,
-  "voice": "am_michael"
+  "voice": "am_michael",
+  "spanish_line": "En español: es una subasta del gobierno. El precio es la oferta actual y puede subir hasta el cierre. Enlace en la bio.",
+  "spacing_hours": [
+    0.25,
+    3.5,
+    7,
+    10,
+    12.5
+  ],
+  "roundup_day": 6,
+  "roundup_limits": [
+    5000,
+    7500,
+    10000,
+    15000
+  ]
 }

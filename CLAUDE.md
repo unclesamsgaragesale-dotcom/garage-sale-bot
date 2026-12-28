@@ -3,6 +3,9 @@
 Picks interesting federal surplus lots from GSA Auctions each day, makes social posts for
 them, and hands those posts to Buffer for publishing.
 
+Everything published follows `BRAND.md` (voice, look, wording rules, replies). Read it before
+changing captions, videos, the site or the email.
+
 ## Files
 
 - `generator.py` pulls lots from the GSA Auctions API (needs `GSA_API_KEY`) and scores them.
@@ -23,6 +26,10 @@ them, and hands those posts to Buffer for publishing.
   - `tuning.opening` is how videos open: `guess` ("Guess the bid?"), `price` (leads with the bid) or
     `test` (alternate days since `tuning.test_start`; `manager.py` sets the winner once each has 7
     settled YouTube videos). It tells them apart by the title, so keep "Guess the bid?" and "right now" there.
+- `roundup.py` (called by the generator on `roundup_day`, 6 = Saturday) makes a short of 3 to 5 pickups
+  with current bids under the lowest of `roundup_limits` that finds enough. It goes first in the manifest
+  (`"kind": "roundup"`), so it takes that day's YouTube slot. Its title must not contain "right now" or
+  "Guess the bid?", or `manager.py` would count it in the opening test.
 - `voice.py` narrates the videos when `config.json` `voice` names a Kokoro speaker (e.g. `am_michael`);
   `off` means silent. The model files are in `../voice/`, outside the repo. Any failure gives a silent
   video. Don't use macOS `say`: check Apple's licence for its system voices before any business use.
@@ -51,13 +58,15 @@ them, and hands those posts to Buffer for publishing.
   70% median YouTube views (public channel feed, kept in `state/youtube_views.json`), 30% new bidders
   gained after posting (each needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
   finds credentials (`ANTHROPIC_API_KEY` in the local key file, or `ant auth login`), Claude
-  (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It also settles the `tuning.opening` test. It must never
+  (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It also settles the `tuning.opening` test, and reports (and
+  notifies about) YouTube posts Buffer accepted that never appeared on the channel. It must never
   change `publish_mode`, posting volume or anything outside `tuning`. The generator writes
   `state/feed_stats.json` for it.
 - `publish.py` reads today's manifest and creates Buffer posts (YouTube, Instagram, TikTok)
   through Buffer's GraphQL API (`BUFFER_API_KEY`). Instagram is sent as a Reel; if Buffer refuses
   the Reel it retries as a photo post. Buffer fetches the media from this repo's
-  public raw GitHub URLs, so the files must be pushed first. Each post is recorded in
+  public raw GitHub URLs, so the files must be pushed first. `spacing_hours` in
+  `config.json` sets when each post of the day goes out. Each post is recorded in
   `state/published.json` so it is not sent twice.
 - `newsletter.py` drafts the weekly Beehiiv email. It picks the best lots from `docs/lots.json`
   and `docs/more.json` that close at least 2 days out, saves 600px photos to `docs/email-img/`

@@ -559,7 +559,7 @@ def captions(lot, cfg, opening="guess"):
     if agency:
         facts.append(f"Seller: {agency}")
     long = "\n".join([question, "", hook, *facts, "", "What's your max bid? Comment it.", follow,
-                      "", find, cfg["signup_line"], "", legal])
+                      "", find, cfg["signup_line"], *filter(None, [cfg.get("spanish_line")]), "", legal])
     long_link = "\n".join([hook, "", *facts, "", f"Listing: {url}", "", legal])
     # YouTube Shorts do not make description links clickable, so point to the channel link too.
     long_yt = "\n".join([question, "", hook, *facts, "", "What's your max bid? Comment it.",
@@ -1043,6 +1043,14 @@ def main():
         except Exception as err:                 # a follow-up must never block the day's posts
             print(f"follow-up failed: {type(err).__name__}: {err}")
         sold.save(tracked)
+    if cfg.get("roundup_day") == now.isoweekday() and not (args.sample or args.file or args.no_video):
+        import roundup
+        try:
+            entry = roundup.make(lots, now, out_dir, cfg)
+            if entry:
+                manifest.insert(0, entry)        # first, so it gets the day's YouTube slot
+        except Exception as err:                 # a roundup must never block the day's posts
+            print(f"roundup failed: {type(err).__name__}: {err}")
     if manifest:
         (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
     more = pick_more(ranked, {lot_id(l) for _, l in picks}, day)
