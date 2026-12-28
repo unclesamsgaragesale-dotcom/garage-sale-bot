@@ -47,3 +47,27 @@ class Homepage(unittest.TestCase):
         self.assertIn('See listing for photos', html)
         self.assertIn('A &amp; B', html)
         self.assertIn('No bids yet', html)
+
+
+class Thumbnails(unittest.TestCase):
+    def test_upgrade_reuse_and_failed_refresh(self):
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp, patch.object(g, "fetch_photo") as fetch:
+            site = Path(tmp)
+            path = site / "img/more/A-2.jpg"
+            path.parent.mkdir(parents=True)
+            Image.new("RGB", (192, 144)).save(path)
+            original = path.read_bytes()
+            fetch.return_value = None
+            self.assertEqual(g.add_more_thumbs([LOT], site)[0]["img"], "more/A-2.jpg")
+            self.assertEqual(path.read_bytes(), original)
+            fetch.return_value = Image.new("RGB", (1200, 960))
+            g.add_more_thumbs([LOT], site)
+            with Image.open(path) as img:
+                self.assertEqual(img.size, (480, 320))
+            fetch.reset_mock()
+            g.add_more_thumbs([LOT], site)
+            fetch.assert_not_called()

@@ -4,7 +4,7 @@
   const saved = $('#saved'), reset = $('#reset'), featured = $('#featured'), more = $('#more');
   const cards = [...document.querySelectorAll('.card')];
   const key = 'usgs-saved-lots';
-  const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const normalize = text => text.toLowerCase().replace(/[-.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const locations = new Map(cards.map(card => [card, card.parentNode]));
   let onlySaved = false, ids = new Set();
   try {

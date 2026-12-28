@@ -655,7 +655,7 @@ def save_thumb(photo, portrait_path, dest):
 
 
 def add_more_thumbs(more, site_dir):
-    """Fetch each extra lot's photo once and keep a tiny thumbnail (about 6 KB) for the list."""
+    """Cache 480px card photos. Retain usable smaller thumbnails if a refresh fails."""
     from concurrent.futures import ThreadPoolExecutor
     thumbs = site_dir / "img" / "more"
     thumbs.mkdir(parents=True, exist_ok=True)
@@ -663,11 +663,19 @@ def add_more_thumbs(more, site_dir):
     def one(m):
         name = re.sub(r"[^A-Za-z0-9-]+", "-", m["lot"]) + ".jpg"
         dest = thumbs / name
-        if not dest.exists():
+        try:
+            with Image.open(dest) as cached:
+                width = cached.width
+        except OSError:
+            width = 0
+        if width < 480:
             photo = fetch_photo(m.get("photo_url"))
-            if photo is None:
-                return m
-            ImageOps.fit(photo, (192, 144), Image.LANCZOS).save(dest, "JPEG", quality=70, optimize=True)
+            if photo is not None:
+                tmp = dest.with_suffix(".tmp")
+                ImageOps.fit(photo, (480, 320), Image.LANCZOS).save(tmp, "JPEG", quality=78, optimize=True)
+                tmp.replace(dest)
+            elif not width:
+                return {k: v for k, v in m.items() if k != "img"}
         return {**m, "img": "more/" + name}
     with ThreadPoolExecutor(max_workers=4) as pool:
         return list(pool.map(one, more))
@@ -929,7 +937,7 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
     <div class="title"><h2>Today’s picks</h2><a href="#more"{"" if others else " hidden"}>More lots ↓</a></div>
     <div class="grid">{''.join(picks)}</div>
   </section>
-  {signup}
+{signup}
   <section id="more">
     <div class="title"><h2 id="heading" aria-live="polite">More auction finds</h2><a href="browse/">All auctions ↗</a></div>
     <div class="grid">{''.join(c for _, _, c in sorted(others))}</div>
