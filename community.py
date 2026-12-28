@@ -90,10 +90,17 @@ LEAVE = re.compile(r"\b(title|titulo|título|run|runs|miles|mileage|hours|engine
                    r"lawyer|sue|report(ed|ing)?|stolen|robado|fuck\w*|shit\w*|bitch|idiot|puta|mierda|pendejo)\b", re.I)
 
 
+# Someone upset, or a claim about money, law or safety: never a standard answer.
+COMPLAINT = re.compile(r"\b(refund\w*|money back|scammed|stole|steal\w*|thie(f|ves)|rip(ped)?[ -]?off|fraud\w*|complain\w*|cheat\w*|liars?|misleading|"
+                       r"never (got|received|arrived|came|answered)|illegal|attorney|disgust\w*|terrible|worst|shame|hacked|unsubscribe|"
+                       r"reembols\w*|devu[eé]lv\w*|devoluci[oó]n|denunci\w*|roban|robaron|robo|ladr[oó]n\w*|queja\w*|abogad\w*|fraude|estafaron|estafador\w*|"
+                       r"mentiros\w*|nunca (lleg|recib|respond|contest)\w*|ilegal|verg[uü]enza)\b", re.I)
+
+
 def needs_person(text):
     """A question or complaint we didn't answer. Praise, emoji and chat don't need the owner."""
     return bool(re.search(r"[?¿]|\b(who|what|when|where|why|how|can|does|is there|qui[eé]n|qu[eé]|cu[aá]ndo|d[oó]nde|c[oó]mo|puedo)\b", text or "", re.I)
-                or LEAVE.search(text or ""))
+                or LEAVE.search(text or "") or COMPLAINT.search(text or ""))
 
 
 calls = 0
@@ -116,14 +123,12 @@ def money(n):
 
 def classify(text):
     t = (text or "").strip()
-    if not t or len(t) > 140 or LEAVE.search(t):
+    if not t or len(t) > 140 or LEAVE.search(t) or COMPLAINT.search(t):
         return None
     if AMOUNT.match(t) and not re.fullmatch(r"(19[5-9]\d|200[1-9]|201\d|202\d)", t):    # a bare year isn't a guess
         return "guess"
-    for kind, pattern in KINDS:
-        if pattern.search(t):
-            return kind
-    return None
+    kinds = [kind for kind, pattern in KINDS if pattern.search(t)]
+    return kinds[0] if len(kinds) == 1 else None          # two questions in one: a single fixed sentence would dodge one of them
 
 
 def answer(kind, text, lot, now):
@@ -134,7 +139,8 @@ def answer(kind, text, lot, now):
                 "You register and bid on gsaauctions.gov. Step by step: unclesamsgaragesale.com/how-it-works")
     if not lot:
         return None
-    bid, start, place, closes = lot.get("bid") or 0, lot.get("start_bid") or 0, lot.get("place"), lot.get("closes")
+    # what GSA showed last, which can be lower than the highest we saw
+    bid, start, place, closes = lot.get("latest_bid", lot.get("bid")) or 0, lot.get("start_bid") or 0, lot.get("place"), lot.get("closes")
     day = datetime.fromisoformat(closes).date() if closes else None
     over = day is not None and day < now.date()
     when_en = "" if not day else (" Bidding closes today." if day == now.date() else f" Bidding closes {day.strftime('%b')} {day.day}.")
@@ -185,6 +191,11 @@ def load(path, default):
     return json.loads(path.read_text()) if path.exists() else default
 
 
+def save(state, dry):
+    if not dry:
+        STATE.write_text(json.dumps(state, indent=2, sort_keys=True))
+
+
 def answer_comments(key, org, channels, lots_by_post, cfg, dry):
     state = load(STATE, {"answered": {}, "waiting": 0})
     now = datetime.now(timezone.utc)
@@ -204,8 +215,9 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
         if not reply or len(reply) > MAX_LENGTH:
             waiting += needs_person(c["text"])
             continue
-        asked = (c["postId"], (c.get("author") or {}).get("username"), kind)     # in memory only, never saved
-        if asked in seen:
+        who = (c.get("author") or {}).get("username")
+        asked = (c["postId"], who, kind)     # in memory only, never saved
+        if who and asked in seen:            # without a name, two people could look like one
             state.setdefault("repeats", {})[c["id"]] = now.strftime("%Y-%m-%d")     # leave it for good
             continue
         if sent >= MAX_REPLIES:
@@ -220,6 +232,7 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
             kinds[kind] -= 1
             break
         state["answered"][c["id"]] = {"kind": kind, "on": now.strftime("%Y-%m-%d")}
+        save(state, dry)                     # at once, so a crash later can't answer it twice
         sent += 1
     state.pop("answered_in_buffer", None)
     old = (now - timedelta(days=60)).strftime("%Y-%m-%d")
@@ -229,7 +242,7 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
     state["calls_last_run"] = calls
     print(f"comments: {len(comments)} open, {sent} answered {kinds}, {waiting} left for the owner"
           + (" (nothing sent: dry run or auto_reply off)" if dry or not cfg.get("auto_reply", False) else ""))
-    STATE.write_text(json.dumps(state, indent=2, sort_keys=True))
+    save(state, dry)
 
 
 def collect_results(key, org, tags_by_post):

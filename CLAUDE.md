@@ -79,7 +79,8 @@ changing captions, videos, the site or the email.
   `state/published.json` so it is not sent twice.
 - `mailbot.py` answers the project inbox. `../run-mail.sh` runs it every hour from launchd
   (`com.unclesamsgaragesale.mail`, on since 2026-12-28) with `GMAIL_APP_PASSWORD` from the local key file. It
-  answers sponsor and how-to-bid emails with fixed text, never quotes prices or agrees to deals, and flags
+  answers sponsor and how-to-bid emails with fixed text, never quotes prices or agrees to deals, never answers complaints, mixed questions
+  or government staff, and flags
   everything else, plus warnings from Buffer, GSA and other services, in a Mac notification. Logs (with
   names and subjects) stay in `../logs/mail.log`; its memory is in `~/.config/garage-sale-bot/mail_state.json`.
   GSA (Dec 4, 2026, by email): we may download and cache listing photos; an answer on displaying them is
@@ -125,6 +126,9 @@ built on this Mac because GSA's photo server refuses cloud servers. The script d
 5. pushes to `main` over SSH with a deploy key
 
 Logs go to `../logs/`. A failed run shows a Mac notification.
+It waits up to 3 minutes for the network, retries once if the auction list can't be read, and only reports success when GitHub has
+exactly today's `manifest.json`. A failed run moves `out/<today>` to `../logs/failed-<time>/` and changed state to `git stash list`, so the next run
+starts clean. Rehearse changes to it with `../bridge/tests/rehearse-run-daily.sh <script>`; the version before Dec 28 is `../run-daily.sh.before-2026-12-28`.
 
 The push includes any local commits that haven't been pushed yet, and the push also starts
 the publish workflow. Don't leave unfinished commits on `main`.
