@@ -177,6 +177,34 @@ class Unconfirmed(SiteCase):
         self.assertEqual(self.home_bid(html, 2), ("See listing", "no bids when we looked Dec 26"))
         self.assertIn("Check each listing for the current bid", html)
 
+    def test_confirmed_cards_with_different_times_are_not_both_current(self):
+        """The time alone must decide, even when both are marked confirmed."""
+        early = card(lot(1), seen="2026-12-28T08:02:00", confirmed=True)
+        late = card(lot(2, "2019 Ram 2500"), seen="2026-12-28T12:00:00", confirmed=True)
+        (self.dir / "snapshot.json").write_text('{"at": "2026-12-28T12:00:00"}')
+        cards, html = self.build([early, late], None, now=self.LATER)
+        self.check(cards, html, 1, False, self.LATER)
+        self.check(cards, html, 2, True, self.LATER)
+
+    def test_incomplete_or_broken_times_confirm_nothing(self):
+        for bad in ("2026-12-28", "2026-12-28T08:02", "2026-12-28Tnonsense", "", None, 5):
+            with self.subTest(bad):
+                (self.dir / "snapshot.json").write_text(json.dumps({"at": bad}))
+                cards, html = self.build([card(lot(1), seen=bad, confirmed=True)], None)
+                self.assertFalse(g.is_fresh(cards[0], bad, NOW))
+                self.assertEqual(newsletter.pick(cards, bad, NOW, 8, 2)[0], [])
+                self.check(cards, html, 1, False)
+                self.assertIn("No lots confirmed open right now", html)
+                self.assertNotIn("12:00 AM", html + g.site_html(cards, NOW, CFG, [], bad))
+        (self.dir / "snapshot.json").write_text("broken")
+        self.assertEqual(g.load_snapshot(self.dir), "")
+
+    def test_more_lots_follow_their_closing_time(self):
+        timed, whole_day = lot(1, closes="2026-12-28T10:00:00"), lot(2, closes="2026-12-28")
+        _, html = self.build([], [timed, whole_day], now=self.LATER, more=[card(timed), card(whole_day)])
+        self.assertEqual([m["lot"] for m in json.loads((self.dir / "more.json").read_text())], [g.lot_id(whole_day)])
+        self.assertIn("<span>1 open lot</span>", html)
+
     def test_more_lots_from_this_run_are_confirmed(self):
         _, html = self.build([], [lot(2)], more=[card(lot(2))])
         self.assertIn("<span>1 open lot</span>", html)

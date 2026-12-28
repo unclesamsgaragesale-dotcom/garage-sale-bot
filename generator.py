@@ -685,16 +685,27 @@ def refresh_entry(entry, feed, now):
             "closes": end.isoformat() if end else entry.get("closes"), "seen": now.isoformat(timespec="seconds"), "confirmed": True}
 
 
+def full_time(text):
+    """True only for a complete time as build_site() writes it, so a bare date can't pass for midnight."""
+    try:
+        return datetime.strptime(text, "%Y-%m-%dT%H:%M:%S").isoformat() == text
+    except (TypeError, ValueError):
+        return False
+
+
 def load_snapshot(site_dir):
-    """When the feed behind the page was read, or "" if unknown."""
-    path = site_dir / "snapshot.json"
-    return json.loads(path.read_text()).get("at", "") if path.exists() else ""
+    """When the feed behind the page was read, or "" if unknown or unreadable."""
+    try:
+        at = json.loads((site_dir / "snapshot.json").read_text())["at"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return ""
+    return at if full_time(at) else ""
 
 
 def is_fresh(entry, snapshot, now):
     """May we call this lot open and its bid current? Only if the latest feed listed it, and we read that feed today.
     Anything missing or unclear counts as not fresh."""
-    return bool(snapshot) and entry.get("confirmed") is True and entry.get("seen") == snapshot and snapshot[:10] == now.strftime("%Y-%m-%d")
+    return full_time(snapshot) and entry.get("confirmed") is True and entry.get("seen") == snapshot and snapshot[:10] == now.strftime("%Y-%m-%d")
 
 
 def seen_text(entry, snapshot):
@@ -702,7 +713,7 @@ def seen_text(entry, snapshot):
     seen = parse_date(entry.get("seen") or entry.get("posted"))
     if seen is None:
         return "date unknown"
-    same_day = entry.get("seen") and entry["seen"][:10] == snapshot[:10]
+    same_day = full_time(entry.get("seen")) and entry["seen"][:10] == snapshot[:10]
     return seen.strftime("%b %-d, %-I:%M %p" if same_day else "%b %-d")
 
 
@@ -740,8 +751,7 @@ def build_site(site_dir, new_entries, now, cfg, more=None, feed=None):
     if feed is not None:
         more = [refresh_entry(m, feed, now) for m in more]
     shown = {e["lot"] for e in entries}
-    # the feed often gives a date only, so keep a lot through its whole closing day
-    more = [m for m in more if m["lot"] not in shown and (parse_date(m.get("closes")) or now).date() >= now.date()]
+    more = [m for m in more if m["lot"] not in shown and still_open(m, now)]
     more.sort(key=lambda m: (m.get("closes") or "9999", m["lot"]))
     more_file.write_text(json.dumps(more, indent=2))
 
@@ -881,7 +891,7 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
     total = sum(is_fresh(x, snapshot, now) for x in [*entries, *more])
     open_count = f"{total} open lot{'' if total == 1 else 's'}" if total else "No lots confirmed open right now"
     # when the figures were read from GSA, which is not when the page was drawn
-    read_at = parse_date(snapshot)
+    read_at = parse_date(snapshot) if full_time(snapshot) else None
     updated = f"Bids as of {read_at.strftime('%a, %b %-d, %-I:%M %p ET')}" if read_at else "Check each listing for the current bid"
     site_url = cfg.get("site_url", "")
     more_link = '<a class="jump" href="#more">See more lots &darr;</a>' if more else ""
