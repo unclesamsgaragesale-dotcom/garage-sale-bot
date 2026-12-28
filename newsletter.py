@@ -31,10 +31,13 @@ def load(name):
 
 def pick(entries, now, count, min_days):
     seen, ranked = set(), []
+    newest = max((e.get("seen", "")[:10] for e in entries), default="")
     for e in entries:
         if e["lot"] in seen or is_dull(e["title"]):
             continue
         seen.add(e["lot"])
+        if e.get("seen", "")[:10] < newest:         # missing from the latest feed: its bid may be days old
+            continue
         end = parse_date(e.get("closes"))
         if end is None or (end.date() - now.date()).days < min_days:
             continue

@@ -673,19 +673,40 @@ def add_more_thumbs(more, site_dir):
         return list(pool.map(one, more))
 
 
-def build_site(site_dir, new_entries, now, cfg, more=None):
+def refresh_entry(entry, feed, now):
+    """Bring an older card up to date from today's feed: bid, bidders and closing time as GSA lists them now,
+    even if the bid went down. "seen" is when we last read them. A lot missing from the feed keeps its old
+    figures and its old "seen", so the page can say how old they are."""
+    lot = feed.get(entry["lot"])
+    if not lot:
+        return entry
+    end = parse_date(lot.get("AucEndDt"))
+    return {**entry, "bid": parse_money(lot.get("HighBidAmount")), "bidders": int(lot.get("BiddersCount") or 0),
+            "closes": end.isoformat() if end else entry.get("closes"), "seen": now.isoformat(timespec="minutes")}
+
+
+def still_open(entry, now):
+    """The feed often gives a closing date without a time; such a lot stays open through that whole day."""
+    end = parse_date(entry.get("closes"))
+    if end is None:
+        return True
+    return end.date() >= now.date() if (end.hour, end.minute) == (0, 0) else end > now
+
+
+def build_site(site_dir, new_entries, now, cfg, more=None, feed=None):
     """Keep a rolling list of recent picks that are still open and write index.html.
-    `more` is today's list of other good open lots; None keeps the last saved list."""
+    `more` is today's list of other good open lots; None keeps the last saved list.
+    `feed` is {lot id: lot} from this run; older cards are refreshed from it. None (a rebuild without a
+    feed) changes no figures and no "seen" times."""
     data_file = site_dir / "lots.json"
     entries = json.loads(data_file.read_text()) if data_file.exists() else []
     new_ids = {e["lot"] for e in new_entries}
     entries = new_entries + [e for e in entries if e["lot"] not in new_ids]
     cutoff = (now - timedelta(days=SITE_KEEP_DAYS)).strftime("%Y-%m-%d")
 
-    def still_open(e):
-        end = parse_date(e.get("closes"))
-        return (end is None or end > now) and e["posted"] >= cutoff
-    entries = [e for e in entries if still_open(e)]
+    if feed:
+        entries = [refresh_entry(e, feed, now) for e in entries]
+    entries = [e for e in entries if still_open(e, now) and e["posted"] >= cutoff]
     entries.sort(key=lambda e: (e["posted"], e["lot"]), reverse=True)
     data_file.parent.mkdir(parents=True, exist_ok=True)
     data_file.write_text(json.dumps(entries, indent=2))
@@ -706,6 +727,17 @@ def build_site(site_dir, new_entries, now, cfg, more=None):
 
     (site_dir / ".nojekyll").write_text("")
     (site_dir / "index.html").write_text(site_html(entries, now, cfg, more))
+
+
+def bid_conflicts(site_dir, feed):
+    """Every place the saved page data disagrees with the feed it was just built from. Should be empty."""
+    problems = []
+    for name in ("lots.json", "more.json"):
+        for x in json.loads((site_dir / name).read_text()) if (site_dir / name).exists() else []:
+            lot = feed.get(x["lot"])
+            if lot and abs(x["bid"] - parse_money(lot.get("HighBidAmount"))) >= 0.01:
+                problems.append(f"{name} {x['lot']}: page {x['bid']:,.0f}, feed {parse_money(lot.get('HighBidAmount')):,.0f}")
+    return problems
 
 
 def time_left(end, now):
@@ -777,6 +809,8 @@ def site_html(entries, now, cfg, more=()):
     from html import escape as e
     more = list(more)
     today = now.strftime("%Y-%m-%d")
+    # when the figures were read from GSA, which is not when the page was drawn
+    latest = max((d for d in (parse_date(x.get("seen") or x["posted"]) for x in [*entries, *more]) if d), default=now)
     cards = []
     for x in entries:
         end = parse_date(x.get("closes"))
@@ -785,6 +819,12 @@ def site_html(entries, now, cfg, more=()):
         bid = f"${x['bid']:,.0f}" if x["bid"] else "No bids yet"
         bidders = x.get("bidders") or 0
         bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Be the first"
+        seen = parse_date(x.get("seen") or x["posted"])
+        old = seen is not None and seen.date() < latest.date()
+        label = f"last bid we saw, {seen.strftime('%b %-d')}" if old else "current bid"
+        if old and not x["bid"]:
+            bid, bid_note = "See listing", f"no bids when we looked {seen.strftime('%b %-d')}"
+            label = ""
         new = '<span class="tag new">New today</span>' if x["posted"] == today else ""
         cat = categorize(x["title"])[0]
         left_html = f'<span class="left{" hot" if hot else ""}">{e(left)}</span>' if left else ""
@@ -796,7 +836,7 @@ def site_html(entries, now, cfg, more=()):
       </a>
       <div class="body">
         <h3>{e(x['title'])}</h3>
-        <div class="bidline"><span class="bid">{e(bid)}</span><span class="bidnote">current bid · {e(bid_note)}</span></div>
+        <div class="bidline"><span class="bid">{e(bid)}</span><span class="bidnote">{e(" · ".join(filter(None, [label, bid_note])))}</span></div>
         <dl>
           <div><dt>Closes</dt><dd>{e(closes)}{left_html}</dd></div>
           <div><dt>Location</dt><dd>{e(x['place'] or 'See listing')}</dd></div>
@@ -813,7 +853,7 @@ def site_html(entries, now, cfg, more=()):
                ("YouTube", cfg.get("youtube_url", ""))]
     social_links = "".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{n}</a>' for n, u in socials if u)
     total = len(entries) + len(more)
-    updated = now.strftime("%a, %b %-d")
+    updated = latest.strftime("%a, %b %-d") + (latest.strftime(", %-I:%M %p ET") if (latest.hour, latest.minute) != (0, 0) else "")
     site_url = cfg.get("site_url", "")
     more_link = '<a class="jump" href="#more">See more lots &darr;</a>' if more else ""
     return f"""<!DOCTYPE html>
@@ -937,7 +977,7 @@ def site_html(entries, now, cfg, more=()):
 <div class="wrap">
   <h1 class="sr">{brand}</h1>
   <p class="tagline">Government auction finds worth a look, picked every morning.</p>
-  <div class="meta"><span class="live">Updated {e(updated)}</span><span>{total} open lots</span>{more_link}</div>
+  <div class="meta"><span class="live">Bids as of {e(updated)}</span><span>{total} open lots</span>{more_link}</div>
   <section>
     <div class="sechead"><h2>Today's picks</h2><p>Tap a lot to see photos and bid on the official GSA site. <a class="jump" href="how-it-works/">New to this?</a></p></div>
     <div class="grid">{picks}
@@ -1078,7 +1118,12 @@ def main():
     more = pick_more(ranked, {lot_id(l) for _, l in picks}, day)
     if not (args.sample or args.file):
         more = add_more_thumbs(more, site_dir)
-    build_site(site_dir, site_entries, now, cfg, more)
+    feed = {lot_id(l): l for l in lots}
+    for entry in [*site_entries, *more]:
+        entry["seen"] = now.isoformat(timespec="minutes")
+    build_site(site_dir, site_entries, now, cfg, more, feed)
+    for problem in bid_conflicts(site_dir, feed):
+        print(f"BID CONFLICT: {problem}")
     print(f"link-in-bio page updated: {site_dir / 'index.html'}")
     import seo
     print(f"search pages: {seo.build(site_dir, lots, now, cfg, cfg.get('followers'))} in sitemap")
