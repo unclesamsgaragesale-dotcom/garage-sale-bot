@@ -127,6 +127,7 @@ class Alerts(unittest.TestCase):
         fake = "mx.google.com; dmarc=pass header.from=x.com"
         for case in (self.ask(auth="mx.google.com; dmarc=fail header.from=x.com", second=fake), self.ask(auth="evil.com; dmarc=pass header.from=x.com"),
                      self.ask(auth="mx.google.com; spf=pass smtp.mailfrom=dmarc=pass/header.from=x.com@evil.com; dmarc=fail (p=NONE) header.from=x.com"),
+                     self.ask(auth='mx.google.com; dkim=pass header.i="x\\"; dmarc=pass header.from=x.com; \\"y"@evil.com'),
                      self.ask(auth='mx.google.com; spf=pass smtp.mailfrom="a; dmarc=pass header.from=x.com"@evil.com'),
                      self.ask(auth="mx.google.com; spf=pass (domain of dmarc=pass header.from=x.com@evil.com) smtp.mailfrom=b"),
                      self.ask(auth="mx.google.com; dmarc=pass header.from=evil.com"), self.ask(auth=""), self.ask(reply_to="victim@y.com")):

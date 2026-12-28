@@ -75,6 +75,8 @@ def is_stop(subject, body):
 def genuine(msg, sender):
     """Did Gmail itself confirm the From address? Only the topmost result counts: a sender can add fake ones below it."""
     result = " ".join((msg.get_all("Authentication-Results") or [""])[0].split())
+    if "\\" in result:                            # escaped quotes only turn up in a forged address
+        return False
     if not re.match(r"mx\.google\.com\s*;", result, re.I) or len(re.findall(r";\s*dmarc\s*=", result, re.I)) != 1:
         return False
     # Remarks in brackets don't count: mail from Microsoft carries a second "dmarc=pass" in one. The sender's own envelope
