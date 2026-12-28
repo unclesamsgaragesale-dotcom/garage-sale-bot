@@ -72,6 +72,13 @@ changing captions, videos, the site or the email.
   public raw GitHub URLs, so the files must be pushed first. `spacing_hours` in
   `config.json` sets when each post of the day goes out. Each post is recorded in
   `state/published.json` so it is not sent twice.
+- `mailbot.py` answers the project inbox. `../run-mail.sh` runs it every hour from launchd
+  (`com.unclesamsgaragesale.mail`, on since 2026-12-28) with `GMAIL_APP_PASSWORD` from the local key file. It
+  answers sponsor and how-to-bid emails with fixed text, never quotes prices or agrees to deals, and flags
+  everything else, plus warnings from Buffer, GSA and other services, in a Mac notification. Logs (with
+  names and subjects) stay in `../logs/mail.log`; its memory is in `~/.config/garage-sale-bot/mail_state.json`.
+  GSA (Dec 4, 2026, by email): we may download and cache listing photos; an answer on displaying them is
+  pending. Never use GSA logos or anything that could pass for an official government site.
 - `community.py` runs every two hours on GitHub Actions (`community.yml`). It answers simple comments
   through Buffer's API with fixed English and Spanish sentences (guess, where, price, how to bid, is it real,
   shipping) and facts from `state/tracked.json`, and leaves everything else for the owner. `auto_reply`: false in

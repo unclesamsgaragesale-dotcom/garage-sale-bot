@@ -9,7 +9,8 @@ What it does with each new email in the inbox:
   - "how do I bid / is this real"   -> replies explaining that bidding happens on gsaauctions.gov
   - a reply from someone we already answered, or anything else -> no reply; flags it for the owner
 It never quotes prices, agrees to deals or replies twice to the same person within a week.
-Automated mail (newsletters, notifications, no-reply senders, mailing lists) is ignored.
+Automated mail (newsletters, notifications, no-reply senders, mailing lists) is ignored, except warnings
+from the services this project depends on (expiring keys, failed posts, account trouble), which are flagged.
 
 If the Anthropic SDK finds credentials, Claude sorts the email and writes the reply within those
 same rules; otherwise keyword rules and fixed replies are used.
@@ -48,11 +49,17 @@ SPONSOR = re.compile(r"\b(advertis\w*|sponsor\w*|partner\w*|promot\w*|collab\w*|
 BIDDING = re.compile(r"\b(how (do|can) i (bid|buy)|where (do|can) i (bid|buy)|is this (real|legit)|"
                      r"how does (this|it) work|pick ?up|shipping|register|sign up to bid)\b", re.I)
 
+# Warnings worth a notification, only from services the project runs on.
+SERVICES = re.compile(r"@([\w-]+\.)*(buffer|buffermail|beehiiv|github|porkbun|google|youtube|tiktok|instagram|facebookmail|gsa|"
+                      r"ppms)\.(com|gov)$", re.I)
+WARNING = re.compile(r"\b(expir\w*|fail(ed|ure)|suspend\w*|violat\w*|disabled|deactivat\w*|disconnected|reconnect|"
+                     r"action (required|needed)|removed|restricted|payment|past due|cancell?ed|security alert)\b", re.I)
+
 REPLIES = {
     "sponsor": (
         "Hi{name},\n\nThanks for reaching out about advertising with Uncle Sam's Garage Sale. We post a "
-        "new government auction find every day on TikTok, Instagram and YouTube Shorts, send a weekly "
-        "best-lots email, and run unclesamsgaragesale.com, where people go to bid.\n\n"
+        "new government auction find every day on TikTok, Instagram and YouTube Shorts, "
+        "and run unclesamsgaragesale.com, where people go to bid.\n\n"
         "So we can put options together for you, could you send:\n"
         "- what you'd like to promote, with a link\n- the dates you have in mind\n- your budget\n\n"
         "We'll come back to you with what fits.\n\n" + SIGNATURE),
@@ -169,11 +176,11 @@ def main():
     state = load_state()
     week_ago = (datetime.now() - timedelta(days=7)).isoformat()
 
-    imap = imaplib.IMAP4_SSL("imap.gmail.com")
+    imap = imaplib.IMAP4_SSL("imap.gmail.com", timeout=60)
     imap.login(me, password)
     imap.select("INBOX")
-    # Gmail search: recent mail in the Primary tab only
-    typ, data = imap.search(None, "X-GM-RAW", '"in:inbox category:primary newer_than:14d"')
+    # every tab, because warnings land in Updates; automated mail is filtered below
+    typ, data = imap.search(None, "X-GM-RAW", '"in:inbox newer_than:14d"')
     ids = data[0].split() if typ == "OK" else []
     sent, flagged = [], []
     smtp = None
@@ -188,7 +195,10 @@ def main():
         name, sender = parseaddr(msg.get("Reply-To") or msg.get("From", ""))
         subject = str(make_header(decode_header(msg.get("Subject", ""))))
         if is_automated(msg, sender, me):
-            state["handled"][mid] = "automated"
+            warn = bool(SERVICES.search(sender) and WARNING.search(subject))
+            state["handled"][mid] = "warning" if warn else "automated"
+            if warn:
+                flagged.append(f"{sender.split('@')[-1]}: {subject}")
             continue
         body = text_of(msg)
         if state["replied_to"].get(sender.lower(), "") >= week_ago:
@@ -219,7 +229,7 @@ def main():
             print(f"--- would reply ({kind}) to {sender}: {out['Subject']}\n{reply}\n")
             continue
         if smtp is None:
-            smtp = smtplib.SMTP_SSL("smtp.gmail.com", 465)
+            smtp = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60)
             smtp.login(me, password)
         smtp.send_message(out)
         state["handled"][mid] = f"replied:{kind}"
