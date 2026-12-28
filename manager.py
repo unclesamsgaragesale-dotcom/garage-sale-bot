@@ -4,6 +4,7 @@
 Runs every morning from run-daily.sh, before the generator. No accounts needed: it reads
   - state/tracked.json   every posted lot, its bid and bidders when posted and since (sold.py)
   - state/feed_stats.json  daily per-category counts and average bidders across the whole feed
+  - the YouTube channel's public feed (views per video), kept in state/youtube_views.json
   - state/published.json what reached Buffer
 and adjusts config.json "tuning":
   - category_bonus  points added to a category's score, so the generator picks more of what
@@ -16,16 +17,19 @@ also reviews the week, writes the report in plain English and suggests hashtags.
 rules alone run. It never touches publish_mode, posting volume, keys or anything outside "tuning".
 """
 
+import html
 import json
 import re
 import statistics
 import subprocess
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config.json"
 STEP, LIMIT, MIN_POSTS = 2, 15, 3    # runs daily, so small steps: at most 14 points a week
+VIEW_WEIGHT = 0.7
 MODEL = "claude-opus-5-5"
 TAG_RE = re.compile(r"^#[a-z0-9]{2,30}$")
 
@@ -35,7 +39,40 @@ def load(name, default):
     return json.loads(p.read_text()) if p.exists() else default
 
 
-def gather(now):
+def youtube_views(cfg, now):
+    """Views per category from the channel's public feed (no account needed). The feed only lists the
+    15 newest videos, so counts are kept in state/youtube_views.json. Returns {category: [views]}."""
+    from generator import USER_AGENT, categorize
+    seen = load("youtube_views.json", {})
+    m = re.search(r"/channel/([\w-]+)", cfg.get("youtube_url", ""))
+    if m:
+        try:
+            import requests
+            r = requests.get("https://www.youtube.com/feeds/videos.xml", params={"channel_id": m.group(1)},
+                             headers={"User-Agent": USER_AGENT}, timeout=30)
+            r.raise_for_status()
+            ns = {"a": "http://www.w3.org/2005/Atom", "yt": "http://www.youtube.com/xml/schemas/2015",
+                  "m": "http://search.yahoo.com/mrss/"}
+            for v in ET.fromstring(r.content).findall("a:entry", ns):
+                stats = v.find(".//m:statistics", ns)
+                if stats is not None:
+                    seen[v.findtext("yt:videoId", "", ns)] = {
+                        "title": html.unescape(v.findtext("a:title", "", ns)),
+                        "published": v.findtext("a:published", "", ns)[:10], "views": int(stats.get("views", 0))}
+        except Exception as err:                # keep going on the saved counts
+            print(f"manager: YouTube views not refreshed ({type(err).__name__})")
+    oldest = (now - timedelta(days=60)).strftime("%Y-%m-%d")
+    seen = {k: v for k, v in seen.items() if v["published"] >= oldest}
+    (ROOT / "state" / "youtube_views.json").write_text(json.dumps(seen, indent=2, sort_keys=True))
+    settled = (now - timedelta(days=2)).strftime("%Y-%m-%d")     # newer videos are still gathering views
+    per_cat = {}
+    for v in seen.values():
+        if v["published"] <= settled and not v["title"].startswith("Bidding closed"):
+            per_cat.setdefault(categorize(v["title"])[0], []).append(v["views"])
+    return per_cat, sorted(seen.values(), key=lambda v: -v["views"])[:5]
+
+
+def gather(now, cfg):
     tracked = load("tracked.json", {})
     feed = load("feed_stats.json", {})
     published = load("published.json", {})
@@ -52,7 +89,10 @@ def gather(now):
         for cat, v in feed[d].items():
             market.setdefault(cat, []).append(v["avg_bidders"])
     sent = sum(1 for v in published.values() if v.get("due", "") >= week)
+    views, top_videos = youtube_views(cfg, now)
     return {
+        "youtube_views_per_post": {c: {"posts": len(v), "median_views": statistics.median(v)} for c, v in views.items()},
+        "top_youtube_videos": top_videos,
         "posts_last_28_days": len(posts),
         "posts_sent_to_platforms_last_7_days": sent,
         "bidder_gain_after_posting": {c: {"posts": len(g), "avg_new_bidders": round(statistics.mean(g), 2)}
@@ -64,24 +104,35 @@ def gather(now):
     }
 
 
+def relative(values):
+    """{category: value} -> {category: how far above (+) or below (-) the average it is}."""
+    mean = statistics.mean(values.values()) if len(values) > 1 else 0
+    return {c: v / mean - 1 for c, v in values.items()} if mean else {}
+
+
 def rule_bonus(metrics, current):
-    """Categories whose posts gain more new bidders than our average move up; weaker ones move
-    down. Only our own posts count (at least MIN_POSTS in a category): feed-wide bidder averages
-    favour cheap lots, which would push out the aircraft and boats that make the best posts."""
+    """Move categories up or down by how their posts did against our average. YouTube views are what
+    grow the channel, so they count most (VIEW_WEIGHT); new bidders after posting fill in the rest.
+    Each measure needs MIN_POSTS in a category. Feed-wide bidder averages are not used: they favour
+    cheap lots."""
+    views = {c: v["median_views"] for c, v in metrics["youtube_views_per_post"].items() if v["posts"] >= MIN_POSTS}
     gains = {c: v["avg_new_bidders"] for c, v in metrics["bidder_gain_after_posting"].items()
              if v["posts"] >= MIN_POSTS}
-    if len(gains) < 2:
-        return dict(current), {}
-    mean = statistics.mean(gains.values())
+    by_views, by_gain = relative(views), relative(gains)
     new, why = dict(current), {}
-    for c, gain in gains.items():
-        signal = (gain / mean - 1) if mean else 0
+    for c in set(by_views) | set(by_gain):
+        if c in by_views and c in by_gain:
+            signal = VIEW_WEIGHT * by_views[c] + (1 - VIEW_WEIGHT) * by_gain[c]
+        else:
+            signal = by_views.get(c, by_gain.get(c, 0))
         target = max(-LIMIT, min(LIMIT, round(10 * signal)))
         cur = int(current.get(c, 0))
         moved = max(cur - STEP, min(cur + STEP, target))
         if moved != cur:
             new[c] = moved
-            why[c] = f"{cur:+d} -> {moved:+d} (posts gained {gain:.1f} new bidders on average vs {mean:.1f} overall)"
+            facts = ([f"median {views[c]:.0f} YouTube views"] if c in by_views else []) + \
+                    ([f"{gains[c]:.1f} new bidders per post"] if c in by_gain else [])
+            why[c] = f"{cur:+d} -> {moved:+d} ({', '.join(facts)})"
     return new, why
 
 
@@ -148,7 +199,7 @@ def main():
     now = datetime.now()
     cfg = json.loads(CONFIG.read_text())
     tuning = cfg.get("tuning", {"category_bonus": {}, "extra_tags": {}})
-    metrics = gather(now)
+    metrics = gather(now, cfg)
     from generator import CATEGORIES, DEFAULT_CATEGORY
     known = {c[0] for c in CATEGORIES} | {DEFAULT_CATEGORY[0]}
     bonus, why = rule_bonus(metrics, tuning.get("category_bonus", {}))
@@ -166,6 +217,8 @@ def main():
         lines += [claude["report"], ""]
     lines += ["## Numbers", f"- Posts tracked (last 28 days): {metrics['posts_last_28_days']}",
               f"- Posts sent to platforms (last 7 days): {metrics['posts_sent_to_platforms_last_7_days']}", ""]
+    if metrics["top_youtube_videos"]:
+        lines += ["## Most-watched on YouTube", *(f"- {v['views']:,} views: {v['title']}" for v in metrics["top_youtube_videos"]), ""]
     if metrics["top_posts"]:
         lines += ["## Lots that drew the most new bidders after we posted them"]
         lines += [f"- {p['title']} ({p['category'].title()}): +{p['new_bidders']} bidders, "

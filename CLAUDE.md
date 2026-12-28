@@ -39,8 +39,9 @@ them, and hands those posts to Buffer for publishing.
   `"kind": "closed"`): "Bidding closed... it went for at least $X". We only see morning bids, so the
   wording must stay "at least", never "sold for".
 - `manager.py` runs every morning before the generator. It moves `config.json` `tuning.category_bonus`
-  (score points per category, at most 2 a day, within ±15) toward categories whose posts gained the
-  most new bidders (needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
+  (score points per category, at most 2 a day, within ±15) toward categories whose posts did best:
+  70% median YouTube views (public channel feed, kept in `state/youtube_views.json`), 30% new bidders
+  gained after posting (each needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
   finds credentials (`ANTHROPIC_API_KEY` in the local key file, or `ant auth login`), Claude
   (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It must never change
   `publish_mode`, posting volume or anything outside `tuning`. The generator writes

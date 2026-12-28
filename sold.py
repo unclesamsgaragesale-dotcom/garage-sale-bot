@@ -147,7 +147,7 @@ def make_followups(tracked, now, out_dir, cfg, limit=1):
         if photo is None:                       # fall back to the photo band of the original post
             portrait = ROOT / t["folder"] / "portrait.png"
             if portrait.exists():
-                photo = Image.open(portrait).convert("RGB").crop((0, 120, 1080, 680))
+                photo = Image.open(portrait).convert("RGB").crop((0, 120, 1080, 650))  # stops above the category badge
         render_card(t, photo, "hook").save(folder / "hook.jpg", quality=88)
         card = render_card(t, photo, "card")
         card.save(folder / "vertical.png")
