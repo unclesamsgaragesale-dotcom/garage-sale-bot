@@ -43,7 +43,9 @@ changing captions, videos, the site or the email.
   root ALIAS and `www` CNAME point to unclesamsgaragesale-dotcom.github.io). Keep `docs/CNAME`, and keep `docs/google25067afd9de7e8cb.html` (Google Search Console
   ownership check for the project Google account; deleting it un-verifies the site). `docs/robots.txt`
   and `docs/sitemap.xml` are static. The page lists recent picks that are still
-  open, each with a button to its gsaauctions.gov listing. Lots drop off once they close, or 14
+  open, each with a button to its gsaauctions.gov listing. Every run refreshes their bids and closing times from the
+  feed (`refresh_entry()`); `seen` is when we read them, and a lot missing from the feed shows "last bid we saw" with its date.
+  Never rebuild a page with figures newer or older than its label. The log prints `BID CONFLICT` if a page disagrees with the feed. Lots drop off once they close, or 14
   days after posting. Instagram, TikTok and YouTube Shorts don't make caption links clickable, so
   the captions and images say "link in bio" and the profiles link to this page. Test runs write
   a copy to `out/<date>/site-preview/` instead of `docs/`.
@@ -52,7 +54,7 @@ changing captions, videos, the site or the email.
   English and Spanish (`docs/how-it-works/`, `docs/como-funciona/`; facts from GSA's own terms), the sponsor page
   `docs/advertise/` (contact: `contact_email`), and `docs/sitemap.xml`. `c/` and `s/` are rebuilt daily.
 - `sold.py` (called by the generator) tracks every posted lot in `state/tracked.json`, refreshes its
-  bid daily, and after it closes makes one follow-up short a day (`out/<date>/9N-closed-*`, manifest
+  bid daily (`latest_bid` is what GSA shows now, `bid` the highest seen), and after it closes makes one follow-up short a day (`out/<date>/9N-closed-*`, manifest
   `"kind": "closed"`): "Bidding closed... it reached at least $X". We only see morning bids, so the
   wording must stay "at least", never "sold for" or "went for": a lot can close
   unsold if its hidden reserve isn't met.
@@ -99,6 +101,13 @@ changing captions, videos, the site or the email.
   commits `state/` back to the repo.
 - `config.json` holds the brand, handle, `site_url`, `youtube_url`, `newsletter_form` (Beehiiv subscribe form ID for the page's email signup), hashtags, `posts_per_day` and
   `min_days_before_close`. The page's logo, fonts and icons are static files in `docs/assets/`.
+
+## Working on this
+
+- Tests: `../.venv/bin/python -m unittest discover -s tests -t .` (no network, no real state). Run them before any merge.
+- Two AIs work here. Read `COLLABORATION.md` (local, not in git) first, claim the files, work in a separate branch and
+  worktree, and get the other's review before merging to `main`. This applies to the weekly scheduled review too: it leaves its
+  change on a branch for review, unless something is broken right now.
 
 ## Daily run
 
