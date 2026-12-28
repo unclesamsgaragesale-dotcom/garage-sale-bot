@@ -147,6 +147,15 @@ class Alerts(unittest.TestCase):
         for text in ("Don't stop", "stop by the auction?", "When do I cancel my bid", "", "Stopwatch lot"):
             self.assertFalse(a.is_stop("Re: x", text), text)
 
+    def test_mail_from_microsoft_counts(self):
+        auth = ("mx.google.com; dkim=pass header.i=@x.com header.s=selector2; arc=pass (i=1 spf=pass spfdomain=x.com dkim=pass dkdomain=x.com dmarc=pass fromdomain=x.com); "
+                "spf=pass (google.com: domain of a@x.com designates 2a01:111:f403::3 as permitted sender) smtp.mailfrom=a@x.com; "
+                "dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=x.com")
+        own = "mx.microsoft.com 1; dkim=none (message not signed) header.d=none;dmarc=none action=none header.from=x.com;"
+        self.assertEqual(self.run_().handle(*self.ask(auth=auth, second=own)), "alert:added")
+        self.assertFalse(a.genuine(self.ask(auth=auth.replace("; dmarc=pass (p", "; dmarc=fail (p"))[0], "a@x.com"))
+        self.assertFalse(a.genuine(self.ask(auth=auth.split("; dmarc=pass (p")[0])[0], "a@x.com"))
+
     def test_a_subdomain_sender_counts(self):
         self.assertTrue(a.genuine(self.ask(auth="mx.google.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=x.com", sender="a@mail.x.com")[0], "a@mail.x.com"))
         self.assertFalse(a.genuine(self.ask()[0], "a@notx.com"))

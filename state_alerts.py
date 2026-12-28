@@ -75,9 +75,15 @@ def is_stop(subject, body):
 def genuine(msg, sender):
     """Did Gmail itself confirm the From address? Only the topmost result counts: a sender can add fake ones below it."""
     result = " ".join((msg.get_all("Authentication-Results") or [""])[0].split())
-    if not re.match(r"mx\.google\.com\s*;", result, re.I) or len(re.findall(r"dmarc\s*=", result, re.I)) != 1:
-        return False                              # the sender's own envelope address is quoted in here, so it could hold a fake one
-    plain = re.sub(r"\([^()]*\)", " ", re.sub(r'"[^"]*"', " ", result))
+    if not re.match(r"mx\.google\.com\s*;", result, re.I) or len(re.findall(r";\s*dmarc\s*=", result, re.I)) != 1:
+        return False
+    # Remarks in brackets don't count: mail from Microsoft carries a second "dmarc=pass" in one. The sender's own envelope
+    # address is repeated in here too, so anything left over that looks like a second result means a fake.
+    plain, before = re.sub(r'"[^"]*"', " ", result), None
+    while plain != before:
+        before, plain = plain, re.sub(r"\([^()]*\)", " ", plain)
+    if len(re.findall(r"dmarc\s*=", plain, re.I)) != 1:
+        return False
     for part in plain.split(";"):
         m = re.fullmatch(r"\s*dmarc=pass\s+header\.from=([\w.-]+)\s*", part, re.I)
         if m:                                     # Gmail names the main domain for a sender on a subdomain
