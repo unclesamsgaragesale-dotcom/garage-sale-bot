@@ -14,12 +14,17 @@ Everything else (complaints, condition questions, chat, anything unclear) is lef
 the owner can look in Buffer. Nobody gets more than one answer per post. config.json "auto_reply": false
 turns answers off.
 
+BUFFER'S ALLOWANCE. The free plan gives 3,000 API calls per 30 days, shared with publishing (about 11 a day).
+Checking comments takes 2 calls. Results take several more, so they are collected only every RESULTS_EVERY_HOURS.
+state/community.json "calls_last_run" shows what a run used. Keep the total well under 100 a day.
+
 RESULTS. Views, reactions and comments of posts from the last 30 days go to state/metrics.json for
 manager.py, with posts that failed to publish.
 
 This repo and its Actions logs are public: never print or save comment text or people's names here.
 
     python community.py --dry-run     read everything, answer nothing
+    python community.py --results     collect results now, however recent the last ones are
 """
 
 import argparse
@@ -31,13 +36,15 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-from publish import Q_CHANNELS, Q_ORGS, gql
+import publish
+from publish import Q_ORGS
 
 ROOT = Path(__file__).resolve().parent
 STATE = ROOT / "state" / "community.json"
 METRICS = ROOT / "state" / "metrics.json"
 MAX_REPLIES = 20               # per run
 MAX_AGE_DAYS = 7               # older comments are left alone
+RESULTS_EVERY_HOURS = 11       # about twice a day
 MAX_LENGTH = 150               # TikTok's limit for a comment
 
 Q_INBOX = """query($input: EngagementInboxByChannelIdsInput!, $after: String) {
@@ -88,6 +95,20 @@ def needs_person(text):
     """A question or complaint we didn't answer. Praise, emoji and chat don't need the owner."""
     return bool(re.search(r"[?¿]|\b(who|what|when|where|why|how|can|does|is there|qui[eé]n|qu[eé]|cu[aá]ndo|d[oó]nde|c[oó]mo|puedo)\b", text or "", re.I)
                 or LEAVE.search(text or ""))
+
+
+calls = 0
+
+
+def gql(*args):
+    global calls
+    calls += 1
+    return publish.gql(*args)
+
+
+def results_due(now):
+    last = load(METRICS, {}).get("collected")
+    return not last or now - datetime.fromisoformat(last) >= timedelta(hours=RESULTS_EVERY_HOURS)
 
 
 def money(n):
@@ -204,14 +225,11 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
             break
         state["answered"][c["id"]] = {"kind": kind, "on": now.strftime("%Y-%m-%d")}
         sent += 1
-    try:                                      # proof that the inbox query itself works
-        state["answered_in_buffer"] = len(pages(key, Q_INBOX if have_author else Q_AUTHOR_FALLBACK, "engagementInboxByChannelIds",
-                                                {"input": {**variables["input"], "filters": {"status": "replied"}}}))
-    except RuntimeError:
-        state["answered_in_buffer"] = None
+    state.pop("answered_in_buffer", None)
     old = (now - timedelta(days=60)).strftime("%Y-%m-%d")
     state["answered"] = {k: v for k, v in state["answered"].items() if v["on"] >= old}
     state["waiting"] = waiting
+    state["calls_last_run"] = calls
     print(f"comments: {len(comments)} open, {sent} answered {kinds}, {waiting} left for the owner"
           + (" (nothing sent: dry run or auto_reply off)" if dry or not cfg.get("auto_reply", False) else ""))
     STATE.write_text(json.dumps(state, indent=2, sort_keys=True))
@@ -234,13 +252,15 @@ def collect_results(key, org, tags_by_post):
             failed.append(tag)
         else:
             results[tag] = {m["type"]: m["value"] for m in p.get("metrics") or [] if m["type"] in keep}
-    METRICS.write_text(json.dumps({"posts": results, "failed": sorted(failed), "counts": counts}, indent=1, sort_keys=True))
+    METRICS.write_text(json.dumps({"posts": results, "failed": sorted(failed), "counts": counts,
+                                   "collected": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1, sort_keys=True))
     print(f"results: {len(results)} posts, {sum('views' in r for r in results.values())} with views, {len(failed)} failed")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--results", action="store_true")
     args = ap.parse_args()
     key = os.environ.get("BUFFER_API_KEY")
     if not key:
@@ -251,13 +271,15 @@ def main():
     lots_by_post = {post: tag.split("@")[0] for post, tag in tags_by_post.items()}
     org = gql(key, Q_ORGS)["account"]["organizations"][0]["id"]
     problems = []
-    for name, job in (("results", lambda: collect_results(key, org, tags_by_post)),
+    jobs = [("results", lambda: collect_results(key, org, tags_by_post))] if args.results or results_due(datetime.now(timezone.utc)) else []
+    for name, job in (*jobs,
                       ("comments", lambda: answer_comments(key, org, None, lots_by_post, cfg, args.dry_run))):
         try:
             job()
         except Exception as err:                # one half failing must not stop the other
             problems.append(name)
             print(f"{name} failed: {type(err).__name__}: {str(err)[:400]}")
+    print(f"Buffer calls used: {calls}")
     if problems:
         sys.exit("failed: " + ", ".join(problems))
 

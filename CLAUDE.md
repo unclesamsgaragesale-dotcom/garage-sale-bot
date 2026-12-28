@@ -84,6 +84,8 @@ changing captions, videos, the site or the email.
   shipping) and facts from `state/tracked.json`, and leaves everything else for the owner. `auto_reply`: false in
   `config.json` turns it off. It also saves views and failures for every platform to `state/metrics.json`, the best source for judging
   what works (use medians; baseline to Dec 28: TikTok 159 views and 3.3 s watched, YouTube 186, Instagram 33).
+  Buffer's free plan allows 3,000 API calls per 30 days, shared with publishing, so results are collected only about
+  twice a day; most runs use 2 calls (`calls_last_run` in `state/community.json`).
   This repo and its Actions logs are public: never save or print comment text or names. Buffer's API can't
   reach TikTok direct messages.
 - `newsletter.py` drafts the weekly Beehiiv email. It picks the best lots from `docs/lots.json`
