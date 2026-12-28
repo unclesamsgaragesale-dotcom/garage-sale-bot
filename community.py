@@ -11,7 +11,7 @@ sentences in this file, in English or Spanish, filled with facts from state/trac
   real     "is this real / a lie"   what the number on screen is
   ship     "do you ship"            GSA doesn't; pickup location
 Everything else (complaints, condition questions, chat, anything unclear) is left alone and counted, so
-the owner can look in Buffer. Nobody gets more than one answer per post. config.json "auto_reply": false
+the owner can look in Buffer. In one run, nobody gets the same kind of answer twice on a post. config.json "auto_reply": false
 turns answers off.
 
 BUFFER'S ALLOWANCE. The free plan gives 3,000 API calls per 30 days, shared with publishing (about 11 a day).
@@ -50,12 +50,11 @@ MAX_LENGTH = 150               # TikTok's limit for a comment
 Q_INBOX = """query($input: EngagementInboxByChannelIdsInput!, $after: String) {
   engagementInboxByChannelIds(first: 50, after: $after, input: $input) {
     edges { node { __typename ... on Comment {
-      id text postId parentId isOwnEngagement isHidden isDeleted status publishedAt author { id }
+      id text postId parentId isOwnEngagement isHidden isDeleted status publishedAt author { username }
     } } }
     pageInfo { hasNextPage endCursor }
   }
 }"""
-Q_AUTHOR_FALLBACK = Q_INBOX.replace(" author { id }", "")
 M_REPLY = """mutation($input: ReplyToEngagementInput!) {
   replyToEngagement(input: $input) {
     __typename
@@ -192,29 +191,23 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
     since = (now - timedelta(days=MAX_AGE_DAYS)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     variables = {"input": {"organizationId": org, "engagementType": "comment",
                            "filters": {"status": "unreplied"}}}
-    try:
-        comments = pages(key, Q_INBOX, "engagementInboxByChannelIds", variables)
-        have_author = True
-    except RuntimeError as err:
-        if "author" not in str(err).lower() and "field" not in str(err).lower():
-            raise
-        comments, have_author = pages(key, Q_AUTHOR_FALLBACK, "engagementInboxByChannelIds", variables), False
+    comments = pages(key, Q_INBOX, "engagementInboxByChannelIds", variables)
     tracked = load(ROOT / "state" / "tracked.json", {})
     kinds, waiting, sent, seen = {}, 0, 0, set()
     for c in comments:
         if (c.get("__typename") != "Comment" or c["isOwnEngagement"] or c["isHidden"] or c["isDeleted"]
                 or (c.get("publishedAt") or "") < since or c["id"] in state["answered"]):
             continue
-        person = (c["postId"], (c.get("author") or {}).get("id")) if have_author else None
         lot = tracked.get(re.sub(r"-closed$", "", lots_by_post.get(c["postId"], "")))
         kind = classify(c["text"])
         reply = answer(kind, c["text"], lot, now.astimezone(ZoneInfo("America/New_York"))) if kind else None
         if not reply or len(reply) > MAX_LENGTH:
             waiting += needs_person(c["text"])
             continue
-        if (person and person[1] and person in seen) or sent >= MAX_REPLIES:
+        asked = (c["postId"], (c.get("author") or {}).get("username"), kind)     # in memory only, never saved
+        if asked in seen or sent >= MAX_REPLIES:
             continue
-        seen.add(person)
+        seen.add(asked)
         kinds[kind] = kinds.get(kind, 0) + 1
         if dry or not cfg.get("auto_reply", False):
             continue
