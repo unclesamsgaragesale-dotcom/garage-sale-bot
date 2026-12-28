@@ -281,6 +281,14 @@ def main():
     if metrics["comments_waiting"] and metrics["comments_waiting"] != load("notified.json", {}).get("waiting", 0):
         notify(f"{metrics['comments_waiting']} comment(s) need a person. Open Buffer, Community.")
     (ROOT / "state" / "notified.json").write_text(json.dumps({"waiting": metrics["comments_waiting"]}))
+    expires = cfg.get("buffer_key_expires")
+    if expires:
+        left = (datetime.fromisoformat(expires) - now).days
+        if left <= 21:
+            lines += ["## Renew the Buffer key", f"- It expires on {expires}. After that nothing posts. Make a new one in Buffer "
+                      "(Settings, API), save it as BUFFER_API_KEY in this repo's GitHub secrets, and update buffer_key_expires.", ""]
+            if left % 3 == 0 or left <= 3:
+                notify(f"The Buffer key that does all posting expires {expires}. Renew it soon.")
     missing = missing_on_youtube(now)
     if missing:
         lines += ["## Needs attention", f"- Sent to Buffer but never appeared on YouTube: {', '.join(missing)}", ""]

@@ -1,5 +1,6 @@
 name: Comments and results
 # Every two hours: answers simple comments and saves post results. See community.py.
+# The BUFFER_API_KEY secret expires on the date in config.json "buffer_key_expires".
 on:
   schedule:
     - cron: "41 */2 * * *"

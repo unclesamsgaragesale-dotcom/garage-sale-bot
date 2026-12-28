@@ -45,5 +45,6 @@
     10000,
     15000
   ],
-  "auto_reply": true
+  "auto_reply": true,
+  "buffer_key_expires": "2027-12-28"
 }
