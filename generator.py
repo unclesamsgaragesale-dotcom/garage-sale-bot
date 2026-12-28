@@ -275,26 +275,26 @@ def score(lot, now, min_days, bonus=None):
 PHOTO_RETRY_WAITS = (5, 20)  # seconds to wait before the 2nd and 3rd tries
 
 
-def fetch_photo(url):
+def fetch_photo(url, waits=PHOTO_RETRY_WAITS):
     """Download a lot photo. GSA's photo storage sometimes refuses a request (403) and then
     serves the same photo a little later, so try up to three times before giving up."""
     if not url:
         return None
     import time
     import requests
-    for attempt in range(len(PHOTO_RETRY_WAITS) + 1):
+    for attempt in range(len(waits) + 1):
         try:
             r = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
             r.raise_for_status()
             return Image.open(io.BytesIO(r.content)).convert("RGB")
         except Exception as e:
             status = getattr(getattr(e, "response", None), "status_code", None)
-            final = attempt == len(PHOTO_RETRY_WAITS) or status == 404
+            final = attempt == len(waits) or status == 404
             print(f"   photo {'failed' if final else 'try ' + str(attempt + 1) + ' failed'}: "
                   f"{type(e).__name__}: {str(e)[:160]}")
             if final:
                 return None
-            time.sleep(PHOTO_RETRY_WAITS[attempt])
+            time.sleep(waits[attempt])
 
 
 # ---------------------------------------------------------------- drawing
@@ -784,7 +784,7 @@ def build_site(site_dir, new_entries, now, cfg, more=None, feed=None):
         except (OSError, ValueError):
             catalog = {}
     counts = catalog.get("counts") if catalog.get("at") == snapshot and snapshot[:10] == now.date().isoformat() else None
-    (site_dir / "index.html").write_text(site_html(entries, now, cfg, more, snapshot, counts))
+    (site_dir / "index.html").write_text(site_html(entries, now, cfg, more, snapshot, counts, catalog.get("total") if counts else None))
 
 
 def bid_conflicts(site_dir, feed):
@@ -826,45 +826,38 @@ def signup_html(cfg, e):
   </section>"""
 
 
-def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
+def lot_card(x, snapshot, now, eager=False):
+    """One lot, as shown on the homepage and on every directory page. `src` is a ready image path; `img` is a file in docs/img/."""
     from html import escape as e
-    more = list(more)
-    today = now.strftime("%Y-%m-%d")
-    from seo import STATES, US, state_of, notify_link
-    entries = list(entries)
-    picks, others, categories, states = [], [], set(), set()
-    for i, x in enumerate(entries + more):
-        fresh = is_fresh(x, snapshot, now)
-        featured = i < len(entries) and fresh and x["posted"] == today
-        end = parse_date(x.get("closes"))
-        closes = end.strftime("%b %-d") if end else "See listing"
-        left, hot = time_left(end, now)
-        bid = f"${x['bid']:,.0f}" if x["bid"] else "No bids yet"
-        bidders = x.get("bidders") or 0
-        bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Check the opening bid at GSA"
-        label = "current bid" if x["bid"] else ""
-        opens = parse_date(x.get("opens"))
-        if opens and not x["bid"]:
-            bid, bid_note = "Preview", f"bidding opens {opens.strftime('%b %-d')}"
-        if not fresh:
-            label = f"last bid we saw, {seen_text(x, snapshot)}"
-            if not x["bid"]:
-                bid, bid_note, label = "See listing", f"no bids when we looked {seen_text(x, snapshot)}", ""
-        cat = categorize(x["title"])[0]
-        state = state_of(x) or ""
-        categories.add(cat)
-        if state:
-            states.add(state)
-        photo = (f'<img src="img/{e(x["img"])}" alt="{e(x["title"])}" loading="{"eager" if i < 3 else "lazy"}">'
-                 if x.get("img") else '<span>See listing for photos</span>')
-        if fresh:
-            timing = f'<span class="{"hot" if hot else "closing"}">{e(left)} · {e(closes)}</span>' if end else "See listing"
-        else:
-            timing = f'<span>Availability unconfirmed · Last seen {e(seen_text(x, snapshot))}</span>'
-        url = e(safe_url(x.get("url")))
-        truck = "truck pickup" if is_pickup(x["title"]) else ""
-        keywords = f"{x['title']} {x['place']} {STATES.get(state, '')} {cat} {truck} {x['lot']}"
-        card = f"""
+    from seo import STATES, state_of
+    fresh = is_fresh(x, snapshot, now)
+    end = parse_date(x.get("closes"))
+    closes = end.strftime("%b %-d") if end else "See listing"
+    left, hot = time_left(end, now)
+    bid = f"${x['bid']:,.0f}" if x["bid"] else "No bids yet"
+    bidders = x.get("bidders") or 0
+    bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Check the opening bid at GSA"
+    label = "current bid" if x["bid"] else ""
+    opens = parse_date(x.get("opens"))
+    if opens and not x["bid"]:
+        bid, bid_note = "Preview", f"bidding opens {opens.strftime('%b %-d')}"
+    if not fresh:
+        label = f"last bid we saw, {seen_text(x, snapshot)}"
+        if not x["bid"]:
+            bid, bid_note, label = "See listing", f"no bids when we looked {seen_text(x, snapshot)}", ""
+    cat = x.get("cat") or categorize(x["title"])[0]
+    state = state_of(x) or ""
+    src = x.get("src") or (f"img/{x['img']}" if x.get("img") else "")
+    photo = (f'<img src="{e(src)}" alt="{e(x["title"])}" loading="{"eager" if eager else "lazy"}">'
+             if src else '<span>See listing for photos</span>')
+    if fresh:
+        timing = f'<span class="{"hot" if hot else "closing"}">{e(left)} · {e(closes)}</span>' if end else "See listing"
+    else:
+        timing = f'<span>Availability unconfirmed · Last seen {e(seen_text(x, snapshot))}</span>'
+    url = e(safe_url(x.get("url")))
+    truck = "truck pickup" if is_pickup(x["title"]) else ""
+    keywords = f"{x['title']} {x['place']} {STATES.get(state, '')} {cat} {truck} {x['lot']}"
+    return f"""
     <article class="card" data-id="{e(x['lot'])}" data-search="{e(keywords)}" data-cat="{e(cat)}" data-state="{state}"
              data-end="{e(x.get('closes') or '')}" data-bid="{float(x['bid']) if fresh and x['bid'] else ''}">
       <a class="photo" href="{url}" rel="noopener" target="_blank" aria-label="View {e(x['title'])} at GSA Auctions">{photo}</a>
@@ -878,11 +871,28 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
         <a class="btn" href="{url}" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
     </article>"""
+
+
+def site_html(entries, now, cfg, more=(), snapshot="", counts=None, everything=None):
+    from html import escape as e
+    more = list(more)
+    today = now.strftime("%Y-%m-%d")
+    from seo import STATES, US, CATEGORY_PAGES, state_of, notify_link
+    entries = list(entries)
+    picks, others, categories, states = [], [], set(), set()
+    for i, x in enumerate(entries + more):
+        cat, state = categorize(x["title"])[0], state_of(x) or ""
+        categories.add(cat)
+        if state:
+            states.add(state)
+        fresh = is_fresh(x, snapshot, now)
+        card = lot_card(x, snapshot, now, eager=i < 3)
+        featured = i < len(entries) and fresh and x["posted"] == today
         if featured:
             picks.append(card)
         else:
             others.append((not fresh, x.get("closes") or "9999", card))
-    options = "".join(f'<option value="{e(c)}">{e(c.title())}</option>' for c in sorted(categories))
+    options = "".join(f'<option value="{e(c)}">{e(c.title())}</option>' for c in sorted(categories | set(CATEGORY_PAGES)))
     counts = counts or {}
     def option(st):
         number = counts.get(st)
@@ -902,7 +912,7 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
             action = f'<a href="s/{st.lower()}/">View all {n} active lot{"s" if n != 1 else ""} in {name} →</a>'
         else:
             action = f'<strong>No active lots in {name} at the last check.</strong> {notify_link(cfg, st)}'
-        state_panels.append(f'<div id="region-{st}" hidden>{action}</div>')
+        state_panels.append(f'<div id="region-{st}" data-count="{n or 0}" hidden>{action}</div>')
     signup = signup_html(cfg, e)
     email = '<a class="email" href="#signup">Weekly picks</a>' if signup else ""
     css = (ROOT / "homepage.css").read_text()
@@ -913,7 +923,7 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
                ("TikTok", f"https://www.tiktok.com/@{handle}"),
                ("YouTube", cfg.get("youtube_url", ""))]
     social_links = "".join(f'<a href="{e(u)}" rel="noopener" target="_blank">{n}</a>' for n, u in socials if u)
-    total = sum(is_fresh(x, snapshot, now) for x in [*entries, *more])
+    total = everything or sum(is_fresh(x, snapshot, now) for x in [*entries, *more])
     open_count = f"{total} open lot{'' if total == 1 else 's'}" if total else "No lots confirmed open right now"
     # when the figures were read from GSA, which is not when the page was drawn
     read_at = parse_date(snapshot) if full_time(snapshot) else None
@@ -955,7 +965,7 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
       <button id="saved" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg>Saved <span id="number">0</span></button>
     </nav>
     <label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-      <input id="query" type="search" placeholder="Search by item, city or lot" aria-label="Search picks by item, city or lot number">
+      <input id="query" type="search" placeholder="Search by item, city or lot" aria-label="Search all lots by item, city or lot number">
     </label>
   </div>
  </div>
@@ -966,7 +976,7 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
     <select id="state" aria-label="Pickup state and active lots in full directory"><option value="">All states</option>{places}</select>
     <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="end">Closing soon</option><option value="low">Bid low to high</option><option value="high">Bid high to low</option></select>
     <button id="reset" hidden>Clear filters</button>
-    <div class="meta"><span>{open_count}</span> featured · {e(updated)}</div>
+    <div class="meta"><span>{open_count}</span> · {e(updated)}</div>
   </div>
   <noscript>{open_count} · {e(updated)}</noscript>
   <div class="regions" aria-live="polite">{''.join(state_panels)}</div>

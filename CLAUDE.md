@@ -44,7 +44,7 @@ changing captions, videos, the site or the email.
   ownership check for the project Google account; deleting it un-verifies the site). `docs/robots.txt`
   and `docs/sitemap.xml` are static. The page lists recent picks that are still
   open, each with a button to its gsaauctions.gov listing. Keep `homepage.css` and `homepage.js` beside `generator.py`.
-  The homepage renderer embeds both files. Search, state and category filters and sorting cover homepage lots only.
+  The homepage renderer embeds both files. Search, state and category filters and sorting cover every active lot: `homepage.js` fetches `docs/all-lots.html` on first use.
   The full directory remains at `browse/`. Bookmarks store lot IDs locally in the visitor's browser.
   More photos are cached at 480x320 with smaller images retained on a failed refresh. Every run refreshes their bids and closing times from the
   feed (`refresh_entry()`); `seen` is when we read them and `docs/snapshot.json` when that feed was read. Only a lot the latest feed listed,
@@ -57,6 +57,7 @@ changing captions, videos, the site or the email.
   per category (`docs/c/<slug>/`), one for each of the 50 states, even at zero (`docs/s/<xx>/`), `docs/browse/`, the buyer guide in
   English and Spanish (`docs/how-it-works/`, `docs/como-funciona/`; facts from GSA's own terms), the sponsor page
   `docs/advertise/` (contact: `contact_email`), and `docs/sitemap.xml`. `c/` and `s/` are rebuilt daily.
+  They share the homepage's card (`lot_card()`) and `homepage.css`, with photos in `docs/photos/` (one per active lot, 60 seconds of downloads at most a run).
   Counts include only lots GSA marks Active; previews are left out. `docs/state-counts.json` holds the counts and when they were read. An error here keeps
   the old pages and never stops the day's posts (the log says `DIRECTORY FAILED`).
 - `state_alerts.py` is "Notify me" for states at zero: the visitor sends a prefilled email, `mailbot.py` lists them and emails them once when the live
