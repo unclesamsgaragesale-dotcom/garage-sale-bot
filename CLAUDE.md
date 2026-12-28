@@ -69,6 +69,8 @@ changing captions, videos, the site or the email.
   notifies about) YouTube posts Buffer accepted that never appeared on the channel. It must never
   change `publish_mode`, posting volume or anything outside `tuning`. The generator writes
   `state/feed_stats.json` for it.
+- `ledger.py` (called by `manager.py`) keeps `state/results.json`: how each post was made and its readings at 48 hours, 7 days and
+  latest, kept after `metrics.json` and `tracked.json` drop them. It only records. Don't use it to decide a running test.
 - `publish.py` reads today's manifest and creates Buffer posts (YouTube, Instagram, TikTok)
   through Buffer's GraphQL API (`BUFFER_API_KEY`). Instagram is sent as a Reel; if Buffer refuses
   the Reel it retries as a photo post. Buffer fetches the media from this repo's

@@ -290,6 +290,12 @@ def main():
     now = datetime.now()
     cfg = json.loads(CONFIG.read_text())
     tuning = cfg.get("tuning", {"category_bonus": {}, "extra_tags": {}})
+    try:                                        # keep results before they expire; never blocks the manager
+        import ledger
+        from generator import categorize as by_title
+        print("ledger: {} posts, {} new, {} fixed readings".format(*ledger.update(categorize=by_title)))
+    except Exception as err:
+        print(f"ledger not updated: {type(err).__name__}: {err}")
     metrics = gather(now, cfg)
     from generator import CATEGORIES, DEFAULT_CATEGORY
     known = {c[0] for c in CATEGORIES} | {DEFAULT_CATEGORY[0]}
