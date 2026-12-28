@@ -48,12 +48,21 @@ def update(tracked, feed, new_posts, day):
     for lid, t in tracked.items():
         lot = by_id.get(lid)
         if lot:
-            t["bid"] = max(t["bid"], parse_money(lot.get("HighBidAmount")))
-            t["bidders"] = max(t["bidders"], int(lot.get("BiddersCount") or 0))
+            # "bid" is the highest we ever saw; "latest_bid" is what GSA shows now, which can be lower
+            # after a correction or a withdrawn bid. Say "latest" for open lots and in follow-ups.
+            t["latest_bid"], t["latest_bidders"] = parse_money(lot.get("HighBidAmount")), int(lot.get("BiddersCount") or 0)
+            t["seen"] = day
+            t["bid"] = max(t["bid"], t["latest_bid"])
+            t["bidders"] = max(t["bidders"], t["latest_bidders"])
             end = parse_date(lot.get("AucEndDt"))
             if end:
                 t["closes"] = end.isoformat()      # GSA sometimes extends a closing date
     return tracked
+
+
+def final_view(t):
+    """The record as we last saw it, for a follow-up: a corrected (lower) bid replaces the higher one."""
+    return {**t, "bid": t.get("latest_bid", t["bid"]), "bidders": t.get("latest_bidders", t["bidders"])}
 
 
 def closed(t, now):
@@ -138,10 +147,11 @@ def make_followups(tracked, now, out_dir, cfg, limit=1):
     done_cut = (now - timedelta(days=FORGET_AFTER_DAYS)).date()
     for lid in [k for k, t in tracked.items() if closed(t, now) and parse_date(t["closes"]).date() < done_cut]:
         del tracked[lid]
-    ready = [(lid, t) for lid, t in tracked.items() if closed(t, now) and not t["followup"] and t["bid"]]
-    ready.sort(key=lambda x: -x[1]["bid"])
+    ready = [(lid, t) for lid, t in tracked.items() if closed(t, now) and not t["followup"] and final_view(t)["bid"]]
+    ready.sort(key=lambda x: -final_view(x[1])["bid"])
     manifest = []
-    for n, (lid, t) in enumerate(ready[:limit], 1):
+    for n, (lid, record) in enumerate(ready[:limit], 1):
+        t = final_view(record)
         slug = re.sub(r"[^a-z0-9]+", "-", t["title"].lower()).strip("-")[:36]
         folder = out_dir / f"9{n}-closed-{slug}"
         folder.mkdir(parents=True, exist_ok=True)
@@ -159,7 +169,7 @@ def make_followups(tracked, now, out_dir, cfg, limit=1):
                            lines=(f"Bidding closed on this {name}.",
                                   f"It reached at least {voice.money(t['bid'], over=False)}. Did you guess right?"))
         (folder / "captions.json").write_text(json.dumps(captions(t, cfg), indent=2, ensure_ascii=False))
-        t["followup"] = now.strftime("%Y-%m-%d")
+        record["followup"] = now.strftime("%Y-%m-%d")
         manifest.append({"lot": f"{lid}-closed", "score": 0, "kind": "closed",
                          "folder": str(folder.resolve().relative_to(ROOT.resolve())), "video": bool(video), "listing": ""})
         print(f"follow-up: {t['title'][:60]} closed at {t['bid']:,.0f}+")
