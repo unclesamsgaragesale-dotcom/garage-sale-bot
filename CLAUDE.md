@@ -22,7 +22,8 @@ changing captions, videos, the site or the email.
   refuses a request with a 403 and serves it later), then falls back to a placeholder.
   It only creates files; it never publishes.
   - With `youtube_truck_first`, the best open pickup is the day's first post, because `publish.py`
-    gives YouTube only the first one.
+    gives YouTube only the first one. Off since 2026-12-28: across all platforms, pickups had a few big
+    hits but typically did no better than other lots.
   - `tuning.opening` is how videos open: `guess` ("Guess the bid?"), `price` (leads with the bid) or
     `test` (alternate days since `tuning.test_start`; `manager.py` sets the winner once each has 7
     settled YouTube videos). It tells them apart by the title, so keep "Guess the bid?" and "right now" there.
@@ -74,7 +75,8 @@ changing captions, videos, the site or the email.
 - `community.py` runs every two hours on GitHub Actions (`community.yml`). It answers simple comments
   through Buffer's API with fixed English and Spanish sentences (guess, where, price, how to bid, is it real,
   shipping) and facts from `state/tracked.json`, and leaves everything else for the owner. `auto_reply`: false in
-  `config.json` turns it off. It also saves views and failures for every platform to `state/metrics.json`.
+  `config.json` turns it off. It also saves views and failures for every platform to `state/metrics.json`, the best source for judging
+  what works (use medians; baseline to Dec 28: TikTok 159 views and 3.3 s watched, YouTube 186, Instagram 33).
   This repo and its Actions logs are public: never save or print comment text or names. Buffer's API can't
   reach TikTok direct messages.
 - `newsletter.py` drafts the weekly Beehiiv email. It picks the best lots from `docs/lots.json`

@@ -25,7 +25,7 @@ resellers and bargain hunters. Many read Spanish.
 - Spoken voice: Kokoro `am_michael`. Don't switch it casually; people learn to recognise it.
 
 ## Regular features
-- Every morning: the day's finds, with a pickup first when there is a good one.
+- Every morning: the day's best finds.
 - "Bidding closed": how an earlier find ended.
 - Saturday: a roundup of government trucks with low current bids.
 
