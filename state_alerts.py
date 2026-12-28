@@ -68,16 +68,22 @@ def is_stop(subject, body):
     first = next((line.strip() for line in (body or "").splitlines() if line.strip()), "")
     if first.startswith(">"):
         first = ""
-    word = r"\W*(stop|cancel|unsubscribe)\W*"
+    word = r"\W*(please )?(stop|cancel|unsubscribe)( (please|this|me|it|these|(sending |emailing )?(me )?(these |the )?(emails?|alerts?)?))?\W*"
     return bool(re.fullmatch(word, first, re.I) or (not first and re.fullmatch(word, subject or "", re.I)))
 
 
 def genuine(msg, sender):
     """Did Gmail itself confirm the From address? Only the topmost result counts: a sender can add fake ones below it."""
     result = " ".join((msg.get_all("Authentication-Results") or [""])[0].split())
-    domain = re.search(r"\bdmarc=pass\b[^;]*\bheader\.from=([\w.-]+)", result, re.I)
-    return bool(re.match(r"mx\.google\.com\s*;", result, re.I) and domain
-                and sender.lower().rsplit("@", 1)[-1] == domain.group(1).lower())
+    if not re.match(r"mx\.google\.com\s*;", result, re.I) or len(re.findall(r"dmarc\s*=", result, re.I)) != 1:
+        return False                              # the sender's own envelope address is quoted in here, so it could hold a fake one
+    plain = re.sub(r"\([^()]*\)", " ", re.sub(r'"[^"]*"', " ", result))
+    for part in plain.split(";"):
+        m = re.fullmatch(r"\s*dmarc=pass\s+header\.from=([\w.-]+)\s*", part, re.I)
+        if m:                                     # Gmail names the main domain for a sender on a subdomain
+            domain = sender.lower().rsplit("@", 1)[-1]
+            return domain == m.group(1).lower() or domain.endswith("." + m.group(1).lower())
+    return False
 
 
 def load():
@@ -120,6 +126,10 @@ def letter(me, to, kind, code=None, n=0, reply_to=""):
     return out
 
 
+class NotReady(Exception):
+    """The mail server can't be reached; try again next run."""
+
+
 class Alerts:
     """One run. `send` takes a finished message; `now` and `counts` are fixed so a run is consistent."""
 
@@ -132,6 +142,14 @@ class Alerts:
     def _save(self):
         if not self.dry:
             save(self.data)
+
+    def _ready(self):
+        """Connect before changing anything, so with the mail server down nothing is lost."""
+        if not self.dry:
+            try:
+                self.connect()
+            except Exception as err:
+                raise NotReady(type(err).__name__) from err
 
     def _send(self, message):
         self.sent += 1
@@ -146,6 +164,7 @@ class Alerts:
         if is_stop(subject, body) and mine:
             if self.sent >= MAX_PER_RUN:
                 return "wait"
+            self._ready()
             self.data["requests"] = [r for r in self.data["requests"] if r["email"] != sender]
             self._save()                          # off the list first, whatever happens to the confirmation
             self._send(letter(self.me, sender, STOPPED, reply_to=msg.get("Message-ID", "").strip()))
@@ -162,6 +181,7 @@ class Alerts:
             return "owner"
         if self.sent >= MAX_PER_RUN:
             return "wait"
+        self._ready()
         mid = msg.get("Message-ID", "").strip()
         n = self.counts.get(code, 0)
         if n:                                     # it opened before we read the request: that is the alert
@@ -189,8 +209,7 @@ class Alerts:
                 continue
             if self.sent >= MAX_PER_RUN:
                 break
-            if not self.dry:
-                self.connect()                    # if the mail server is down, stop here with nothing marked
+            self._ready()
             r["status"] = "sending"
             self._save()
             self._send(letter(self.me, r["email"], OPEN, r["state"], n))

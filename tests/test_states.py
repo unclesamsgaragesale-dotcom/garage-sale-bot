@@ -64,6 +64,15 @@ class Counts(unittest.TestCase):
         self.assertNotIn("Guam", html)
         self.assertNotIn("(0)", g.site_html([], NOW, CFG, [], NOW.isoformat(), None))
 
+    def test_a_preview_pick_says_when_bidding_opens(self):
+        l = {**lot(1, status="Preview", start="2027-01-04", end="2027-01-11"), "HighBidAmount": None}
+        x = g.refresh_entry({**g.site_entry(l, "2026-12-28", None)}, {g.lot_id(l): l}, NOW)
+        html = g.site_html([x], NOW, CFG, [], NOW.isoformat())
+        self.assertIn("bidding opens Jan 4", html)
+        self.assertNotIn("Availability unconfirmed", html)
+        opened = g.refresh_entry(x, {g.lot_id(l): {**l, "AuctionStatus": "Active", "AucStartDt": "2026-12-20"}}, NOW)
+        self.assertNotIn("opens", opened)
+
     def test_previews_are_not_offered_as_more_lots(self):
         self.assertEqual([m["lot"] for m in g.pick_more([(9, lot(1)), (8, lot(2, status="Preview"))], set(), "2026-12-28")], [g.lot_id(lot(1))])
 
@@ -117,6 +126,9 @@ class Alerts(unittest.TestCase):
     def test_nobody_can_sign_up_somebody_else(self):
         fake = "mx.google.com; dmarc=pass header.from=x.com"
         for case in (self.ask(auth="mx.google.com; dmarc=fail header.from=x.com", second=fake), self.ask(auth="evil.com; dmarc=pass header.from=x.com"),
+                     self.ask(auth="mx.google.com; spf=pass smtp.mailfrom=dmarc=pass/header.from=x.com@evil.com; dmarc=fail (p=NONE) header.from=x.com"),
+                     self.ask(auth='mx.google.com; spf=pass smtp.mailfrom="a; dmarc=pass header.from=x.com"@evil.com'),
+                     self.ask(auth="mx.google.com; spf=pass (domain of dmarc=pass header.from=x.com@evil.com) smtp.mailfrom=b"),
                      self.ask(auth="mx.google.com; dmarc=pass header.from=evil.com"), self.ask(auth=""), self.ask(reply_to="victim@y.com")):
             self.assertEqual(self.run_().handle(*case), "owner")
         self.assertEqual((self.sent, self.requests()), ([], []))
@@ -128,6 +140,16 @@ class Alerts(unittest.TestCase):
         self.assertEqual(self.run_().handle(*self.ask("Re: list", body="Stop.\n\n> Reply STOP")), "alert:stopped")
         self.assertEqual(self.requests(), [])
         self.assertEqual(self.sent[-1]["Subject"], "You're off the list")
+
+    def test_stop_in_plain_words(self):
+        for text in ("STOP", "stop please", "Please stop", "Stop sending me these emails", "unsubscribe me", "cancel this", "Stop\n\nSent from my iPhone"):
+            self.assertTrue(a.is_stop("Re: x", text), text)
+        for text in ("Don't stop", "stop by the auction?", "When do I cancel my bid", "", "Stopwatch lot"):
+            self.assertFalse(a.is_stop("Re: x", text), text)
+
+    def test_a_subdomain_sender_counts(self):
+        self.assertTrue(a.genuine(self.ask(auth="mx.google.com; dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=x.com", sender="a@mail.x.com")[0], "a@mail.x.com"))
+        self.assertFalse(a.genuine(self.ask()[0], "a@notx.com"))
 
     def test_a_crash_never_sends_twice(self):
         self.run_().handle(*self.ask())
@@ -143,7 +165,10 @@ class Alerts(unittest.TestCase):
         self.run_().handle(*self.ask())
         def down():
             raise OSError
-        with self.assertRaises(OSError):
+        with self.assertRaises(a.NotReady):
+            self.run_(connect=down).handle(*self.ask("Notify me about Ohio"))
+        self.assertEqual(len(self.requests()), 1)
+        with self.assertRaises(a.NotReady):
             self.run_({"ID": 1}, connect=down).deliver()
         self.assertEqual(self.requests()[0]["status"], "waiting")
 

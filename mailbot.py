@@ -262,6 +262,8 @@ def main():
         if alerts and not any(OFFICIAL.search(s) for s in senders):
             try:
                 result = alerts.handle(msg, subject, body)
+            except state_alerts.NotReady:
+                result = "wait"
             except Exception as err:
                 print(f"  state alert failed: {type(err).__name__}")
                 result = "owner"
@@ -314,7 +316,10 @@ def main():
         if alerts.sent:
             print(f"  state alert emails{' (dry run)' if args.dry_run else ''}: {alerts.sent}")
     if smtp:
-        smtp.quit()
+        try:
+            smtp.quit()
+        except Exception:                         # already gone; everything was saved as it was sent
+            pass
     imap.logout()
     if not args.dry_run:
         check_jobs(state)

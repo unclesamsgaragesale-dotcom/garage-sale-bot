@@ -688,8 +688,11 @@ def refresh_entry(entry, feed, now):
     figures and its old "seen", and is marked unconfirmed: it may be sold, withdrawn or closed early."""
     lot = feed.get(entry["lot"])
     from seo import active
-    if not lot or not active(lot, now):
+    preview = bool(lot) and str(lot.get("AuctionStatus") or "").strip().lower() == "preview"
+    if not lot or not (preview or active(lot, now)):
         return {**entry, "confirmed": False}
+    start = parse_date(lot.get("AucStartDt")) if preview else None
+    entry = {**{k: v for k, v in entry.items() if k != "opens"}, **({"opens": start.isoformat()} if start else {})}
     end = parse_date(lot.get("AucEndDt"))
     return {**entry, "bid": parse_money(lot.get("HighBidAmount")), "bidders": int(lot.get("BiddersCount") or 0),
             "closes": end.isoformat() if end else entry.get("closes"), "seen": now.isoformat(timespec="seconds"), "confirmed": True}
@@ -840,6 +843,9 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
         bidders = x.get("bidders") or 0
         bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Check the opening bid at GSA"
         label = "current bid" if x["bid"] else ""
+        opens = parse_date(x.get("opens"))
+        if opens and not x["bid"]:
+            bid, bid_note = "Preview", f"bidding opens {opens.strftime('%b %-d')}"
         if not fresh:
             label = f"last bid we saw, {seen_text(x, snapshot)}"
             if not x["bid"]:
