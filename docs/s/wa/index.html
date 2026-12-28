@@ -7,161 +7,680 @@
 <meta property="og:title" content="Government auctions in Washington (38 lots)"><meta property="og:description" content="Federal surplus vehicles, equipment and more for sale at auction in Washington. Updated daily.">
 <meta property="og:image" content="https://unclesamsgaragesale.com/assets/og.jpg"><meta name="theme-color" content="#0b1f3a">
 <link rel="icon" href="/assets/favicon.png">
-<style>
-  @font-face { font-family:"Display"; src:url(/assets/display-black.woff) format("woff"); font-weight:900; font-display:swap; }
-  :root { --navy:#0b1f3a; --navy2:#0f2a4d; --panel:#132f55; --line:#1d3d68; --cream:#f7f0de; --gold:#ffc43d; --muted:#9fb3cf; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--navy); color:var(--cream); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
-  a { color:inherit; }
-  .wrap { max-width:980px; margin:0 auto; padding:18px; }
-  .top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6px 0 18px; border-bottom:1px solid var(--line); }
-  .top a { text-decoration:none; font-weight:700; }
-  .home { font:900 18px/1 "Display",-apple-system,sans-serif; color:#fff; }
-  .cta { background:var(--gold); color:var(--navy); padding:10px 14px; border-radius:10px; font-size:14px; }
-  h1 { font:900 clamp(28px,6vw,42px)/1.1 "Display",-apple-system,sans-serif; color:#fff; margin:26px 0 8px; }
-  h2 { font:900 22px/1.2 "Display",-apple-system,sans-serif; color:#fff; margin:32px 0 10px; }
-  .lede { color:var(--muted); margin:0 0 22px; }
-  .rows { display:grid; gap:8px; }
-  @media (min-width:760px) { .rows { grid-template-columns:1fr 1fr; } }
-  .row { display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--navy2); border:1px solid var(--line);
-          border-radius:14px; padding:12px 14px; text-decoration:none; }
-  .row:hover { border-color:var(--gold); }
-  .rmain { display:grid; gap:2px; min-width:0; }
-  .rcat { font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; }
-  .rtitle { font-weight:700; color:#fff; }
-  .rmeta { font-size:13px; color:var(--muted); }
-  .rbid { flex:none; font:900 17px/1 "Display",-apple-system,sans-serif; color:var(--gold); }
-  .links { display:flex; flex-wrap:wrap; gap:8px; }
-  .links a { text-decoration:none; border:1px solid var(--line); background:var(--navy2); padding:9px 13px; border-radius:99px; font-size:14px; }
-  .links a:hover { border-color:var(--gold); }
-  .box { margin:34px 0; padding:20px; border:1px solid var(--gold); border-radius:16px; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
-  .stat { background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px; }
-  .stat b { display:block; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }
-  .steps { padding:0; margin:0; list-style:none; counter-reset:n; display:grid; gap:10px; }
-  .steps li { counter-increment:n; background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; position:relative; }
-  .steps li::before { content:counter(n); position:absolute; left:18px; top:12px; font:900 26px/1 "Display",-apple-system,sans-serif; color:var(--gold); }
-  .steps b, .know b { color:#fff; }
-  .know p { margin:0 0 14px; max-width:720px; }
-  footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+<style>@font-face{font-family:Display;src:url(/assets/display-black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:InterB;src:url(/assets/inter-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--ink:#0b1f3a;--gold:#ffc43d;--paper:#f7f0de;--line:#d9d5c9;--muted:#475970;--red:#d63031}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f6ef;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;width:93%;margin:auto}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #4285ea;outline-offset:3px}
+svg{height:20px;width:20px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.icons{position:absolute;width:0;height:0}
+header{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--gold)}
+.mast{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5%;padding:14px 0}
+h1,h2,h3,p{margin:0}
+h1 img{display:block;width:100%;height:auto;border-radius:9px}
+.tools{display:grid;gap:17px;min-width:0}
+nav,.filters,.title,.bidline,.place,.search,.save,#saved,.btn,.social,.signup{display:flex;align-items:center}
+nav{justify-content:space-between;gap:8px;font:700 15px InterB,sans-serif}
+nav a,.btn,.title a,.directory,.social a{text-decoration:none}
+nav a{padding:12px 0}
+nav a:hover,.title a:hover,.directory:hover,.social a:hover{text-decoration:underline}
+#saved{gap:6px;color:var(--gold);min-height:43px}
+#saved[aria-pressed=true] svg,.save[aria-pressed=true] svg{fill:currentColor}
+#number{font-size:12px;background:var(--gold);color:var(--ink);padding:3px 6px;border-radius:6px}
+.search{background:white;color:var(--ink);padding:0 16px;gap:10px;border-radius:9px}
+input{background:transparent;border:0;height:52px;width:100%;outline:none!important}
+.search:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+input::placeholder{color:var(--muted)}
+.filters{gap:10px;padding:21px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+select{height:43px;padding:0 12px;border:1px solid #c6c9cd;border-radius:8px;background:white;font:700 14px InterB,sans-serif}
+#reset{font-weight:700;text-decoration:underline;min-height:42px}
+.meta{margin-left:auto;font-size:14px;color:var(--muted)}
+.meta span{font-weight:700;color:var(--ink)}
+section{scroll-margin:14px}
+.title{justify-content:space-between;margin:25px 0 17px;gap:8px}
+h2,.bid{font:900 34px/1.08 Display,sans-serif;letter-spacing:-.025em}
+h2:before{content:"";display:inline-block;width:6px;height:.8em;background:var(--red);margin-right:12px;border-radius:2px}
+.title a,.directory{font:700 15px InterB,sans-serif;flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#featured .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:14px;position:relative;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.card:hover{border-color:#8193aa}
+.photo{display:grid;place-items:center;aspect-ratio:1.65;background:#e5e7e7;overflow:hidden;border-radius:13px 13px 0 0}
+.photo img{width:100%;height:100%;min-height:0;object-fit:cover}
+.save{position:absolute;right:10px;top:10px;width:44px;height:44px;background:white;justify-content:center;border-radius:50%;border:1px solid var(--line)}
+.save[aria-pressed=true],.save:hover{background:var(--gold);border-color:var(--gold)}
+.body{display:flex;flex-direction:column;align-items:flex-start;padding:16px;flex:1}
+.category{font:700 11px InterB,sans-serif;color:#425970;letter-spacing:.11em}
+h3{font:700 18px/1.22 InterB,sans-serif;margin:6px 0}
+#featured h3{font-size:21px}
+.place,.bidnote,.timing{color:var(--muted);font-size:14px}
+.place{gap:4px;margin-bottom:14px}
+.place svg{width:16px;height:16px}
+.bidline{margin-top:auto;flex-wrap:wrap;gap:4px 9px;align-items:baseline;border-top:1px solid #e8e7e2;padding-top:12px;width:100%}
+.bid{font-size:27px}
+#featured .bid{font-size:32px}
+.bidnote{font-size:13px}
+.timing{margin:6px 0 13px;font-weight:600}
+.hot{color:#a22925}
+.btn{width:100%;justify-content:center;gap:10px;border:1px solid var(--line);padding:11px 0;border-radius:8px;font:700 15px InterB,sans-serif;min-height:44px}
+#featured .btn,.btn:hover{background:var(--gold);border-color:var(--gold)}
+#featured .btn:hover{background:#ffda75}
+.signup{background:var(--ink);color:var(--paper);border-radius:14px;justify-content:space-between;margin:32px 0;padding:24px 28px;gap:20px}
+.signup h2{color:var(--gold);font-size:27px}
+.signup h2:before{display:none}
+.signup p{margin-top:7px;font-size:15px}
+.signup-form{min-height:48px;width:45%;min-width:0}
+.signup-form iframe{max-width:100%}
+.signup-form:has(script[data-bhv-suppressed])::after{content:"You're on the list. Thanks for signing up!"}
+.directory{display:block;text-align:center;margin:34px auto;padding:16px 0;text-decoration:underline}
+#notice:not(:empty),#empty,#partial{margin-top:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;font-size:14px;color:var(--muted)}
+footer p{max-width:800px;margin-top:12px}
+.social{gap:20px;font-weight:700;color:var(--ink)}
+@media(max-width:990px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .mast{gap:3%}
+ .tools{gap:6px}
+ nav{font-size:13px}
+ .meta{width:100%}
+ #featured h3{font-size:18px}
+}
+@media(max-width:760px){
+ .mast{display:block;padding:0 0 12px}
+ h1{width:min(100%,370px);margin:auto}
+ h1 img{border-radius:0}
+ .tools{gap:1px}
+ nav{font-size:clamp(12px,3.3vw,15px);gap:4px}
+ #saved{gap:3px}
+ #saved svg{height:15px;width:15px}
+ .search{padding:0 10px;gap:6px}
+ input{height:44px}
+ .filters{padding:12px 0;gap:6px}
+ select{flex:1;padding:0 4px;font-size:13px}
+ #category{flex:1.2}
+ #reset{flex-basis:100%;text-align:left;min-height:36px;font-size:14px}
+ .meta{font-size:12px;margin-top:4px}
+ .title{margin:18px 0 12px}
+ h2{font-size:25px}
+ h2:before{margin-right:7px;width:4px}
+ .title a{font-size:13px}
+ .grid,#featured .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #featured .card:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:44% 1fr}
+ #featured .card:first-child:nth-last-child(odd) .photo{aspect-ratio:auto;position:relative;border-radius:13px 0 0 13px}
+ #featured .card:first-child:nth-last-child(odd) img{position:absolute;inset:0}
+ .save{top:6px;right:auto;left:6px;width:40px;height:40px}
+ .body{padding:11px}
+ .category{font-size:10px;letter-spacing:.065em}
+ h3,#featured h3{font-size:16px}
+ .bid,#featured .bid{font-size:24px}
+ .place,.timing,.bidnote{font-size:12px}
+ .place{margin-bottom:9px}
+ .bidline{padding-top:8px;gap:3px 6px}
+ .timing{margin:5px 0 10px}
+ .photo{aspect-ratio:1.29}
+ .btn{font-size:14px;gap:4px}
+ .signup{display:block;margin:20px 0;padding:18px}
+ .signup-form{margin-top:14px;width:100%}
+ .signup h2{font-size:22px}
+}
+@media(max-width:365px){
+ nav{flex-wrap:wrap}
+ #saved svg{display:none}
+ .grid,#featured .grid{grid-template-columns:1fr}
+ #featured .card:first-child:nth-last-child(odd){display:flex}
+ #featured .card:first-child:nth-last-child(odd) .photo{aspect-ratio:1.65;border-radius:13px 13px 0 0}
+ select{font-size:12px}
+}
+.regions>div{margin:14px 0;padding:16px;background:white;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;overflow-wrap:anywhere}
+.regions a{font:700 16px InterB,sans-serif}
+.regions .cta{display:inline-block;padding:12px 16px;border-radius:8px;background:var(--gold);color:var(--ink);text-decoration:none}
+.regions p{margin-top:8px;color:var(--muted);font-size:14px}
+@media(max-width:760px){
+ #state{order:-1;flex-basis:100%}
+ .regions .cta{display:block;text-align:center;margin-top:12px}
+}
+
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 0}
+.logo img{display:block;width:240px;height:auto;border-radius:7px}
+.bar nav{gap:28px}
+main h1{font:900 clamp(28px,5vw,42px)/1.1 Display,sans-serif;letter-spacing:-.025em;margin:30px 0 10px;width:auto}
+main h2{font-size:26px;margin:34px 0 14px}
+.lede{color:var(--muted);margin:0 0 22px;max-width:800px}
+.links{display:flex;flex-wrap:wrap;gap:9px}
+.links a{text-decoration:none;background:white;border:1px solid var(--line);padding:11px 15px;border-radius:8px;font:700 14px InterB,sans-serif}
+.links a:hover{border-color:var(--ink)}
+.links a.none{background:none;color:var(--muted)}
+.box{margin:30px 0;padding:22px;background:white;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;overflow-wrap:anywhere}
+.box p{margin-top:12px}
+.cta{display:inline-block;padding:12px 18px;border-radius:8px;background:var(--gold);color:var(--ink);text-decoration:none;font:700 16px InterB,sans-serif}
+.rows{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.row,.stat,.steps li{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
+.rmain{display:grid;gap:4px}
+.rtitle{font-weight:700}
+.rmeta{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat b{display:block;font:900 28px/1.1 Display,sans-serif}
+.steps{padding:0;margin:0;list-style:none;counter-reset:n;display:grid;gap:12px}
+.steps li{counter-increment:n;padding-left:58px;position:relative}
+.steps li::before{content:counter(n);position:absolute;left:20px;top:13px;font:900 26px/1 Display,sans-serif;color:var(--red)}
+.know p{margin:0 0 14px;max-width:760px}
+main+.wrap{margin-top:48px}
+@media(max-width:760px){.bar{display:block}.logo img{width:min(100%,280px);margin:auto}.bar nav{gap:4px}.bar nav a{padding:12px 0 4px}}
 </style>
-</head><body><div class="wrap">
-<div class="top"><a class="home" href="/">Uncle Sam's Garage Sale</a><a class="cta" href="/#signup">Get the best lots by email</a></div>
-<h1>Government auctions in Washington</h1><p class='lede'>Federal surplus vehicles, equipment and more for sale at auction in Washington. 38 lots marked active by GSA, headline lots first. Pickup is in Washington. Tap any lot to see photos and bid on the official GSA Auctions site.</p><div class="rows"><a class="row" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-001">
-  <span class="rmain"><span class="rcat">HEAVY EQUIPMENT</span><span class="rtitle">1970 Tractor</span><span class="rmeta">Ends tomorrow · Cle Elum, WA</span></span>
-  <span class="rbid">$485</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-002">
-  <span class="rmain"><span class="rcat">POWERSPORTS</span><span class="rtitle">SALVAGE Snowmobiles</span><span class="rmeta">Ends tomorrow · Cle Elum, WA</span></span>
-  <span class="rbid">$100</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386258" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-034">
-  <span class="rmain"><span class="rcat">VEHICLE</span><span class="rtitle">Truck Canopy</span><span class="rmeta">Ends tomorrow · Spokane Valley, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386261" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-037">
-  <span class="rmain"><span class="rcat">VEHICLE</span><span class="rtitle">2015 Chevrolet Silverado</span><span class="rmeta">Ends tomorrow · Olympia, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386239" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-011">
-  <span class="rmain"><span class="rcat">ELECTRONICS</span><span class="rtitle">Dell Precision 7540 Laptops</span><span class="rmeta">Ends tomorrow · Vancouver, WA</span></span>
-  <span class="rbid">$5,136</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386385" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-010">
-  <span class="rmain"><span class="rcat">ELECTRONICS</span><span class="rtitle">Philips IntelliVue MX40 Wearable Patient Monitors</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">$41,010</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386387" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-012">
-  <span class="rmain"><span class="rcat">ELECTRONICS</span><span class="rtitle">Printers (E-Waste)</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386253" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-029">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Service Cart</span><span class="rmeta">Ends tomorrow · Seattle, WA</span></span>
-  <span class="rbid">$21</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386257" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-033">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Matthews Equipment Flags and scrims For Video Production</span><span class="rmeta">Ends tomorrow · Federal Way, WA</span></span>
-  <span class="rbid">$20</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386236" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-008">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Office Hutch</span><span class="rmeta">Ends tomorrow · Vancouver, WA</span></span>
-  <span class="rbid">$5</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386237" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-009">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Cradenza</span><span class="rmeta">Ends tomorrow · Vancouver, WA</span></span>
-  <span class="rbid">$5</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386238" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-010">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Office Hutch</span><span class="rmeta">Ends tomorrow · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386260" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-036">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Excelair HEPA HC Box Filters</span><span class="rmeta">Ends tomorrow · Seatac, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386262" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-038">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Acrylic Shower Base W/Center Drain</span><span class="rmeta">Ends tomorrow · Seattle, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386386" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-011">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Cisco Catalyst 3850 Network Switches</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">$300</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386381" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-006">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Teleconferencing System Cart</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">$100</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386380" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-005">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Food Service Equipment</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386382" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-007">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Physical Therapy &amp; Rehab Equipment</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386383" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-008">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Scrubs Dispenser &amp; Receiver</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386388" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-013">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Med Carts</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386389" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-014">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Steerable Diagnostic Electrophysiology Catheters</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386390" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-015">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Flex Shuttle Guiding Sheath/Tuohy-Borst Side-Arm</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386391" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-016">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Flex Introd Sheath/Check-Flo Introd Sets</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386394" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-019">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">NaturaLyte Bicarbonate Concentrate</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386539" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-127-002">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Penta 5710 Vertical Mix Feed Mixer</span><span class="rmeta">3 days left · Tumwater, WA</span></span>
-  <span class="rbid">$5,000</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-127-003">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Oil Pollution Containment Boom System</span><span class="rmeta">3 days left · Tumwater, WA</span></span>
-  <span class="rbid">$580</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386538" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-127-001">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Carrier Transicold Refrigerated Storage Container</span><span class="rmeta">3 days left · Tumwater, WA</span></span>
-  <span class="rbid">$1,510</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386235" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-007">
-  <span class="rmain"><span class="rcat">FURNITURE</span><span class="rtitle">Office Desk Setup</span><span class="rmeta">Ends tomorrow · Vancouver, WA</span></span>
-  <span class="rbid">$5</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386240" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-012">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Electronic Equipment</span><span class="rmeta">Ends tomorrow · Seattle, WA</span></span>
-  <span class="rbid">$2,110</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386259" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-035">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Transformer</span><span class="rmeta">Ends tomorrow · Spokane, WA</span></span>
-  <span class="rbid">$100</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386384" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-009">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Property</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">$4,666</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386376" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-001">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Medical Supplies</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">$300</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386377" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-002">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Medical Property (LOT 3)</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386378" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-003">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Property</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386379" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-004">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Property</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386392" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-017">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Misc. Lot of Medical Supplies</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386393" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-110-018">
-  <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">Lot of 40 Fixed-Core Wire Guides</span><span class="rmeta">2 days left · Vancouver, WA</span></span>
-  <span class="rbid">No bids</span></a>
-<a class="row" href="https://www.gsaauctions.gov/auctions/preview/386252" rel="noopener" target="_blank" data-goatcounter-click="bid-4-1-QSC-I-27-109-028">
-  <span class="rmain"><span class="rcat">FURNITURE</span><span class="rtitle">Assorted File Cabinets</span><span class="rmeta">Ends tomorrow · Seattle, WA</span></span>
-  <span class="rbid">No bids</span></a></div>
-<footer><p><a href="/how-it-works/">How it works</a> · <a href="/como-funciona/">En español</a> · <a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
+</head><body>
+<svg class="icons" aria-hidden="true"><defs>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs></svg>
+<header><div class="bar wrap">
+  <a class="logo" href="/"><picture><source type="image/webp" srcset="/assets/banner-1000.webp"><img src="/assets/banner-1000.jpg" width="2000" height="667" alt="Uncle Sam&#x27;s Garage Sale, home"></picture></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/browse/">Browse all</a><a href="/how-it-works/">How to bid</a><a href="/#signup">Weekly picks</a></nav>
+</div></header>
+<main class="wrap">
+<h1>Government auctions in Washington</h1><p class='lede'>Federal surplus vehicles, equipment and more for sale at auction in Washington. 38 lots marked active by GSA, headline lots first. Pickup is in Washington. Tap any lot to see photos and bid on the official GSA Auctions site.</p><div class="grid">
+    <article class="card" data-id="4-1-QSC-I-27-109-001" data-search="1970 Tractor Cle Elum, WA Washington HEAVY EQUIPMENT  4-1-QSC-I-27-109-001" data-cat="HEAVY EQUIPMENT" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="485.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank" aria-label="View 1970 Tractor at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-001.jpg" alt="1970 Tractor" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 1970 Tractor" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">HEAVY EQUIPMENT</div>
+        <h3>1970 Tractor</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Cle Elum, WA</div>
+        <div class="bidline"><span class="bid">$485</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-002" data-search="SALVAGE Snowmobiles Cle Elum, WA Washington POWERSPORTS  4-1-QSC-I-27-109-002" data-cat="POWERSPORTS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank" aria-label="View SALVAGE Snowmobiles at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-002.jpg" alt="SALVAGE Snowmobiles" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save SALVAGE Snowmobiles" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">POWERSPORTS</div>
+        <h3>SALVAGE Snowmobiles</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Cle Elum, WA</div>
+        <div class="bidline"><span class="bid">$100</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-034" data-search="Truck Canopy Spokane Valley, WA Washington VEHICLE  4-1-QSC-I-27-109-034" data-cat="VEHICLE" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386258" rel="noopener" target="_blank" aria-label="View Truck Canopy at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-034.jpg" alt="Truck Canopy" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Truck Canopy" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>Truck Canopy</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Spokane Valley, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386258" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-037" data-search="2015 Chevrolet Silverado Olympia, WA Washington VEHICLE truck pickup 4-1-QSC-I-27-109-037" data-cat="VEHICLE" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386261" rel="noopener" target="_blank" aria-label="View 2015 Chevrolet Silverado at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-037.jpg" alt="2015 Chevrolet Silverado" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2015 Chevrolet Silverado" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2015 Chevrolet Silverado</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Olympia, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386261" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-011" data-search="Dell Precision 7540 Laptops Vancouver, WA Washington ELECTRONICS  4-1-QSC-I-27-109-011" data-cat="ELECTRONICS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="5136.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386239" rel="noopener" target="_blank" aria-label="View Dell Precision 7540 Laptops at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-011.jpg" alt="Dell Precision 7540 Laptops" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Dell Precision 7540 Laptops" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Dell Precision 7540 Laptops</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$5,136</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386239" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-010" data-search="Philips IntelliVue MX40 Wearable Patient Monitors Vancouver, WA Washington ELECTRONICS  4-1-QSC-I-27-110-010" data-cat="ELECTRONICS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="41010.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386385" rel="noopener" target="_blank" aria-label="View Philips IntelliVue MX40 Wearable Patient Monitors at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-010.jpg" alt="Philips IntelliVue MX40 Wearable Patient Monitors" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Philips IntelliVue MX40 Wearable Patient Monitors" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Philips IntelliVue MX40 Wearable Patient Monitors</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$41,010</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386385" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-012" data-search="Printers (E-Waste) Vancouver, WA Washington ELECTRONICS  4-1-QSC-I-27-110-012" data-cat="ELECTRONICS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386387" rel="noopener" target="_blank" aria-label="View Printers (E-Waste) at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-012.jpg" alt="Printers (E-Waste)" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Printers (E-Waste)" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Printers (E-Waste)</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386387" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-029" data-search="Service Cart Seattle, WA Washington SURPLUS  4-1-QSC-I-27-109-029" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="21.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386253" rel="noopener" target="_blank" aria-label="View Service Cart at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-029.jpg" alt="Service Cart" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Service Cart" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Service Cart</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Seattle, WA</div>
+        <div class="bidline"><span class="bid">$21</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386253" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-033" data-search="Matthews Equipment Flags and scrims For Video Production Federal Way, WA Washington SURPLUS  4-1-QSC-I-27-109-033" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="20.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386257" rel="noopener" target="_blank" aria-label="View Matthews Equipment Flags and scrims For Video Production at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-033.jpg" alt="Matthews Equipment Flags and scrims For Video Production" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Matthews Equipment Flags and scrims For Video Production" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Matthews Equipment Flags and scrims For Video Production</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Federal Way, WA</div>
+        <div class="bidline"><span class="bid">$20</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386257" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-008" data-search="Office Hutch Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-109-008" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="5.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386236" rel="noopener" target="_blank" aria-label="View Office Hutch at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-008.jpg" alt="Office Hutch" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Office Hutch" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Office Hutch</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$5</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386236" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-009" data-search="Cradenza Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-109-009" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="5.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386237" rel="noopener" target="_blank" aria-label="View Cradenza at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-009.jpg" alt="Cradenza" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Cradenza" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Cradenza</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$5</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386237" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-010" data-search="Office Hutch Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-109-010" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386238" rel="noopener" target="_blank" aria-label="View Office Hutch at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-010.jpg" alt="Office Hutch" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Office Hutch" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Office Hutch</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386238" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-036" data-search="Excelair HEPA HC Box Filters Seatac, WA Washington SURPLUS  4-1-QSC-I-27-109-036" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386260" rel="noopener" target="_blank" aria-label="View Excelair HEPA HC Box Filters at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-036.jpg" alt="Excelair HEPA HC Box Filters" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Excelair HEPA HC Box Filters" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Excelair HEPA HC Box Filters</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Seatac, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386260" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-038" data-search="Acrylic Shower Base W/Center Drain Seattle, WA Washington SURPLUS  4-1-QSC-I-27-109-038" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386262" rel="noopener" target="_blank" aria-label="View Acrylic Shower Base W/Center Drain at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-038.jpg" alt="Acrylic Shower Base W/Center Drain" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Acrylic Shower Base W/Center Drain" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Acrylic Shower Base W/Center Drain</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Seattle, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386262" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-011" data-search="Cisco Catalyst 3850 Network Switches Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-011" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="300.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386386" rel="noopener" target="_blank" aria-label="View Cisco Catalyst 3850 Network Switches at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-011.jpg" alt="Cisco Catalyst 3850 Network Switches" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Cisco Catalyst 3850 Network Switches" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Cisco Catalyst 3850 Network Switches</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$300</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386386" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-006" data-search="Teleconferencing System Cart Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-006" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386381" rel="noopener" target="_blank" aria-label="View Teleconferencing System Cart at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-006.jpg" alt="Teleconferencing System Cart" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Teleconferencing System Cart" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Teleconferencing System Cart</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$100</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386381" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-007" data-search="Physical Therapy &amp; Rehab Equipment Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-007" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="50.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386382" rel="noopener" target="_blank" aria-label="View Physical Therapy &amp; Rehab Equipment at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-007.jpg" alt="Physical Therapy &amp; Rehab Equipment" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Physical Therapy &amp; Rehab Equipment" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Physical Therapy &amp; Rehab Equipment</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$50</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386382" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-005" data-search="Food Service Equipment Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-005" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386380" rel="noopener" target="_blank" aria-label="View Food Service Equipment at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-005.jpg" alt="Food Service Equipment" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Food Service Equipment" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Food Service Equipment</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386380" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-008" data-search="Scrubs Dispenser &amp; Receiver Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-008" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386383" rel="noopener" target="_blank" aria-label="View Scrubs Dispenser &amp; Receiver at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-008.jpg" alt="Scrubs Dispenser &amp; Receiver" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Scrubs Dispenser &amp; Receiver" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Scrubs Dispenser &amp; Receiver</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386383" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-013" data-search="Med Carts Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-013" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386388" rel="noopener" target="_blank" aria-label="View Med Carts at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-013.jpg" alt="Med Carts" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Med Carts" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Med Carts</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386388" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-014" data-search="Steerable Diagnostic Electrophysiology Catheters Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-014" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386389" rel="noopener" target="_blank" aria-label="View Steerable Diagnostic Electrophysiology Catheters at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-014.jpg" alt="Steerable Diagnostic Electrophysiology Catheters" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Steerable Diagnostic Electrophysiology Catheters" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Steerable Diagnostic Electrophysiology Catheters</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386389" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-015" data-search="Flex Shuttle Guiding Sheath/Tuohy-Borst Side-Arm Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-015" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386390" rel="noopener" target="_blank" aria-label="View Flex Shuttle Guiding Sheath/Tuohy-Borst Side-Arm at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-015.jpg" alt="Flex Shuttle Guiding Sheath/Tuohy-Borst Side-Arm" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Flex Shuttle Guiding Sheath/Tuohy-Borst Side-Arm" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Flex Shuttle Guiding Sheath/Tuohy-Borst Side-Arm</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386390" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-016" data-search="Flex Introd Sheath/Check-Flo Introd Sets Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-016" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386391" rel="noopener" target="_blank" aria-label="View Flex Introd Sheath/Check-Flo Introd Sets at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-016.jpg" alt="Flex Introd Sheath/Check-Flo Introd Sets" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Flex Introd Sheath/Check-Flo Introd Sets" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Flex Introd Sheath/Check-Flo Introd Sets</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386391" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-019" data-search="NaturaLyte Bicarbonate Concentrate Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-019" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386394" rel="noopener" target="_blank" aria-label="View NaturaLyte Bicarbonate Concentrate at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-019.jpg" alt="NaturaLyte Bicarbonate Concentrate" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save NaturaLyte Bicarbonate Concentrate" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>NaturaLyte Bicarbonate Concentrate</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386394" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-127-002" data-search="Penta 5710 Vertical Mix Feed Mixer Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-002" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-31T00:00:00" data-bid="5000.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386539" rel="noopener" target="_blank" aria-label="View Penta 5710 Vertical Mix Feed Mixer at GSA Auctions"><img src="/photos/4-1-QSC-I-27-127-002.jpg" alt="Penta 5710 Vertical Mix Feed Mixer" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Penta 5710 Vertical Mix Feed Mixer" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Penta 5710 Vertical Mix Feed Mixer</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
+        <div class="bidline"><span class="bid">$5,000</span><span class="bidnote">current bid · 10 bidders</span></div>
+        <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386539" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-127-003" data-search="Oil Pollution Containment Boom System Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-003" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-31T00:00:00" data-bid="580.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank" aria-label="View Oil Pollution Containment Boom System at GSA Auctions"><img src="/photos/4-1-QSC-I-27-127-003.jpg" alt="Oil Pollution Containment Boom System" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Oil Pollution Containment Boom System" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Oil Pollution Containment Boom System</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
+        <div class="bidline"><span class="bid">$580</span><span class="bidnote">current bid · 5 bidders</span></div>
+        <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-127-001" data-search="Carrier Transicold Refrigerated Storage Container Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-001" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-31T00:00:00" data-bid="1510.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386538" rel="noopener" target="_blank" aria-label="View Carrier Transicold Refrigerated Storage Container at GSA Auctions"><img src="/photos/4-1-QSC-I-27-127-001.jpg" alt="Carrier Transicold Refrigerated Storage Container" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Carrier Transicold Refrigerated Storage Container" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Carrier Transicold Refrigerated Storage Container</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
+        <div class="bidline"><span class="bid">$1,510</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386538" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-007" data-search="Office Desk Setup Vancouver, WA Washington FURNITURE  4-1-QSC-I-27-109-007" data-cat="FURNITURE" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="5.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386235" rel="noopener" target="_blank" aria-label="View Office Desk Setup at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-007.jpg" alt="Office Desk Setup" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Office Desk Setup" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Office Desk Setup</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$5</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386235" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-012" data-search="Misc. Electronic Equipment Seattle, WA Washington SURPLUS  4-1-QSC-I-27-109-012" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="2110.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386240" rel="noopener" target="_blank" aria-label="View Misc. Electronic Equipment at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-012.jpg" alt="Misc. Electronic Equipment" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Electronic Equipment" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Electronic Equipment</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Seattle, WA</div>
+        <div class="bidline"><span class="bid">$2,110</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386240" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-035" data-search="Transformer Spokane, WA Washington SURPLUS  4-1-QSC-I-27-109-035" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386259" rel="noopener" target="_blank" aria-label="View Transformer at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-035.jpg" alt="Transformer" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Transformer" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Transformer</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Spokane, WA</div>
+        <div class="bidline"><span class="bid">$100</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386259" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-009" data-search="Misc. Property Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-009" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="4666.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386384" rel="noopener" target="_blank" aria-label="View Misc. Property at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-009.jpg" alt="Misc. Property" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Property" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Property</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$4,666</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386384" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-001" data-search="Misc. Medical Supplies Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-001" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="300.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386376" rel="noopener" target="_blank" aria-label="View Misc. Medical Supplies at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-001.jpg" alt="Misc. Medical Supplies" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Medical Supplies" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Medical Supplies</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$300</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386376" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-002" data-search="Misc. Medical Property (LOT 3) Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-002" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386377" rel="noopener" target="_blank" aria-label="View Misc. Medical Property (LOT 3) at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-002.jpg" alt="Misc. Medical Property (LOT 3)" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Medical Property (LOT 3)" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Medical Property (LOT 3)</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386377" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-003" data-search="Misc. Property Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-003" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386378" rel="noopener" target="_blank" aria-label="View Misc. Property at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-003.jpg" alt="Misc. Property" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Property" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Property</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386378" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-004" data-search="Misc. Property Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-004" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386379" rel="noopener" target="_blank" aria-label="View Misc. Property at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-004.jpg" alt="Misc. Property" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Property" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Property</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386379" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-017" data-search="Misc. Lot of Medical Supplies Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-017" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386392" rel="noopener" target="_blank" aria-label="View Misc. Lot of Medical Supplies at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-017.jpg" alt="Misc. Lot of Medical Supplies" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Misc. Lot of Medical Supplies" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Misc. Lot of Medical Supplies</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386392" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-018" data-search="Lot of 40 Fixed-Core Wire Guides Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-018" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386393" rel="noopener" target="_blank" aria-label="View Lot of 40 Fixed-Core Wire Guides at GSA Auctions"><img src="/photos/4-1-QSC-I-27-110-018.jpg" alt="Lot of 40 Fixed-Core Wire Guides" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Lot of 40 Fixed-Core Wire Guides" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Lot of 40 Fixed-Core Wire Guides</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386393" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-028" data-search="Assorted File Cabinets Seattle, WA Washington FURNITURE  4-1-QSC-I-27-109-028" data-cat="FURNITURE" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386252" rel="noopener" target="_blank" aria-label="View Assorted File Cabinets at GSA Auctions"><img src="/photos/4-1-QSC-I-27-109-028.jpg" alt="Assorted File Cabinets" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Assorted File Cabinets" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Assorted File Cabinets</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Seattle, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386252" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article></div>
+</main>
+<div class="wrap"><footer><p><a href="/how-it-works/">How it works</a> · <a href="/como-funciona/">En español</a> · <a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
 <p>Uncle Sam&#x27;s Garage Sale is an independent auction discovery service, not affiliated with or endorsed by the U.S. government or GSA.
 All bidding happens on gsaauctions.gov. Updated Dec 28, 2026; bids change, so check the listing before you bid.</p></footer>
 </div></body></html>

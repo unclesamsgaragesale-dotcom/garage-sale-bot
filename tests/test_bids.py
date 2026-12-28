@@ -133,7 +133,8 @@ class Unconfirmed(SiteCase):
             cards, html = self.build([old], feed)
             self.check(cards, html, 1, False)
             self.assertEqual(self.home_bid(html, 1), ("$5,000", "last bid we saw, Dec 26 · 3 bidders"))
-            self.assertIn("No lots confirmed open right now", html)
+            # the total covers the whole directory, so the other lot counts and this one does not
+            self.assertIn("<span>1 open lot</span>" if feed else "No lots confirmed open right now", html)
 
     def test_2_rebuild_the_next_day_without_a_feed(self):
         cards, _ = self.build([card(lot(1))], [lot(1)], now=datetime(2026, 12, 27, 8, 2))

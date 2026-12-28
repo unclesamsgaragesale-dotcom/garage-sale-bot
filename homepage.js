@@ -6,18 +6,41 @@
   const key = 'usgs-saved-lots';
   const normalize = text => text.toLowerCase().replace(/[-.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const locations = new Map(cards.map(card => [card, card.parentNode]));
-  let onlySaved = false, ids = new Set();
+  let onlySaved = false, ids = new Set(), all = '';         // all: '', 'loading', 'ready' or 'failed'
   try {
     const stored = JSON.parse(localStorage.getItem(key) || '[]');
     if (Array.isArray(stored)) ids = new Set(stored.filter(id => typeof id === 'string'));
   } catch { /* Private browsing can restrict storage. */ }
 
+  // Every other active lot, fetched the first time somebody searches, filters or opens their saved lots.
+  async function loadAll() {
+    if (all === 'loading' || all === 'ready') return;
+    all = 'loading';
+    try {
+      const reply = await fetch('all-lots.html');
+      if (!reply.ok) throw new Error(reply.status);
+      const page = new DOMParser().parseFromString(await reply.text(), 'text/html');
+      // Left over from another day: its bids are not the ones this page's label describes.
+      if (page.documentElement.dataset.at !== document.body.dataset.at) throw new Error('out of date');
+      const known = new Set(cards.map(card => card.dataset.id));
+      for (const card of page.querySelectorAll('.card')) {
+        if (known.has(card.dataset.id)) continue;
+        const copy = document.importNode(card, true);
+        wire(copy);
+        cards.push(copy);
+      }
+      all = 'ready';
+    } catch { all = 'failed'; }
+    update();
+  }
+
   function update() {
     const words = query.value.trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
     for (const panel of document.querySelectorAll('.regions > div')) {
-      panel.hidden = panel.id !== 'region-' + state.value;
+      panel.hidden = panel.id !== 'region-' + state.value || (Number(panel.dataset.count) > 0 && all !== 'failed');
     }
     const filtered = Boolean(words.length || category.value || state.value || sort.value || onlySaved);
+    if (filtered && !all) loadAll();
     const shown = cards.filter(({dataset:d}) =>
       (!category.value || d.cat === category.value) && (!state.value || d.state === state.value) &&
       (!onlySaved || ids.has(d.id)) && words.every(word => normalize(d.search).includes(word)));
@@ -30,7 +53,9 @@
     }
     for (const card of cards) {
       card.hidden = !shown.includes(card);
-      if (!filtered) locations.get(card).append(card);
+      if (!locations.has(card)) {
+        if (!filtered || card.hidden) card.remove();
+      } else if (!filtered) locations.get(card).append(card);
       card.querySelector('.save').setAttribute('aria-pressed', ids.has(card.dataset.id));
     }
     if (filtered) more.querySelector('.grid').append(...shown);
@@ -42,22 +67,26 @@
       } else if (signup.nextElementSibling !== more) signup.after(more);
     }
     saved.setAttribute('aria-pressed', onlySaved);
-    $('#number').textContent = cards.filter(card => ids.has(card.dataset.id)).length;
-    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Matching picks') + ' (' + shown.length + ')' :
+    $('#number').textContent = savedCount();
+    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Matching lots') + (all === 'loading' ? '…' : ' (' + shown.length + ')') :
       (featured.hidden ? 'Auction finds' : 'More auction finds');
     more.hidden = !filtered && !featured.hidden && !more.querySelector('.card');
     reset.hidden = !filtered;
-    $('#empty').hidden = shown.length !== 0;
+    $('#partial').hidden = !filtered || all !== 'failed';
+    $('#empty').hidden = shown.length !== 0 || all === 'loading' || Boolean(state.value && document.querySelector('.regions > div:not([hidden])'));
     $('#empty').textContent = onlySaved && !Number($('#number').textContent) ?
       'No saved lots in this selection. Tap a bookmark to save a lot on this device.' :
-      'No matching featured picks. Browse the full directory or clear your filters.';
+      'No matching lots. Try another search or clear your filters.';
   }
   function clear(showSaved) {
     query.value = state.value = category.value = sort.value = '';
     onlySaved = showSaved;
     update();
   }
-  cards.forEach(card => {
+  function savedCount() {
+    return cards.filter(card => ids.has(card.dataset.id)).length;
+  }
+  function wire(card) {
     const button = card.querySelector('.save');
     button.hidden = false;
     button.addEventListener('click', () => {
@@ -70,14 +99,17 @@
         $('#notice').textContent = 'Your browser only allows saving for this page visit.';
       }
       button.setAttribute('aria-pressed', ids.has(id));
-      $('#number').textContent = cards.filter(c => ids.has(c.dataset.id)).length;
+      $('#number').textContent = savedCount();
       if (onlySaved) update();
     });
-  });
+  }
+  cards.forEach(wire);
   saved.addEventListener('click', () => clear(!onlySaved));
   reset.addEventListener('click', () => clear(false));
-  query.addEventListener('input', update);
-  for (const control of [state, category, sort]) control.addEventListener('change', update);
+  const changed = () => { if (all === 'failed') all = ''; update(); };       // try again after a failed load
+  query.addEventListener('input', changed);
+  for (const control of [state, category, sort]) control.addEventListener('change', changed);
   for (const control of [saved, $('.search'), $('.filters')]) control.hidden = false;
   update();
+  if ([...ids].some(id => !cards.some(card => card.dataset.id === id))) loadAll();
 })();

@@ -71,7 +71,7 @@ h3{font:700 18px/1.22 InterB,sans-serif;margin:6px 0}
 .signup-form iframe{max-width:100%}
 .signup-form:has(script[data-bhv-suppressed])::after{content:"You're on the list. Thanks for signing up!"}
 .directory{display:block;text-align:center;margin:34px auto;padding:16px 0;text-decoration:underline}
-#notice:not(:empty),#empty{margin-top:18px}
+#notice:not(:empty),#empty,#partial{margin-top:18px}
 footer{border-top:1px solid var(--line);padding:28px 0 42px;font-size:14px;color:var(--muted)}
 footer p{max-width:800px;margin-top:12px}
 .social{gap:20px;font-weight:700;color:var(--ink)}

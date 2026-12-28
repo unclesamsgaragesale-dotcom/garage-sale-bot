@@ -10,11 +10,14 @@ import json
 import re
 import shutil
 import tempfile
+import time
+from concurrent.futures import ThreadPoolExecutor
 from html import escape as e
 from pathlib import Path
 
-from generator import categorize, is_dull, parse_date, site_entry, time_left, still_open, lot_id
+from PIL import Image, ImageOps
 
+from generator import categorize, fetch_photo, is_dull, lot_card, lot_id, parse_date, site_entry, still_open
 from state_alerts import STATES, US, request_link
 
 # What people type into a search box, per category.
@@ -39,7 +42,37 @@ CATEGORY_PAGES = {
                 "Everything else the federal government is selling at auction"),
 }
 
-MAX_ROWS = 150
+CSS_FILE = Path(__file__).resolve().parent / "homepage.css"
+SHARED_CSS = CSS_FILE.read_text().replace("url(assets/", "url(/assets/")
+PAGE_CSS = """
+.bar{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:10px 0}
+.logo img{display:block;width:240px;height:auto;border-radius:7px}
+.bar nav{gap:28px}
+main h1{font:900 clamp(28px,5vw,42px)/1.1 Display,sans-serif;letter-spacing:-.025em;margin:30px 0 10px;width:auto}
+main h2{font-size:26px;margin:34px 0 14px}
+.lede{color:var(--muted);margin:0 0 22px;max-width:800px}
+.links{display:flex;flex-wrap:wrap;gap:9px}
+.links a{text-decoration:none;background:white;border:1px solid var(--line);padding:11px 15px;border-radius:8px;font:700 14px InterB,sans-serif}
+.links a:hover{border-color:var(--ink)}
+.links a.none{background:none;color:var(--muted)}
+.box{margin:30px 0;padding:22px;background:white;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;overflow-wrap:anywhere}
+.box p{margin-top:12px}
+.cta{display:inline-block;padding:12px 18px;border-radius:8px;background:var(--gold);color:var(--ink);text-decoration:none;font:700 16px InterB,sans-serif}
+.rows{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.row,.stat,.steps li{background:white;border:1px solid var(--line);border-radius:12px;padding:16px}
+.rmain{display:grid;gap:4px}
+.rtitle{font-weight:700}
+.rmeta{font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.stat b{display:block;font:900 28px/1.1 Display,sans-serif}
+.steps{padding:0;margin:0;list-style:none;counter-reset:n;display:grid;gap:12px}
+.steps li{counter-increment:n;padding-left:58px;position:relative}
+.steps li::before{content:counter(n);position:absolute;left:20px;top:13px;font:900 26px/1 Display,sans-serif;color:var(--red)}
+.know p{margin:0 0 14px;max-width:760px}
+main+.wrap{margin-top:48px}
+@media(max-width:760px){.bar{display:block}.logo img{width:min(100%,280px);margin:auto}.bar nav{gap:4px}.bar nav a{padding:12px 0 4px}}
+"""
+PHOTO_SECONDS = 60           # stop starting new photo downloads after this long; the rest come the next day
 
 
 def state_of(entry):
@@ -97,64 +130,53 @@ def page(cfg, title, description, path, body, now, lang="en", head=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="{e(site)}/assets/og.jpg"><meta name="theme-color" content="#0b1f3a">
 <link rel="icon" href="/assets/favicon.png">
-<style>
-  @font-face {{ font-family:"Display"; src:url(/assets/display-black.woff) format("woff"); font-weight:900; font-display:swap; }}
-  :root {{ --navy:#0b1f3a; --navy2:#0f2a4d; --panel:#132f55; --line:#1d3d68; --cream:#f7f0de; --gold:#ffc43d; --muted:#9fb3cf; }}
-  * {{ box-sizing:border-box; }}
-  body {{ margin:0; background:var(--navy); color:var(--cream); font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }}
-  a {{ color:inherit; }}
-  .wrap {{ max-width:980px; margin:0 auto; padding:18px; }}
-  .top {{ display:flex; justify-content:space-between; align-items:center; gap:12px; padding:6px 0 18px; border-bottom:1px solid var(--line); }}
-  .top a {{ text-decoration:none; font-weight:700; }}
-  .home {{ font:900 18px/1 "Display",-apple-system,sans-serif; color:#fff; }}
-  .cta {{ background:var(--gold); color:var(--navy); padding:10px 14px; border-radius:10px; font-size:14px; }}
-  h1 {{ font:900 clamp(28px,6vw,42px)/1.1 "Display",-apple-system,sans-serif; color:#fff; margin:26px 0 8px; }}
-  h2 {{ font:900 22px/1.2 "Display",-apple-system,sans-serif; color:#fff; margin:32px 0 10px; }}
-  .lede {{ color:var(--muted); margin:0 0 22px; }}
-  .rows {{ display:grid; gap:8px; }}
-  @media (min-width:760px) {{ .rows {{ grid-template-columns:1fr 1fr; }} }}
-  .row {{ display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--navy2); border:1px solid var(--line);
-          border-radius:14px; padding:12px 14px; text-decoration:none; }}
-  .row:hover {{ border-color:var(--gold); }}
-  .rmain {{ display:grid; gap:2px; min-width:0; }}
-  .rcat {{ font-size:10px; font-weight:700; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; }}
-  .rtitle {{ font-weight:700; color:#fff; }}
-  .rmeta {{ font-size:13px; color:var(--muted); }}
-  .rbid {{ flex:none; font:900 17px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
-  .links {{ display:flex; flex-wrap:wrap; gap:8px; }}
-  .links a {{ text-decoration:none; border:1px solid var(--line); background:var(--navy2); padding:9px 13px; border-radius:99px; font-size:14px; }}
-  .links a:hover {{ border-color:var(--gold); }}
-  .box {{ margin:34px 0; padding:20px; border:1px solid var(--gold); border-radius:16px; }}
-  .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }}
-  .stat {{ background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px; }}
-  .stat b {{ display:block; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
-  .steps {{ padding:0; margin:0; list-style:none; counter-reset:n; display:grid; gap:10px; }}
-  .steps li {{ counter-increment:n; background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; position:relative; }}
-  .steps li::before {{ content:counter(n); position:absolute; left:18px; top:12px; font:900 26px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
-  .steps b, .know b {{ color:#fff; }}
-  .know p {{ margin:0 0 14px; max-width:720px; }}
-  footer {{ margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }}
-</style>{counter}
-</head><body><div class="wrap">
-<div class="top"><a class="home" href="/">Uncle Sam's Garage Sale</a><a class="cta" href="/#signup">Get the best lots by email</a></div>
+<style>{SHARED_CSS}{PAGE_CSS}</style>{counter}
+</head><body>
+<svg class="icons" aria-hidden="true"><defs>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs></svg>
+<header><div class="bar wrap">
+  <a class="logo" href="/"><picture><source type="image/webp" srcset="/assets/banner-1000.webp"><img src="/assets/banner-1000.jpg" width="2000" height="667" alt="{brand}, home"></picture></a>
+  <nav aria-label="Main"><a href="/">Home</a><a href="/browse/">Browse all</a><a href="/how-it-works/">How to bid</a><a href="/#signup">Weekly picks</a></nav>
+</div></header>
+<main class="wrap">
 {body}
-<footer><p><a href="/how-it-works/">How it works</a> · <a href="/como-funciona/">En español</a> · <a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
+</main>
+<div class="wrap"><footer><p><a href="/how-it-works/">How it works</a> · <a href="/como-funciona/">En español</a> · <a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
 <p>{brand} is an independent auction discovery service, not affiliated with or endorsed by the U.S. government or GSA.
 All bidding happens on gsaauctions.gov. Updated {now.strftime("%b %-d, %Y")}; bids change, so check the listing before you bid.</p></footer>
 </div></body></html>
 """
 
 
-def rows_html(entries, now, limit=MAX_ROWS):
-    out = []
-    for m in entries[:limit]:
-        left, _ = time_left(parse_date(m.get("closes")), now)
-        bid = f"${m['bid']:,.0f}" if m["bid"] else "No bids"
-        meta = " · ".join(p for p in [left, m["place"]] if p)
-        out.append(f"""<a class="row" href="{e(m['url'])}" rel="noopener" target="_blank" data-goatcounter-click="bid-{e(m['lot'])}">
-  <span class="rmain"><span class="rcat">{e(m['category'])}</span><span class="rtitle">{e(m['title'])}</span><span class="rmeta">{e(meta)}</span></span>
-  <span class="rbid">{e(bid)}</span></a>""")
-    return '<div class="rows">' + "\n".join(out) + "</div>"
+def cards_html(entries, now):
+    at = now.isoformat(timespec="seconds")
+    return '<div class="grid">' + "".join(lot_card(x, at, now) for x in entries) + "</div>"
+
+
+def save_photos(site_dir, lots, now):
+    """Keep one 480x320 photo per active lot in docs/photos/. Returns {lot id: path}. A photo that fails is tried again next run."""
+    folder = site_dir / "photos"
+    folder.mkdir(parents=True, exist_ok=True)
+    wanted = {re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(l)) + ".jpg": l for l in lots if active(l, now)}
+    stop = time.monotonic() + PHOTO_SECONDS
+
+    def one(item):
+        name, lot = item
+        if (folder / name).exists() or time.monotonic() > stop:
+            return
+        try:
+            photo = fetch_photo(lot.get("ImageURL"), waits=(2,), limit=15)
+            if photo is not None:
+                tmp = folder / (name + ".tmp")
+                ImageOps.fit(photo, (480, 320), Image.LANCZOS).save(tmp, "JPEG", quality=70, optimize=True)
+                tmp.replace(folder / name)
+        except Exception as err:
+            print(f"   directory photo failed: {type(err).__name__}")
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        list(pool.map(one, wanted.items()))
+    return {lot_id(l): f"/photos/{name}" for name, l in wanted.items() if (folder / name).exists()}
 
 
 # Buyer rules on these two pages come from gsaauctions.gov (FAQs, and Terms and Conditions effective
@@ -247,7 +269,7 @@ with your business, what you'd like to promote and your budget, and we'll get ba
 """, now)
 
 
-def build(site_dir, lots, now, cfg, followers=None):
+def build(site_dir, lots, now, cfg, followers=None, photos=None):
     """lots: every lot in today's feed. Writes the search pages, advertise page and sitemap."""
     day = now.strftime("%Y-%m-%d")
     lots = list({lot_id(l): l for l in lots}.values())
@@ -266,6 +288,7 @@ def build(site_dir, lots, now, cfg, followers=None):
         x["state"] = str(lot.get("PropertyState") or "").strip().upper()
         x["category"], x["points"] = categorize(name)
         x["dull"] = is_dull(name)
+        x.update(cat=x["category"], confirmed=True, seen=now.isoformat(timespec="seconds"), src=(photos or {}).get(x["lot"]))
         entries.append(x)
     # headline lots (vehicles, aircraft, boats) first, dull ones last, then soonest closing
     entries.sort(key=lambda x: (x["dull"], -x["points"], x.get("closes") or "9999", -x["bidders"]))
@@ -275,13 +298,16 @@ def build(site_dir, lots, now, cfg, followers=None):
     for sub in ("c", "s"):                       # rebuilt from scratch each day
         shutil.rmtree(site_dir / sub, ignore_errors=True)
 
+    (site_dir / "all-lots.html").write_text('<!DOCTYPE html><html lang="en" data-at="' + now.isoformat(timespec="seconds") + '"><meta charset="utf-8"><meta name="robots" content="noindex"><title>All lots</title>'
+                                            + cards_html(entries, now))      # read by homepage.js
+
     cat_links, state_links = [], []
     for cat, (slug, title, desc) in CATEGORY_PAGES.items():
         items = [x for x in entries if x["category"] == cat]
         if not items:
             continue
         body = (f"<h1>{e(title)}</h1><p class='lede'>{e(desc)}. {count_text(items)} marked active by GSA, headline lots first. "
-                f"Tap any lot to see photos and bid on the official GSA Auctions site.</p>{rows_html(items, now)}")
+                f"Tap any lot to see photos and bid on the official GSA Auctions site.</p>{cards_html(items, now)}")
         out = site_dir / "c" / slug
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(page(cfg, f"{title} ({len(items)} open lots)",
@@ -301,7 +327,7 @@ def build(site_dir, lots, now, cfg, followers=None):
         desc = f"Federal surplus vehicles, equipment and more for sale at auction in {name}"
         body = (f"<h1>{e(title)}</h1><p class='lede'>{e(desc)}. {count_text(items)} marked active by GSA, headline lots first. "
                 f"Pickup is in {e(name)}. Tap any lot to see photos and bid on the official GSA Auctions site.</p>"
-                f"{rows_html(items, now, None)}")
+                f"{cards_html(items, now)}")
         if not items:
             body = (f"<h1>{e(title)}</h1><p class='lede'>No active lots in {e(name)} in the "
                     f"{now.strftime('%b %-d')} update.</p><div class='box'>{notify_link(cfg, st)}</div>")
@@ -320,7 +346,7 @@ def build(site_dir, lots, now, cfg, followers=None):
         label = " · Notify me" if lots and not items and cfg.get("contact_email") else ""
         links = state_links if st in US else extra_links
         count = str(len(items)) if lots else "—"
-        links.append(f'<a href="/s/{st.lower()}/">{e(name)} ({count}){label}</a>')
+        links.append(f'<a{"" if items or not lots else ' class="none"'} href="/s/{st.lower()}/">{e(name)} ({count}){label}</a>')
 
     extras = f'<h2>District and territories</h2><div class="links">{"".join(extra_links)}</div>' if extra_links else ""
     unassigned = len(entries) - sum(stats_by_state["counts"].values())
@@ -350,10 +376,16 @@ def build(site_dir, lots, now, cfg, followers=None):
 
 def publish(site_dir, lots, now, cfg, followers=None):
     """build() in a scratch folder, then swap it in, so an error halfway can't leave the site without its pages."""
+    photos = save_photos(site_dir, lots, now)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        number = build(tmp, lots, now, cfg, followers)
+        number = build(tmp, lots, now, cfg, followers, photos)
         for sub in ("c", "s"):
             shutil.rmtree(site_dir / sub, ignore_errors=True)
         shutil.copytree(tmp, site_dir, dirs_exist_ok=True)
+    keep = {re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(l)) + ".jpg" for l in lots if active(l, now)}
+    if keep:                                     # only now: until the swap, the old pages still used the old photos
+        for f in (site_dir / "photos").iterdir():
+            if f.name not in keep:
+                f.unlink()
     return number
