@@ -47,12 +47,14 @@ changing captions, videos, the site or the email.
   the captions and images say "link in bio" and the profiles link to this page. Test runs write
   a copy to `out/<date>/site-preview/` instead of `docs/`.
 - `seo.py` (called by the generator) writes search pages from every open lot in the feed: one
-  per category (`docs/c/<slug>/`), one per state (`docs/s/<xx>/`), `docs/browse/`, the sponsor page
+  per category (`docs/c/<slug>/`), one per state (`docs/s/<xx>/`), `docs/browse/`, the buyer guide in
+  English and Spanish (`docs/how-it-works/`, `docs/como-funciona/`; facts from GSA's own terms), the sponsor page
   `docs/advertise/` (contact: `contact_email`), and `docs/sitemap.xml`. `c/` and `s/` are rebuilt daily.
 - `sold.py` (called by the generator) tracks every posted lot in `state/tracked.json`, refreshes its
   bid daily, and after it closes makes one follow-up short a day (`out/<date>/9N-closed-*`, manifest
-  `"kind": "closed"`): "Bidding closed... it went for at least $X". We only see morning bids, so the
-  wording must stay "at least", never "sold for".
+  `"kind": "closed"`): "Bidding closed... it reached at least $X". We only see morning bids, so the
+  wording must stay "at least", never "sold for" or "went for": a lot can close
+  unsold if its hidden reserve isn't met.
 - `manager.py` runs every morning before the generator. It moves `config.json` `tuning.category_bonus`
   (score points per category, at most 2 a day, within ±15) toward categories whose posts did best:
   70% median YouTube views (public channel feed, kept in `state/youtube_views.json`), 30% new bidders

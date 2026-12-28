@@ -38,6 +38,11 @@
   .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }
   .stat { background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px; }
   .stat b { display:block; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }
+  .steps { padding:0; margin:0; list-style:none; counter-reset:n; display:grid; gap:10px; }
+  .steps li { counter-increment:n; background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; position:relative; }
+  .steps li::before { content:counter(n); position:absolute; left:18px; top:12px; font:900 26px/1 "Display",-apple-system,sans-serif; color:var(--gold); }
+  .steps b, .know b { color:#fff; }
+  .know p { margin:0 0 14px; max-width:720px; }
   footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
 </style>
 </head><body><div class="wrap">
@@ -48,7 +53,7 @@
 <a class="row" href="https://www.gsaauctions.gov/auctions/preview/386618" rel="noopener" target="_blank" data-goatcounter-click="bid-3-1-QSC-I-27-128-010">
   <span class="rmain"><span class="rcat">SURPLUS</span><span class="rtitle">(60) NCS Power Splitter Cables</span><span class="rmeta">Ends today · Wichita, KS</span></span>
   <span class="rbid">No bids</span></a></div>
-<footer><p><a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
+<footer><p><a href="/how-it-works/">How it works</a> · <a href="/como-funciona/">En español</a> · <a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
 <p>Uncle Sam&#x27;s Garage Sale is an independent auction discovery service, not affiliated with or endorsed by the U.S. government or GSA.
 All bidding happens on gsaauctions.gov. Updated Dec 28, 2026; bids change, so check the listing before you bid.</p></footer>
 </div></body></html>

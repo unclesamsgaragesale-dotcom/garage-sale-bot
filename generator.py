@@ -920,13 +920,13 @@ def site_html(entries, now, cfg, more=()):
   <p class="tagline">Government auction finds worth a look, picked every morning.</p>
   <div class="meta"><span class="live">Updated {e(updated)}</span><span>{total} open lots</span>{more_link}</div>
   <section>
-    <div class="sechead"><h2>Today's picks</h2><p>Tap a lot to see photos and bid on the official GSA site.</p></div>
+    <div class="sechead"><h2>Today's picks</h2><p>Tap a lot to see photos and bid on the official GSA site. <a class="jump" href="how-it-works/">New to this?</a></p></div>
     <div class="grid">{picks}
     </div>
   </section>{signup_html(cfg, e)}{more_html(more, now, e)}
   <footer>
     <div class="social">{social_links}</div>
-    <p><a href="browse/">Browse every open lot by category or state</a> · <a href="advertise/">Advertise with us</a></p>
+    <p><a href="how-it-works/">How to buy</a> · <a href="como-funciona/">Cómo comprar</a> · <a href="browse/">Browse every open lot by category or state</a> · <a href="advertise/">Advertise with us</a></p>
     <p>{brand} is an independent auction discovery service. It is not affiliated with or endorsed by the
     U.S. government or GSA. All bidding happens on gsaauctions.gov.</p>
     <p>Bids and closing dates are from when the page was last updated and may have changed. Check the listing before you bid.</p>

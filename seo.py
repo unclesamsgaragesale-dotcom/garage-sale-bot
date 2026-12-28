@@ -58,18 +58,18 @@ def state_of(entry):
     return m.group(1) if m and m.group(1) in STATES else None
 
 
-def page(cfg, title, description, path, body, now):
+def page(cfg, title, description, path, body, now, lang="en", head=""):
     site = cfg.get("site_url", "").rstrip("/")
     brand = e(cfg["brand"].title().replace("'S", "'s"))
     gc = cfg.get("goatcounter")
     counter = (f'<script data-goatcounter="https://{e(gc)}.goatcounter.com/count" async '
                f'src="//gc.zgo.at/count.js"></script>') if gc else ""
     return f"""<!DOCTYPE html>
-<html lang="en"><head>
+<html lang="{lang}"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)} | {brand}</title>
 <meta name="description" content="{e(description)}">
-<link rel="canonical" href="{e(site)}/{path}">
+<link rel="canonical" href="{e(site)}/{path}">{head}
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}">
 <meta property="og:image" content="{e(site)}/assets/og.jpg"><meta name="theme-color" content="#0b1f3a">
 <link rel="icon" href="/assets/favicon.png">
@@ -104,12 +104,17 @@ def page(cfg, title, description, path, body, now):
   .stats {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin:14px 0; }}
   .stat {{ background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px; }}
   .stat b {{ display:block; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
+  .steps {{ padding:0; margin:0; list-style:none; counter-reset:n; display:grid; gap:10px; }}
+  .steps li {{ counter-increment:n; background:var(--navy2); border:1px solid var(--line); border-radius:14px; padding:14px 16px 14px 58px; position:relative; }}
+  .steps li::before {{ content:counter(n); position:absolute; left:18px; top:12px; font:900 26px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
+  .steps b, .know b {{ color:#fff; }}
+  .know p {{ margin:0 0 14px; max-width:720px; }}
   footer {{ margin-top:48px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }}
 </style>{counter}
 </head><body><div class="wrap">
 <div class="top"><a class="home" href="/">Uncle Sam's Garage Sale</a><a class="cta" href="/#signup">Get the best lots by email</a></div>
 {body}
-<footer><p><a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
+<footer><p><a href="/how-it-works/">How it works</a> · <a href="/como-funciona/">En español</a> · <a href="/browse/">Browse all categories and states</a> · <a href="/advertise/">Advertise with us</a></p>
 <p>{brand} is an independent auction discovery service, not affiliated with or endorsed by the U.S. government or GSA.
 All bidding happens on gsaauctions.gov. Updated {now.strftime("%b %-d, %Y")}; bids change, so check the listing before you bid.</p></footer>
 </div></body></html>
@@ -126,6 +131,71 @@ def rows_html(entries, now):
   <span class="rmain"><span class="rcat">{e(m['category'])}</span><span class="rtitle">{e(m['title'])}</span><span class="rmeta">{e(meta)}</span></span>
   <span class="rbid">{e(bid)}</span></a>""")
     return '<div class="rows">' + "\n".join(out) + "</div>"
+
+
+# Buyer rules on these two pages come from gsaauctions.gov (FAQs, and Terms and Conditions effective
+# 08/29/2026), read on 2026-12-28. If GSA changes them, change both languages.
+HOW = {
+    "en": ("how-it-works/", "How to buy at a government auction",
+           "How GSA government auctions work: registering, bidding, paying and picking up, in plain words.",
+           """<h1>How it works</h1>
+<p class="lede">We find the good stuff. The government sells it. Here is how to go from a video to a set of keys.</p>
+<ol class="steps">
+<li><b>Find something you like.</b> Every lot here links to its official listing on gsaauctions.gov.</li>
+<li><b>Register with GSA.</b> On gsaauctions.gov, click Register and sign up as a person or a company. You must be 18 or older, and they check your identity, so do it before the day you want to bid.</li>
+<li><b>Read the whole listing.</b> Check the condition, the location and the pickup rules. GSA encourages you to inspect items before the sale; the listing says who to contact.</li>
+<li><b>Bid on gsaauctions.gov.</b> You can bid yourself or set a maximum and let the site bid for you. A bid is a commitment: you can't cancel it.</li>
+<li><b>Pay within 2 business days if you win.</b> GSA takes major credit cards up to $24,999.99, or a wire transfer.</li>
+<li><b>Pick it up within 10 business days.</b> GSA doesn't ship. Loading and transport are up to you, or someone you authorize in writing. Some listings set different deadlines.</li>
+</ol>
+<h2>Good to know</h2>
+<div class="know">
+<p><b>Is the price real?</b> Yes, but it's the current bid, not the final price. We update it every morning, and bids usually climb before closing.</p>
+<p><b>The highest bid doesn't always win.</b> Lots can have a hidden minimum, called a reserve. If bidding ends below it, GSA doesn't have to sell.</p>
+<p><b>Closing times can move.</b> Most auctions stay open until several minutes pass with no new bids.</p>
+<p><b>Don't bid unless you'll pay.</b> If you win and don't pay or pick up, GSA can charge you: usually $325, or 5% above $100,000.</p>
+<p><b>Buying a vehicle?</b> You get a certificate to take to your DMV for a title, not the title itself. Some are sold as salvage or for parts only, so check the listing. The federal government charges no sales tax, but your state may.</p>
+<p><b>Watch for scams.</b> Real GSA emails come from an @gsa.gov address. We never take bids, payments or deposits.</p>
+</div>
+<div class="box"><h2 style="margin-top:0">Who are we?</h2>
+<p>Uncle Sam's Garage Sale is an independent site. We aren't the government, we don't own these items and we can't bid for you.
+For help with your account or a purchase, contact GSA Auctions at 1-866-333-7472, option 3, or gsaauctionshelp@gsa.gov.</p>
+<p><a href="/browse/"><b>Browse every open lot</b></a> or <a href="/#signup"><b>get the best ones by email</b></a>.</p></div>"""),
+    "es": ("como-funciona/", "Cómo comprar en una subasta del gobierno",
+           "Cómo funcionan las subastas del gobierno de EE. UU. (GSA): registro, ofertas, pago y recogida, en palabras sencillas.",
+           """<h1>Cómo funciona</h1>
+<p class="lede">Nosotros encontramos lo bueno. El gobierno lo vende. Así se pasa de un video a tener las llaves.</p>
+<ol class="steps">
+<li><b>Encuentra algo que te guste.</b> Cada artículo de este sitio lleva a su página oficial en gsaauctions.gov.</li>
+<li><b>Regístrate con GSA.</b> En gsaauctions.gov, haz clic en Register y regístrate como persona o como empresa. Debes tener 18 años o más. Verifican tu identidad, así que hazlo antes del día en que quieras ofertar.</li>
+<li><b>Lee toda la página del artículo.</b> Revisa el estado, la ubicación y las reglas para recogerlo. GSA recomienda ver el artículo antes de la venta; la página dice a quién contactar.</li>
+<li><b>Haz tu oferta en gsaauctions.gov.</b> Puedes ofertar tú mismo o poner un máximo y dejar que el sitio oferte por ti. Una oferta es un compromiso: no se puede cancelar.</li>
+<li><b>Si ganas, paga en 2 días hábiles.</b> GSA acepta las principales tarjetas de crédito hasta $24,999.99, o una transferencia bancaria.</li>
+<li><b>Recógelo en 10 días hábiles.</b> GSA no hace envíos. La carga y el transporte corren por tu cuenta, o de alguien que autorices por escrito. Algunos artículos tienen otros plazos.</li>
+</ol>
+<h2>Lo que debes saber</h2>
+<div class="know">
+<p><b>¿El precio es real?</b> Sí, pero es la oferta actual, no el precio final. Lo actualizamos cada mañana, y las ofertas suelen subir antes del cierre.</p>
+<p><b>La oferta más alta no siempre gana.</b> Puede haber un mínimo oculto, llamado reserva. Si las ofertas no llegan a ese mínimo, GSA no está obligada a vender.</p>
+<p><b>La hora de cierre puede cambiar.</b> La mayoría de las subastas siguen abiertas hasta que pasan varios minutos sin ofertas nuevas.</p>
+<p><b>No ofertes si no vas a pagar.</b> Si ganas y no pagas o no recoges el artículo, GSA puede cobrarte: normalmente $325, o el 5% si pasa de $100,000.</p>
+<p><b>¿Vas a comprar un vehículo?</b> Recibes un certificado para tramitar el título en el DMV, no el título. Algunos se venden como salvage o solo para piezas, así que revisa la página. El gobierno federal no cobra impuesto de venta, pero tu estado puede cobrarlo.</p>
+<p><b>Cuidado con las estafas.</b> Los correos reales de GSA vienen de una dirección @gsa.gov. Nosotros nunca recibimos ofertas, pagos ni depósitos.</p>
+</div>
+<div class="box"><h2 style="margin-top:0">¿Quiénes somos?</h2>
+<p>Uncle Sam's Garage Sale es un sitio independiente. No somos el gobierno, no somos dueños de los artículos y no podemos ofertar por ti.
+Para ayuda con tu cuenta o una compra, contacta a GSA Auctions al 1-866-333-7472, opción 3, o en gsaauctionshelp@gsa.gov.</p>
+<p><a href="/browse/"><b>Ver todos los artículos abiertos</b></a> (en inglés).</p></div>"""),
+}
+
+
+def write_how_pages(site_dir, cfg, now):
+    site = cfg.get("site_url", "").rstrip("/")
+    head = "".join(f'<link rel="alternate" hreflang="{l}" href="{e(site)}/{v[0]}">' for l, v in HOW.items())
+    for lang, (path, title, desc, body) in HOW.items():
+        (site_dir / path).mkdir(parents=True, exist_ok=True)
+        (site_dir / path / "index.html").write_text(page(cfg, title, desc, path, body, now, lang, head))
+    return [f"{site}/{v[0]}" for v in HOW.values()]
 
 
 def advertise_html(cfg, stats, now):
@@ -170,7 +240,7 @@ def build(site_dir, lots, now, cfg, followers=None):
     entries.sort(key=lambda x: (x["dull"], -x["points"], x.get("closes") or "9999", -x["bidders"]))
 
     site = cfg.get("site_url", "").rstrip("/")
-    urls = [f"{site}/", f"{site}/browse/", f"{site}/advertise/"]
+    urls = [f"{site}/", f"{site}/browse/", f"{site}/advertise/", *write_how_pages(site_dir, cfg, now)]
     for sub in ("c", "s"):                       # rebuilt from scratch each day
         shutil.rmtree(site_dir / sub, ignore_errors=True)
 

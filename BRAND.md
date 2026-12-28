@@ -14,7 +14,8 @@ resellers and bargain hunters. Many read Spanish.
 - Plain, short, a little dry. A knowledgeable friend at the auction, not a salesman.
 - Lead with the thing and the number: "2017 Ford F-150. $2,100 right now."
 - No hype ("INSANE deal"), no pressure ("last chance"), no political jokes.
-- Bids are always "current bid", "right now" or "at least". Never "price", "sold for" or "worth".
+- Bids are always "current bid", "right now" or "at least". Never "price", "sold for",
+  "went for" or "worth": lots can close without selling if a hidden reserve isn't met.
 - Never say or hint that we are the government, own the items or can hold them for anyone.
 
 ## Look
@@ -29,6 +30,7 @@ resellers and bargain hunters. Many read Spanish.
 - Saturday: a roundup of government trucks with low current bids.
 
 ## Replies
+- "How do I bid?" gets unclesamsgaragesale.com/how-it-works (Spanish: /como-funciona).
 - Friendly, factual, one or two sentences, in the language of the comment.
 - Say where the item is, what the bid was and when it closes, and that it sells on gsaauctions.gov.
 - Don't argue, don't give buying advice, and don't discuss an item's condition.

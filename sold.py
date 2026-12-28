@@ -2,7 +2,7 @@
 
 Every posted lot is tracked in state/tracked.json. Each morning its bid and bidder count are
 updated from the feed while it is still open. Once it has closed, one closed lot a day (the one
-with the highest last bid) gets a follow-up short: "Remember this? Bidding closed at $X or more."
+with the highest last bid) gets a follow-up short: "Remember this? Bidding reached at least $X."
 We only ever see the bid as of the morning, so the post says "at least" that amount.
 """
 
@@ -92,7 +92,7 @@ def render_card(t, photo, kind):
         d.text((M, y), line, font=font("InterDisplay-Black.otf", 72), fill=WHITE)
         y += 84
     y += 60
-    d.text((M, y), "IT WENT FOR AT LEAST", font=font("Inter-SemiBold.otf", 36), fill=MUTED)
+    d.text((M, y), "BIDDING REACHED AT LEAST", font=font("Inter-SemiBold.otf", 36), fill=MUTED)
     y += 56
     bid = f"${t['bid']:,.0f}" if t["bid"] else "No bids"
     bf = fit_font(d, bid, "InterDisplay-Black.otf", 210, W - 2 * M)
@@ -117,10 +117,10 @@ def captions(t, cfg):
     name, bid = t["title"], (f"${t['bid']:,.0f}" if t["bid"] else "no bids")
     tags = " ".join(dict.fromkeys(cfg["hashtags"] + CATEGORY_TAGS.get(t["category"], [])))
     up = (f" It was ${t['start_bid']:,.0f} when we posted it." if t["start_bid"] and t["bid"] > t["start_bid"] else "")
-    body = (f"Remember this {name}? Bidding just closed. It went for at least {bid} with "
+    body = (f"Remember this {name}? Bidding just closed. It reached at least {bid} with "
             f"{t['bidders']} bidder{'s' if t['bidders'] != 1 else ''}.{up}\n\nWhat did you guess? 👇\n"
             f"Follow for a new government auction find every day. More open lots at the link in bio.\n\n"
-            f"The amount is the last bid we saw before the auction closed; the final price may be higher. "
+            f"The amount is the last bid we saw before the auction closed; the final bid may be higher, and a lot can close without selling if its reserve isn't met. "
             f"Uncle Sam's Garage Sale is not affiliated with GSA or the U.S. government.")
     short = clip(name, 48)
     return {
@@ -157,7 +157,7 @@ def make_followups(tracked, now, out_dir, cfg, limit=1):
         name = voice.spoken_name(t["title"])
         video = make_video(folder / "hook.jpg", folder / "vertical.png", folder / "short.mp4", speaker=cfg.get("voice"),
                            lines=(f"Bidding closed on this {name}.",
-                                  f"It went for at least {voice.money(t['bid'], over=False)}. Did you guess right?"))
+                                  f"It reached at least {voice.money(t['bid'], over=False)}. Did you guess right?"))
         (folder / "captions.json").write_text(json.dumps(captions(t, cfg), indent=2, ensure_ascii=False))
         t["followup"] = now.strftime("%Y-%m-%d")
         manifest.append({"lot": f"{lid}-closed", "score": 0, "kind": "closed",

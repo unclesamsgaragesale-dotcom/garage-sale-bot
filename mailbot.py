@@ -59,7 +59,7 @@ REPLIES = {
     "bidding": (
         "Hi{name},\n\nThanks for writing. Every lot we feature is sold by the U.S. government on "
         "gsaauctions.gov. Tap any lot on https://unclesamsgaragesale.com to open its official listing; "
-        "you'll need a free gsaauctions.gov account to bid. Pickup, payment and inspection details are on "
+        "you'll need a gsaauctions.gov account to bid, and https://unclesamsgaragesale.com/how-it-works/ walks through it. Pickup, payment and inspection details are on "
         "each listing, along with the government contact for that lot.\n\n"
         "We're an independent site and aren't affiliated with GSA, so we can't answer questions about a "
         "specific lot's condition, but the listing contact can.\n\n" + SIGNATURE),
@@ -126,7 +126,7 @@ def classify_claude(subject, body, sender_name):
             "want to promote (with a link), their dates and their budget. NEVER quote a price, agree to a "
             "deal, promise results or share audience numbers.\n"
             "- bidding: a question about how to bid, whether it is real, pickup or shipping. Explain that each "
-            "lot is sold on gsaauctions.gov, they need a free account there, and lot details and the government "
+            "lot is sold on gsaauctions.gov, they need an account there, and lot details and the government "
             "contact are on each listing. Never answer questions about a specific lot's condition.\n"
             "- other: anything else, including complaints, legal or press questions, personal messages, spam, "
             "or anything you are unsure about. Leave reply empty.\n"
