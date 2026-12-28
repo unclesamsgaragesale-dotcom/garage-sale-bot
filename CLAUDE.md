@@ -43,7 +43,10 @@ changing captions, videos, the site or the email.
   root ALIAS and `www` CNAME point to unclesamsgaragesale-dotcom.github.io). Keep `docs/CNAME`, and keep `docs/google25067afd9de7e8cb.html` (Google Search Console
   ownership check for the project Google account; deleting it un-verifies the site). `docs/robots.txt`
   and `docs/sitemap.xml` are static. The page lists recent picks that are still
-  open, each with a button to its gsaauctions.gov listing. Every run refreshes their bids and closing times from the
+  open, each with a button to its gsaauctions.gov listing. Keep `homepage.css` and `homepage.js` beside `generator.py`.
+  The homepage renderer embeds both files. Search, state and category filters and sorting cover homepage lots only.
+  The full directory remains at `browse/`. Bookmarks store lot IDs locally in the visitor's browser.
+  More photos are cached at 480x320 with smaller images retained on a failed refresh. Every run refreshes their bids and closing times from the
   feed (`refresh_entry()`); `seen` is when we read them and `docs/snapshot.json` when that feed was read. Only a lot the latest feed listed,
   read today (`is_fresh()`), counts as open, says "current bid" or enters the email. Others show "last bid we saw" and "Availability unconfirmed".
   Never rebuild a page with figures newer or older than its label. The log prints `BID CONFLICT` if a page disagrees with the feed. Lots drop off once they close, or 14

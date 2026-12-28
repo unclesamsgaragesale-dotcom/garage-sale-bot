@@ -15,622 +15,816 @@
 <link rel="canonical" href="https://unclesamsgaragesale.com/">
 <meta property="og:url" content="https://unclesamsgaragesale.com/">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  @font-face { font-family:"Display"; src:url(assets/display-black.woff) format("woff"); font-weight:900; font-display:swap; }
-  @font-face { font-family:"InterB"; src:url(assets/inter-bold.woff) format("woff"); font-weight:700; font-display:swap; }
-  :root { --navy:#0b1f3a; --navy2:#0f2a4d; --panel:#132f55; --line:#1d3d68; --cream:#f7f0de; --gold:#ffc43d;
-           --red:#e03b3c; --muted:#9fb3cf; --radius:18px; }
-  * { box-sizing:border-box; }
-  html { scroll-behavior:smooth; }
-  body { margin:0; color:var(--cream); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-          background:radial-gradient(1200px 500px at 50% -120px, #1b3d6c 0%, var(--navy) 60%) no-repeat, var(--navy);
-          -webkit-font-smoothing:antialiased; }
-  a { color:inherit; }
-  .hero { max-width:1040px; margin:0 auto; }
-  .hero img { display:block; width:100%; height:auto; }
-  @media (min-width:1060px) { .hero { margin-top:18px; } .hero img { border-radius:20px; box-shadow:0 18px 40px rgba(0,0,0,.45); } }
-  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
-  .wrap { max-width:1040px; margin:0 auto; padding:0 18px; }
-  .tagline { margin:18px 0 0; color:var(--cream); font:700 clamp(17px,4.4vw,22px)/1.3 "InterB",-apple-system,sans-serif; text-align:center; }
-  .meta { display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:center; margin:10px 0 30px; font-size:13px; color:var(--muted); }
-  .live { display:inline-flex; align-items:center; gap:7px; }
-  .live::before { content:""; width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 4px rgba(61,220,132,.18); }
-  .jump { color:var(--gold); text-decoration:none; font-weight:700; }
-  .sechead { margin:0 0 14px; }
-  .sechead h2 { margin:0; font:900 24px/1.1 "Display",-apple-system,sans-serif; color:#fff; }
-  .sechead p { margin:4px 0 0; color:var(--muted); font-size:14px; }
-  .grid { display:grid; grid-template-columns:minmax(0,1fr); gap:20px; }
-  @media (min-width:760px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (min-width:1020px) { .grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
-  .card { background:linear-gradient(180deg,var(--panel),var(--navy2)); border:1px solid var(--line); border-radius:var(--radius);
-           overflow:hidden; display:flex; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,.25); }
-  .photo { position:relative; display:block; aspect-ratio:3/2; background:var(--line); overflow:hidden; }
-  .photo img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }
-  .card:hover .photo img { transform:scale(1.04); }
-  .photo::after { content:""; position:absolute; inset:auto 0 0 0; height:40%; background:linear-gradient(transparent, rgba(11,31,58,.55)); }
-  .tags { position:absolute; top:12px; left:12px; display:flex; gap:6px; z-index:1; }
-  .tag { font:700 11px/1 "InterB",-apple-system,sans-serif; letter-spacing:.07em; text-transform:uppercase;
-          padding:7px 10px; border-radius:99px; }
-  .cat { background:var(--gold); color:var(--navy); }
-  .new { background:var(--red); color:#fff; }
-  .tags { flex-wrap:wrap; right:12px; }
-  .left { display:block; font-size:13px; font-weight:600; color:var(--muted); }
-  .left.hot { color:#ff8f8f; }
-  .src { margin:8px 0 0; text-align:center; font-size:12px; color:var(--muted); }
-  .body { padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
-  h3 { margin:0 0 10px; font:700 19px/1.25 "InterB",-apple-system,sans-serif; color:#fff; }
-  .bidline { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
-  .bid { font:900 34px/1 "Display",-apple-system,sans-serif; color:var(--gold); font-variant-numeric:tabular-nums; }
-  .bidnote { font-size:13px; color:var(--muted); }
-  dl { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px; padding-top:12px; border-top:1px solid var(--line); }
-  dt { font-size:11px; color:var(--muted); letter-spacing:.07em; text-transform:uppercase; }
-  dd { margin:2px 0 0; font-weight:600; }
-  .btn { margin-top:auto; display:flex; justify-content:center; gap:8px; background:var(--gold); color:var(--navy);
-          font:700 16px/1 "InterB",-apple-system,sans-serif; text-decoration:none; padding:15px; border-radius:12px;
-          box-shadow:0 4px 0 #c9922a; transition:transform .1s, box-shadow .1s; white-space:nowrap; }
-  .btn:active { transform:translateY(3px); box-shadow:0 1px 0 #c9922a; }
-  .empty { color:var(--muted); text-align:center; padding:40px 0; }
-  .more { margin-top:44px; }
-  .signup { margin-top:40px; padding:22px 20px; border-radius:var(--radius); border:1px solid var(--gold);
-             background:linear-gradient(135deg, rgba(255,196,61,.14), rgba(224,59,60,.10)); display:grid; gap:12px; }
-  @media (min-width:760px) { .signup { grid-template-columns:1fr 1fr; align-items:center; } }
-  .signup h2 { margin:0; font:900 24px/1.1 "Display",-apple-system,sans-serif; color:#fff; }
-  .signup p { margin:6px 0 0; color:var(--muted); font-size:14px; }
-  .signup-form { min-height:48px; }
-  /* Beehiiv hides its form for someone who already signed up; say so instead of an empty box */
-  .signup-form:has(script[data-bhv-suppressed])::after { content:"You're on the list. Thanks for signing up!";
-    display:block; padding:14px 0; color:var(--gold); font-weight:700; }
-  .chips { display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; margin-bottom:6px; scrollbar-width:none; }
-  .chips::-webkit-scrollbar { display:none; }
-  .chip { flex:none; border:1px solid var(--line); background:var(--navy2); color:var(--cream); font:600 13px/1 -apple-system,sans-serif;
-           padding:10px 15px; border-radius:99px; cursor:pointer; }
-  .chip.on { background:var(--gold); border-color:var(--gold); color:var(--navy); }
-  .rows { display:grid; gap:8px; }
-  @media (min-width:760px) { .rows { grid-template-columns:1fr 1fr; } }
-  .row { display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--navy2);
-          border:1px solid var(--line); border-radius:14px; padding:10px 14px 10px 10px; text-decoration:none; transition:border-color .15s, background .15s; }
-  .row:hover { border-color:var(--gold); background:var(--panel); }
-  .row[hidden] { display:none; }
-  .rmain { display:grid; gap:2px; min-width:0; flex:1; }
-  .thumb { flex:none; width:96px; height:72px; border-radius:10px; object-fit:cover; background:var(--line); }
-  .thumb.none { display:grid; place-items:center; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }
-  .rcat { font:700 10px/1.2 "InterB",-apple-system,sans-serif; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; }
-  .rtitle { font-weight:700; color:#fff; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
-  .rmeta { font-size:13px; color:var(--muted); }
-  .rmeta.hot { color:#ff8f8f; }
-  .rbid { flex:none; text-align:right; font:900 17px/1 "Display",-apple-system,sans-serif; color:var(--gold); font-variant-numeric:tabular-nums; }
-  .rgo { display:block; margin-top:6px; font-size:18px; }
-  footer { margin-top:56px; padding:28px 0 48px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
-  .social { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }
-  .social a { text-decoration:none; color:var(--cream); border:1px solid var(--line); padding:9px 14px; border-radius:99px; font-weight:600; }
-  .social a:hover { border-color:var(--gold); }
-  footer p { max-width:680px; margin:0 0 8px; }
+<style>@font-face{font-family:Display;src:url(assets/display-black.woff) format("woff");font-weight:900;font-display:swap}
+@font-face{font-family:InterB;src:url(assets/inter-bold.woff) format("woff");font-weight:700;font-display:swap}
+:root{--ink:#0b1f3a;--gold:#ffc43d;--paper:#f7f0de;--line:#d9d5c9;--muted:#475970;--red:#d63031}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8f6ef;color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{max-width:1180px;width:93%;margin:auto}
+button,input,select{font:inherit;color:inherit;min-width:0}
+button,select{cursor:pointer}
+button{background:none;border:0;padding:0}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid #4285ea;outline-offset:3px}
+svg{height:20px;width:20px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.icons{position:absolute;width:0;height:0}
+header{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--gold)}
+.mast{display:grid;grid-template-columns:40% 1fr;align-items:center;gap:5%;padding:14px 0}
+h1,h2,h3,p{margin:0}
+h1 img{display:block;width:100%;height:auto;border-radius:9px}
+.tools{display:grid;gap:17px;min-width:0}
+nav,.filters,.title,.bidline,.place,.search,.save,#saved,.btn,.social,.signup{display:flex;align-items:center}
+nav{justify-content:space-between;gap:8px;font:700 15px InterB,sans-serif}
+nav a,.btn,.title a,.directory,.social a{text-decoration:none}
+nav a{padding:12px 0}
+nav a:hover,.title a:hover,.directory:hover,.social a:hover{text-decoration:underline}
+#saved{gap:6px;color:var(--gold);min-height:43px}
+#saved[aria-pressed=true] svg,.save[aria-pressed=true] svg{fill:currentColor}
+#number{font-size:12px;background:var(--gold);color:var(--ink);padding:3px 6px;border-radius:6px}
+.search{background:white;color:var(--ink);padding:0 16px;gap:10px;border-radius:9px}
+input{background:transparent;border:0;height:52px;width:100%;outline:none!important}
+.search:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+input::placeholder{color:var(--muted)}
+.filters{gap:10px;padding:21px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+select{height:43px;padding:0 12px;border:1px solid #c6c9cd;border-radius:8px;background:white;font:700 14px InterB,sans-serif}
+#reset{font-weight:700;text-decoration:underline;min-height:42px}
+.meta{margin-left:auto;font-size:14px;color:var(--muted)}
+.meta span{font-weight:700;color:var(--ink)}
+section{scroll-margin:14px}
+.title{justify-content:space-between;margin:25px 0 17px;gap:8px}
+h2,.bid{font:900 34px/1.08 Display,sans-serif;letter-spacing:-.025em}
+h2:before{content:"";display:inline-block;width:6px;height:.8em;background:var(--red);margin-right:12px;border-radius:2px}
+.title a,.directory{font:700 15px InterB,sans-serif;flex:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+#featured .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{background:white;border:1px solid var(--line);border-radius:14px;position:relative;display:flex;flex-direction:column;overflow-wrap:anywhere}
+.card:hover{border-color:#8193aa}
+.photo{display:grid;place-items:center;aspect-ratio:1.65;background:#e5e7e7;overflow:hidden;border-radius:13px 13px 0 0}
+.photo img{width:100%;height:100%;min-height:0;object-fit:cover}
+.save{position:absolute;right:10px;top:10px;width:44px;height:44px;background:white;justify-content:center;border-radius:50%;border:1px solid var(--line)}
+.save[aria-pressed=true],.save:hover{background:var(--gold);border-color:var(--gold)}
+.body{display:flex;flex-direction:column;align-items:flex-start;padding:16px;flex:1}
+.category{font:700 11px InterB,sans-serif;color:#425970;letter-spacing:.11em}
+h3{font:700 18px/1.22 InterB,sans-serif;margin:6px 0}
+#featured h3{font-size:21px}
+.place,.bidnote,.timing{color:var(--muted);font-size:14px}
+.place{gap:4px;margin-bottom:14px}
+.place svg{width:16px;height:16px}
+.bidline{margin-top:auto;flex-wrap:wrap;gap:4px 9px;align-items:baseline;border-top:1px solid #e8e7e2;padding-top:12px;width:100%}
+.bid{font-size:27px}
+#featured .bid{font-size:32px}
+.bidnote{font-size:13px}
+.timing{margin:6px 0 13px;font-weight:600}
+.hot{color:#a22925}
+.btn{width:100%;justify-content:center;gap:10px;border:1px solid var(--line);padding:11px 0;border-radius:8px;font:700 15px InterB,sans-serif;min-height:44px}
+#featured .btn,.btn:hover{background:var(--gold);border-color:var(--gold)}
+#featured .btn:hover{background:#ffda75}
+.signup{background:var(--ink);color:var(--paper);border-radius:14px;justify-content:space-between;margin:32px 0;padding:24px 28px;gap:20px}
+.signup h2{color:var(--gold);font-size:27px}
+.signup h2:before{display:none}
+.signup p{margin-top:7px;font-size:15px}
+.signup-form{min-height:48px;width:45%;min-width:0}
+.signup-form iframe{max-width:100%}
+.signup-form:has(script[data-bhv-suppressed])::after{content:"You're on the list. Thanks for signing up!"}
+.directory{display:block;text-align:center;margin:34px auto;padding:16px 0;text-decoration:underline}
+#notice:not(:empty),#empty{margin-top:18px}
+footer{border-top:1px solid var(--line);padding:28px 0 42px;font-size:14px;color:var(--muted)}
+footer p{max-width:800px;margin-top:12px}
+.social{gap:20px;font-weight:700;color:var(--ink)}
+@media(max-width:990px){
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ .mast{gap:3%}
+ .tools{gap:6px}
+ nav{font-size:13px}
+ .meta{width:100%}
+ #featured h3{font-size:18px}
+}
+@media(max-width:760px){
+ .mast{display:block;padding:0 0 12px}
+ h1{width:min(100%,370px);margin:auto}
+ h1 img{border-radius:0}
+ .tools{gap:1px}
+ nav{font-size:clamp(12px,3.3vw,15px);gap:4px}
+ #saved{gap:3px}
+ #saved svg{height:15px;width:15px}
+ .search{padding:0 10px;gap:6px}
+ input{height:44px}
+ .filters{padding:12px 0;gap:6px}
+ select{flex:1;padding:0 4px;font-size:13px}
+ #category{flex:1.2}
+ #reset{flex-basis:100%;text-align:left;min-height:36px;font-size:14px}
+ .meta{font-size:12px;margin-top:4px}
+ .title{margin:18px 0 12px}
+ h2{font-size:25px}
+ h2:before{margin-right:7px;width:4px}
+ .title a{font-size:13px}
+ .grid,#featured .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ #featured .card:first-child:nth-last-child(odd){grid-column:1/-1;display:grid;grid-template-columns:44% 1fr}
+ #featured .card:first-child:nth-last-child(odd) .photo{aspect-ratio:auto;position:relative;border-radius:13px 0 0 13px}
+ #featured .card:first-child:nth-last-child(odd) img{position:absolute;inset:0}
+ .save{top:6px;right:auto;left:6px;width:40px;height:40px}
+ .body{padding:11px}
+ .category{font-size:10px;letter-spacing:.065em}
+ h3,#featured h3{font-size:16px}
+ .bid,#featured .bid{font-size:24px}
+ .place,.timing,.bidnote{font-size:12px}
+ .place{margin-bottom:9px}
+ .bidline{padding-top:8px;gap:3px 6px}
+ .timing{margin:5px 0 10px}
+ .photo{aspect-ratio:1.29}
+ .btn{font-size:14px;gap:4px}
+ .signup{display:block;margin:20px 0;padding:18px}
+ .signup-form{margin-top:14px;width:100%}
+ .signup h2{font-size:22px}
+}
+@media(max-width:365px){
+ nav{flex-wrap:wrap}
+ #saved svg{display:none}
+ .grid,#featured .grid{grid-template-columns:1fr}
+ #featured .card:first-child:nth-last-child(odd){display:flex}
+ #featured .card:first-child:nth-last-child(odd) .photo{aspect-ratio:1.65;border-radius:13px 13px 0 0}
+ select{font-size:12px}
+}
 </style>
 </head>
 <body>
-<header class="hero">
-  <picture>
-    <source type="image/webp" srcset="assets/banner-1000.webp 1000w, assets/banner-2000.webp 2000w" sizes="(min-width:1060px) 1040px, 100vw">
-    <img src="assets/banner-1000.jpg" srcset="assets/banner-1000.jpg 1000w, assets/banner-2000.jpg 2000w"
-         sizes="(min-width:1060px) 1040px, 100vw" width="2000" height="667"
-         alt="Uncle Sam's Garage Sale: government auctions">
-  </picture>
+<svg class="icons" aria-hidden="true"><defs>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs></svg>
+<header>
+ <div class="mast wrap">
+  <h1><picture>
+    <source type="image/webp" srcset="assets/banner-1000.webp 1000w, assets/banner-2000.webp 2000w" sizes="(max-width:760px) 100vw, 460px">
+    <img src="assets/banner-1000.jpg" width="2000" height="667" alt="Uncle Sam&#x27;s Garage Sale — government auctions">
+  </picture></h1>
+  <div class="tools">
+    <nav aria-label="Main"><a href="browse/">Browse all</a><a href="how-it-works/">How to bid</a><a class="email" href="#signup">Weekly picks</a>
+      <button id="saved" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg>Saved <span id="number">0</span></button>
+    </nav>
+    <label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="query" type="search" placeholder="Search by item, city or lot" aria-label="Search picks by item, city or lot number">
+    </label>
+  </div>
+ </div>
 </header>
-<div class="wrap">
-  <h1 class="sr">Uncle Sam&#x27;s Garage Sale</h1>
-  <p class="tagline">Government auction finds worth a look, picked every morning.</p>
-  <div class="meta"><span class="live">Updated Mon, Dec 28</span><span>48 open lots</span><a class="jump" href="#more">See more lots &darr;</a></div>
-  <section>
-    <div class="sechead"><h2>Today's picks</h2><p>Tap a lot to see photos and bid on the official GSA site. <a class="jump" href="how-it-works/">New to this?</a></p></div>
+<main class="wrap">
+  <div class="filters" hidden>
+    <select id="category" aria-label="Category"><option value="">All categories</option><option value="AIRCRAFT">Aircraft</option><option value="BOAT">Boat</option><option value="ELECTRONICS">Electronics</option><option value="FURNITURE">Furniture</option><option value="HEAVY EQUIPMENT">Heavy Equipment</option><option value="POWERSPORTS">Powersports</option><option value="SURPLUS">Surplus</option><option value="VEHICLE">Vehicle</option></select>
+    <select id="state" aria-label="Pickup state"><option value="">All states</option><option value="CA">California</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="IL">Illinois</option><option value="KS">Kansas</option><option value="LA">Louisiana</option><option value="MT">Montana</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="PR">Puerto Rico</option><option value="TX">Texas</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option></select>
+    <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="end">Closing soon</option><option value="low">Bid low to high</option><option value="high">Bid high to low</option></select>
+    <button id="reset" hidden>Clear filters</button>
+    <div class="meta"><span>48 open lots</span> · Bids as of Mon, Dec 28, 2:14 PM ET</div>
+  </div>
+  <noscript>48 open lots · Bids as of Mon, Dec 28, 2:14 PM ET</noscript>
+  <div id="notice" role="status"></div>
+  <section id="featured">
+    <div class="title"><h2>Today’s picks</h2><a href="#more">More lots ↓</a></div>
     <div class="grid">
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-109-002.jpg" alt="SALVAGE Snowmobiles" loading="lazy">
-        <span class="tags"><span class="tag cat">POWERSPORTS</span><span class="tag new">New today</span></span>
-      </a>
+    <article class="card" data-id="4-1-QSC-I-27-109-002" data-search="SALVAGE Snowmobiles Cle Elum, WA Washington POWERSPORTS  4-1-QSC-I-27-109-002" data-cat="POWERSPORTS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank" aria-label="View SALVAGE Snowmobiles at GSA Auctions"><img src="img/4-1-QSC-I-27-109-002.jpg" alt="SALVAGE Snowmobiles" loading="eager"></a>
+      <button type="button" class="save" aria-label="Save SALVAGE Snowmobiles" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
+        <div class="category">POWERSPORTS</div>
         <h3>SALVAGE Snowmobiles</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Cle Elum, WA</div>
         <div class="bidline"><span class="bid">$100</span><span class="bidnote">current bid · 1 bidder</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>Cle Elum, WA</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386230" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
     </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-109-001.jpg" alt="1970 Tractor" loading="lazy">
-        <span class="tags"><span class="tag cat">HEAVY EQUIPMENT</span><span class="tag new">New today</span></span>
-      </a>
+    <article class="card" data-id="4-1-QSC-I-27-109-001" data-search="1970 Tractor Cle Elum, WA Washington HEAVY EQUIPMENT  4-1-QSC-I-27-109-001" data-cat="HEAVY EQUIPMENT" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="441.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank" aria-label="View 1970 Tractor at GSA Auctions"><img src="img/4-1-QSC-I-27-109-001.jpg" alt="1970 Tractor" loading="eager"></a>
+      <button type="button" class="save" aria-label="Save 1970 Tractor" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
+        <div class="category">HEAVY EQUIPMENT</div>
         <h3>1970 Tractor</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Cle Elum, WA</div>
         <div class="bidline"><span class="bid">$441</span><span class="bidnote">current bid · 3 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>Cle Elum, WA</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
     </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386087" rel="noopener" target="_blank">
-        <img src="img/2-1-QSC-I-27-084-001.jpg" alt="2012 White Heavy Duty Tandem Axle End dump Semi-Trailer" loading="lazy">
-        <span class="tags"><span class="tag cat">VEHICLE</span><span class="tag new">New today</span></span>
-      </a>
+    <article class="card" data-id="2-1-QSC-I-27-084-001" data-search="2012 White Heavy Duty Tandem Axle End dump Semi-Trailer Roswell, NM New Mexico VEHICLE  2-1-QSC-I-27-084-001" data-cat="VEHICLE" data-state="NM"
+             data-end="2026-12-29T00:00:00" data-bid="18052.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386087" rel="noopener" target="_blank" aria-label="View 2012 White Heavy Duty Tandem Axle End dump Semi-Trailer at GSA Auctions"><img src="img/2-1-QSC-I-27-084-001.jpg" alt="2012 White Heavy Duty Tandem Axle End dump Semi-Trailer" loading="eager"></a>
+      <button type="button" class="save" aria-label="Save 2012 White Heavy Duty Tandem Axle End dump Semi-Trailer" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
+        <div class="category">VEHICLE</div>
         <h3>2012 White Heavy Duty Tandem Axle End dump Semi-Trailer</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Roswell, NM</div>
         <div class="bidline"><span class="bid">$18,052</span><span class="bidnote">current bid · 3 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>Roswell, NM</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386087" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386087" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
-    </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386199" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-123-001.jpg" alt="C-146A (Dornier 328-100) Aircraft" loading="lazy">
-        <span class="tags"><span class="tag cat">AIRCRAFT</span></span>
-      </a>
-      <div class="body">
-        <h3>C-146A (Dornier 328-100) Aircraft</h3>
-        <div class="bidline"><span class="bid">$500,100</span><span class="bidnote">current bid · 2 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>Crestview, FL</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386199" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
-      </div>
-    </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386273" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-122-003.jpg" alt="7 Meter Rigid Inflatable boat, Hull no: 7MRX0237" loading="lazy">
-        <span class="tags"><span class="tag cat">BOAT</span></span>
-      </a>
-      <div class="body">
-        <h3>7 Meter Rigid Inflatable boat, Hull no: 7MRX0237</h3>
-        <div class="bidline"><span class="bid">$5,800</span><span class="bidnote">current bid · 2 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>San Diego, CA</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386273" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
-      </div>
-    </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386272" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-122-002.jpg" alt="7 Meter Rigid Inflatable boat, Hull no: 7MRX0228" loading="lazy">
-        <span class="tags"><span class="tag cat">BOAT</span></span>
-      </a>
-      <div class="body">
-        <h3>7 Meter Rigid Inflatable boat, Hull no: 7MRX0228</h3>
-        <div class="bidline"><span class="bid">$9,600</span><span class="bidnote">current bid · 2 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>San Diego, CA</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386272" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
-      </div>
-    </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386271" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-122-001.jpg" alt="7 Meter Rigid Inflatable boat, Hull no: 7MRX0113" loading="lazy">
-        <span class="tags"><span class="tag cat">BOAT</span></span>
-      </a>
-      <div class="body">
-        <h3>7 Meter Rigid Inflatable boat, Hull no: 7MRX0113</h3>
-        <div class="bidline"><span class="bid">$7,000</span><span class="bidnote">current bid · 2 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>San Diego, CA</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386271" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
-      </div>
-    </article>
-    <article class="card">
-      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386274" rel="noopener" target="_blank">
-        <img src="img/4-1-QSC-I-27-122-004.jpg" alt="24 Foot Rigid Inflatable boat, Hull no: 24RX9629" loading="lazy">
-        <span class="tags"><span class="tag cat">BOAT</span></span>
-      </a>
-      <div class="body">
-        <h3>24 Foot Rigid Inflatable boat, Hull no: 24RX9629</h3>
-        <div class="bidline"><span class="bid">$5,500</span><span class="bidnote">current bid · 3 bidders</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>Tue, Dec 29<span class="left hot">Ends tomorrow</span></dd></div>
-          <div><dt>Location</dt><dd>San Diego, CA</dd></div>
-        </dl>
-        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386274" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
-      </div>
-    </article>
-    </div>
+    </article></div>
   </section>
+
   <section class="signup" id="signup">
     <div class="signup-text">
-      <h2>Get the best lots by email</h2>
-      <p>The best government auction finds, free in your inbox. Unsubscribe anytime.</p>
+      <h2>Get the weekly picks</h2>
+      <p>A free roundup of government auction finds. Unsubscribe anytime.</p>
     </div>
     <div class="signup-form">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="49badfae-d77e-4483-82f0-ca22146a6e70"></script>
     </div>
   </section>
-  <section class="more" id="more">
-    <div class="sechead">
-      <h2>More lots closing soon</h2>
-      <p>Not today's pick? 40 more open lots, soonest first.</p>
-    </div>
-    <div class="chips" role="toolbar" aria-label="Filter by category"><button class="chip on" data-cat="">All</button><button class="chip" data-cat="BOAT">Boat</button><button class="chip" data-cat="ELECTRONICS">Electronics</button><button class="chip" data-cat="FURNITURE">Furniture</button><button class="chip" data-cat="SURPLUS">Surplus</button><button class="chip" data-cat="VEHICLE">Vehicle</button></div>
-    <div class="rows">
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386699" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-001.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Patient Scale</span>
-          <span class="rmeta hot">Ends tomorrow · White Riv Jct, VT</span>
-        </span>
-        <span class="rbid">$25<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/386700" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-002.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Portable Wheelchair Scale</span>
-          <span class="rmeta hot">Ends tomorrow · White Riv Jct, VT</span>
-        </span>
-        <span class="rbid">$110<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386721" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-003.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Suzuki Digital Piano</span>
-          <span class="rmeta hot">Ends tomorrow · Wilmington, DE</span>
-        </span>
-        <span class="rbid">$25<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386701" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-004.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Office Equipment</span>
-          <span class="rmeta hot">Ends tomorrow · Lyons, NJ</span>
-        </span>
-        <span class="rbid">$25<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386702" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-005.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Printers</span>
-          <span class="rmeta hot">Ends tomorrow · Lyons, NJ</span>
-        </span>
-        <span class="rbid">$115<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/386703" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-008.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Procedure Chairs</span>
-          <span class="rmeta hot">Ends tomorrow · Slippery Rock, PA</span>
-        </span>
-        <span class="rbid">$1,010<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386704" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-009.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Dell Laptops</span>
-          <span class="rmeta hot">Ends tomorrow · Erie, PA</span>
-        </span>
-        <span class="rbid">$35<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/386706" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-012.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Lift Table</span>
-          <span class="rmeta hot">Ends tomorrow · Hampton, VA</span>
-        </span>
-        <span class="rbid">$105<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/386708" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-014.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Surgical Table</span>
-          <span class="rmeta hot">Ends tomorrow · Salem, VA</span>
-        </span>
-        <span class="rbid">$5,565<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/386709" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-015.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Exam Tables</span>
-          <span class="rmeta hot">Ends tomorrow · Danville, IL</span>
-        </span>
-        <span class="rbid">$664<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/386710" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-016.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Podiatry Procedure Chair</span>
-          <span class="rmeta hot">Ends tomorrow · Danville, IL</span>
-        </span>
-        <span class="rbid">$98<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386723" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-027.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Monitors</span>
-          <span class="rmeta hot">Ends tomorrow · Carolina, PR</span>
-        </span>
-        <span class="rbid">$47<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386720" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-028.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Compartment Sink</span>
-          <span class="rmeta hot">Ends tomorrow · Carolina, PR</span>
-        </span>
-        <span class="rbid">$110<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386756" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-098-029.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Watcher Nova Tele-Sitting Solutions &amp; Axis Series Network Cameras</span>
-          <span class="rmeta hot">Ends tomorrow · Danville, IL</span>
-        </span>
-        <span class="rbid">No bids<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386755" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/1-1-QSC-I-27-105-001.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Smith Co Sweeper</span>
-          <span class="rmeta hot">Ends tomorrow · Slidell, LA</span>
-        </span>
-        <span class="rbid">$150<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="FURNITURE" href="https://www.gsaauctions.gov/auctions/preview/385623" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-118-001.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">FURNITURE</span>
-          <span class="rtitle">Securall hazardous liquid storage cabinet</span>
-          <span class="rmeta hot">Ends tomorrow · Manhattan, KS</span>
-        </span>
-        <span class="rbid">$61<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386231" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-003.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Walk Behind Blower</span>
-          <span class="rmeta hot">Ends tomorrow · White City, OR</span>
-        </span>
-        <span class="rbid">$60<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386232" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-004.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">HP Printers</span>
-          <span class="rmeta hot">Ends tomorrow · White City, OR</span>
-        </span>
-        <span class="rbid">$2,000<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386233" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-005.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">HP Printers</span>
-          <span class="rmeta hot">Ends tomorrow · White City, OR</span>
-        </span>
-        <span class="rbid">$1,210<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386234" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-006.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">HP Printers</span>
-          <span class="rmeta hot">Ends tomorrow · White City, OR</span>
-        </span>
-        <span class="rbid">$2,000<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386239" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-011.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Dell Precision 7540 Laptops</span>
-          <span class="rmeta hot">Ends tomorrow · Vancouver, WA</span>
-        </span>
-        <span class="rbid">$5,136<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386253" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-029.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Service Cart</span>
-          <span class="rmeta hot">Ends tomorrow · Seattle, WA</span>
-        </span>
-        <span class="rbid">$21<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386254" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-030.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Retinal Camera &amp; Computer</span>
-          <span class="rmeta hot">Ends tomorrow · Roseburg, OR</span>
-        </span>
-        <span class="rbid">$100<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386257" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-033.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Matthews Equipment Flags and scrims For Video Production</span>
-          <span class="rmeta hot">Ends tomorrow · Federal Way, WA</span>
-        </span>
-        <span class="rbid">$20<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386258" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-034.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">Truck Canopy</span>
-          <span class="rmeta hot">Ends tomorrow · Spokane Valley, WA</span>
-        </span>
-        <span class="rbid">No bids<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386261" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-109-037.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2015 Chevrolet Silverado</span>
-          <span class="rmeta hot">Ends tomorrow · Olympia, WA</span>
-        </span>
-        <span class="rbid">No bids<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386385" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-110-010.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">Philips IntelliVue MX40 Wearable Patient Monitors</span>
-          <span class="rmeta">2 days left · Vancouver, WA</span>
-        </span>
-        <span class="rbid">$41,010<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386386" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-110-011.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Cisco Catalyst 3850 Network Switches</span>
-          <span class="rmeta">2 days left · Vancouver, WA</span>
-        </span>
-        <span class="rbid">$300<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="ELECTRONICS" href="https://www.gsaauctions.gov/auctions/preview/386395" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-110-020.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">ELECTRONICS</span>
-          <span class="rtitle">HP EliteBook Laptops</span>
-          <span class="rmeta">2 days left · Portland, OR</span>
-        </span>
-        <span class="rbid">$340<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386538" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-127-001.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Carrier Transicold Refrigerated Storage Container</span>
-          <span class="rmeta">3 days left · Tumwater, WA</span>
-        </span>
-        <span class="rbid">$1,510<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386539" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-127-002.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Penta 5710 Vertical Mix Feed Mixer</span>
-          <span class="rmeta">3 days left · Tumwater, WA</span>
-        </span>
-        <span class="rbid">$5,000<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="SURPLUS" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/4-1-QSC-I-27-127-003.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">SURPLUS</span>
-          <span class="rtitle">Oil Pollution Containment Boom System</span>
-          <span class="rmeta">3 days left · Tumwater, WA</span>
-        </span>
-        <span class="rbid">$510<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386771" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-003.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2016 Chevrolet Silverado K2500</span>
-          <span class="rmeta">8 days left · Robstown, TX</span>
-        </span>
-        <span class="rbid">$6,000<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386772" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-004.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2015 Ford F250 4X4</span>
-          <span class="rmeta">8 days left · Temple, TX</span>
-        </span>
-        <span class="rbid">$14,084<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386773" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-005.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2015 Ford F250 4X4</span>
-          <span class="rmeta">8 days left · Altus, OK</span>
-        </span>
-        <span class="rbid">$11,072<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386774" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-006.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2015 Ford F250 4X4</span>
-          <span class="rmeta">8 days left · Nacogdoches, TX</span>
-        </span>
-        <span class="rbid">$9,585<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386775" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-007.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2017 Ford F150 4X4</span>
-          <span class="rmeta">8 days left · Rosenberg, TX</span>
-        </span>
-        <span class="rbid">$5,985<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386776" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-008.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2017 Ford F150 4X4</span>
-          <span class="rmeta">8 days left · Stephenville, TX</span>
-        </span>
-        <span class="rbid">$15,540<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="BOAT" href="https://www.gsaauctions.gov/auctions/preview/386787" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-019.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">BOAT</span>
-          <span class="rtitle">2010 5-Meter Rigid Fiberglass Inflatable Boat with Aluminum Trailer</span>
-          <span class="rmeta">8 days left · Panama City, PS</span>
-        </span>
-        <span class="rbid">No bids<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="row" data-cat="VEHICLE" href="https://www.gsaauctions.gov/auctions/preview/386794" rel="noopener" target="_blank">
-        <img class="thumb" src="img/more/3-1-QSC-I-27-133-029.jpg" alt="" width="96" height="72" loading="lazy">
-        <span class="rmain">
-          <span class="rcat">VEHICLE</span>
-          <span class="rtitle">2005 Dodge RAM 2500 2 Door Pickup Truck</span>
-          <span class="rmeta">8 days left · Saint Ignatius, MT</span>
-        </span>
-        <span class="rbid">$3,025<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>
-    </div>
+  <section id="more">
+    <div class="title"><h2 id="heading" aria-live="polite">More auction finds</h2><a href="browse/">All auctions ↗</a></div>
+    <div class="grid">
+    <article class="card" data-id="1-1-QSC-I-27-098-001" data-search="Patient Scale White Riv Jct, VT Vermont SURPLUS  1-1-QSC-I-27-098-001" data-cat="SURPLUS" data-state="VT"
+             data-end="2026-12-29T00:00:00" data-bid="25.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386699" rel="noopener" target="_blank" aria-label="View Patient Scale at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-001.jpg" alt="Patient Scale" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Patient Scale" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Patient Scale</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>White Riv Jct, VT</div>
+        <div class="bidline"><span class="bid">$25</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386699" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-002" data-search="Portable Wheelchair Scale White Riv Jct, VT Vermont FURNITURE  1-1-QSC-I-27-098-002" data-cat="FURNITURE" data-state="VT"
+             data-end="2026-12-29T00:00:00" data-bid="110.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386700" rel="noopener" target="_blank" aria-label="View Portable Wheelchair Scale at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-002.jpg" alt="Portable Wheelchair Scale" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Portable Wheelchair Scale" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Portable Wheelchair Scale</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>White Riv Jct, VT</div>
+        <div class="bidline"><span class="bid">$110</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386700" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-003" data-search="Suzuki Digital Piano Wilmington, DE Delaware SURPLUS  1-1-QSC-I-27-098-003" data-cat="SURPLUS" data-state="DE"
+             data-end="2026-12-29T00:00:00" data-bid="25.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386721" rel="noopener" target="_blank" aria-label="View Suzuki Digital Piano at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-003.jpg" alt="Suzuki Digital Piano" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Suzuki Digital Piano" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Suzuki Digital Piano</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Wilmington, DE</div>
+        <div class="bidline"><span class="bid">$25</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386721" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-004" data-search="Office Equipment Lyons, NJ New Jersey SURPLUS  1-1-QSC-I-27-098-004" data-cat="SURPLUS" data-state="NJ"
+             data-end="2026-12-29T00:00:00" data-bid="25.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386701" rel="noopener" target="_blank" aria-label="View Office Equipment at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-004.jpg" alt="Office Equipment" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Office Equipment" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Office Equipment</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Lyons, NJ</div>
+        <div class="bidline"><span class="bid">$25</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386701" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-005" data-search="Printers Lyons, NJ New Jersey ELECTRONICS  1-1-QSC-I-27-098-005" data-cat="ELECTRONICS" data-state="NJ"
+             data-end="2026-12-29T00:00:00" data-bid="115.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386702" rel="noopener" target="_blank" aria-label="View Printers at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-005.jpg" alt="Printers" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Printers" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Printers</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Lyons, NJ</div>
+        <div class="bidline"><span class="bid">$115</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386702" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-008" data-search="Procedure Chairs Slippery Rock, PA Pennsylvania FURNITURE  1-1-QSC-I-27-098-008" data-cat="FURNITURE" data-state="PA"
+             data-end="2026-12-29T00:00:00" data-bid="2529.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386703" rel="noopener" target="_blank" aria-label="View Procedure Chairs at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-008.jpg" alt="Procedure Chairs" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Procedure Chairs" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Procedure Chairs</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Slippery Rock, PA</div>
+        <div class="bidline"><span class="bid">$2,529</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386703" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-009" data-search="Dell Laptops Erie, PA Pennsylvania ELECTRONICS  1-1-QSC-I-27-098-009" data-cat="ELECTRONICS" data-state="PA"
+             data-end="2026-12-29T00:00:00" data-bid="35.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386704" rel="noopener" target="_blank" aria-label="View Dell Laptops at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-009.jpg" alt="Dell Laptops" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Dell Laptops" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Dell Laptops</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Erie, PA</div>
+        <div class="bidline"><span class="bid">$35</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386704" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-012" data-search="Lift Table Hampton, VA Virginia FURNITURE  1-1-QSC-I-27-098-012" data-cat="FURNITURE" data-state="VA"
+             data-end="2026-12-29T00:00:00" data-bid="213.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386706" rel="noopener" target="_blank" aria-label="View Lift Table at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-012.jpg" alt="Lift Table" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Lift Table" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Lift Table</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Hampton, VA</div>
+        <div class="bidline"><span class="bid">$213</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386706" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-014" data-search="Surgical Table Salem, VA Virginia FURNITURE  1-1-QSC-I-27-098-014" data-cat="FURNITURE" data-state="VA"
+             data-end="2026-12-29T00:00:00" data-bid="5565.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386708" rel="noopener" target="_blank" aria-label="View Surgical Table at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-014.jpg" alt="Surgical Table" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Surgical Table" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Surgical Table</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Salem, VA</div>
+        <div class="bidline"><span class="bid">$5,565</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386708" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-015" data-search="Exam Tables Danville, IL Illinois FURNITURE  1-1-QSC-I-27-098-015" data-cat="FURNITURE" data-state="IL"
+             data-end="2026-12-29T00:00:00" data-bid="721.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386709" rel="noopener" target="_blank" aria-label="View Exam Tables at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-015.jpg" alt="Exam Tables" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Exam Tables" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Exam Tables</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Danville, IL</div>
+        <div class="bidline"><span class="bid">$721</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386709" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-016" data-search="Podiatry Procedure Chair Danville, IL Illinois FURNITURE  1-1-QSC-I-27-098-016" data-cat="FURNITURE" data-state="IL"
+             data-end="2026-12-29T00:00:00" data-bid="154.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386710" rel="noopener" target="_blank" aria-label="View Podiatry Procedure Chair at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-016.jpg" alt="Podiatry Procedure Chair" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Podiatry Procedure Chair" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Podiatry Procedure Chair</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Danville, IL</div>
+        <div class="bidline"><span class="bid">$154</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386710" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-027" data-search="Monitors Carolina, PR Puerto Rico ELECTRONICS  1-1-QSC-I-27-098-027" data-cat="ELECTRONICS" data-state="PR"
+             data-end="2026-12-29T00:00:00" data-bid="47.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386723" rel="noopener" target="_blank" aria-label="View Monitors at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-027.jpg" alt="Monitors" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Monitors" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Monitors</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Carolina, PR</div>
+        <div class="bidline"><span class="bid">$47</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386723" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-028" data-search="Compartment Sink Carolina, PR Puerto Rico SURPLUS  1-1-QSC-I-27-098-028" data-cat="SURPLUS" data-state="PR"
+             data-end="2026-12-29T00:00:00" data-bid="110.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386720" rel="noopener" target="_blank" aria-label="View Compartment Sink at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-028.jpg" alt="Compartment Sink" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Compartment Sink" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Compartment Sink</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Carolina, PR</div>
+        <div class="bidline"><span class="bid">$110</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386720" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-098-029" data-search="Watcher Nova Tele-Sitting Solutions &amp; Axis Series Network Cameras Danville, IL Illinois ELECTRONICS  1-1-QSC-I-27-098-029" data-cat="ELECTRONICS" data-state="IL"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386756" rel="noopener" target="_blank" aria-label="View Watcher Nova Tele-Sitting Solutions &amp; Axis Series Network Cameras at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-029.jpg" alt="Watcher Nova Tele-Sitting Solutions &amp; Axis Series Network Cameras" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Watcher Nova Tele-Sitting Solutions &amp; Axis Series Network Cameras" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Watcher Nova Tele-Sitting Solutions &amp; Axis Series Network Cameras</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Danville, IL</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386756" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="1-1-QSC-I-27-105-001" data-search="Smith Co Sweeper Slidell, LA Louisiana SURPLUS  1-1-QSC-I-27-105-001" data-cat="SURPLUS" data-state="LA"
+             data-end="2026-12-29T00:00:00" data-bid="150.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386755" rel="noopener" target="_blank" aria-label="View Smith Co Sweeper at GSA Auctions"><img src="img/more/1-1-QSC-I-27-105-001.jpg" alt="Smith Co Sweeper" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Smith Co Sweeper" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Smith Co Sweeper</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Slidell, LA</div>
+        <div class="bidline"><span class="bid">$150</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386755" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-118-001" data-search="Securall hazardous liquid storage cabinet Manhattan, KS Kansas FURNITURE  3-1-QSC-I-27-118-001" data-cat="FURNITURE" data-state="KS"
+             data-end="2026-12-29T00:00:00" data-bid="61.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/385623" rel="noopener" target="_blank" aria-label="View Securall hazardous liquid storage cabinet at GSA Auctions"><img src="img/more/3-1-QSC-I-27-118-001.jpg" alt="Securall hazardous liquid storage cabinet" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Securall hazardous liquid storage cabinet" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">FURNITURE</div>
+        <h3>Securall hazardous liquid storage cabinet</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Manhattan, KS</div>
+        <div class="bidline"><span class="bid">$61</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/385623" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-003" data-search="Walk Behind Blower White City, OR Oregon SURPLUS  4-1-QSC-I-27-109-003" data-cat="SURPLUS" data-state="OR"
+             data-end="2026-12-29T00:00:00" data-bid="60.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386231" rel="noopener" target="_blank" aria-label="View Walk Behind Blower at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-003.jpg" alt="Walk Behind Blower" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Walk Behind Blower" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Walk Behind Blower</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>White City, OR</div>
+        <div class="bidline"><span class="bid">$60</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386231" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-004" data-search="HP Printers White City, OR Oregon ELECTRONICS  4-1-QSC-I-27-109-004" data-cat="ELECTRONICS" data-state="OR"
+             data-end="2026-12-29T00:00:00" data-bid="2000.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386232" rel="noopener" target="_blank" aria-label="View HP Printers at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-004.jpg" alt="HP Printers" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save HP Printers" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>HP Printers</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>White City, OR</div>
+        <div class="bidline"><span class="bid">$2,000</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386232" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-005" data-search="HP Printers White City, OR Oregon ELECTRONICS  4-1-QSC-I-27-109-005" data-cat="ELECTRONICS" data-state="OR"
+             data-end="2026-12-29T00:00:00" data-bid="1210.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386233" rel="noopener" target="_blank" aria-label="View HP Printers at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-005.jpg" alt="HP Printers" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save HP Printers" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>HP Printers</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>White City, OR</div>
+        <div class="bidline"><span class="bid">$1,210</span><span class="bidnote">current bid · 6 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386233" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-006" data-search="HP Printers White City, OR Oregon ELECTRONICS  4-1-QSC-I-27-109-006" data-cat="ELECTRONICS" data-state="OR"
+             data-end="2026-12-29T00:00:00" data-bid="2000.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386234" rel="noopener" target="_blank" aria-label="View HP Printers at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-006.jpg" alt="HP Printers" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save HP Printers" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>HP Printers</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>White City, OR</div>
+        <div class="bidline"><span class="bid">$2,000</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386234" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-011" data-search="Dell Precision 7540 Laptops Vancouver, WA Washington ELECTRONICS  4-1-QSC-I-27-109-011" data-cat="ELECTRONICS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="5136.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386239" rel="noopener" target="_blank" aria-label="View Dell Precision 7540 Laptops at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-011.jpg" alt="Dell Precision 7540 Laptops" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Dell Precision 7540 Laptops" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Dell Precision 7540 Laptops</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$5,136</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386239" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-029" data-search="Service Cart Seattle, WA Washington SURPLUS  4-1-QSC-I-27-109-029" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="21.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386253" rel="noopener" target="_blank" aria-label="View Service Cart at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-029.jpg" alt="Service Cart" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Service Cart" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Service Cart</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Seattle, WA</div>
+        <div class="bidline"><span class="bid">$21</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386253" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-030" data-search="Retinal Camera &amp; Computer Roseburg, OR Oregon ELECTRONICS  4-1-QSC-I-27-109-030" data-cat="ELECTRONICS" data-state="OR"
+             data-end="2026-12-29T00:00:00" data-bid="100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386254" rel="noopener" target="_blank" aria-label="View Retinal Camera &amp; Computer at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-030.jpg" alt="Retinal Camera &amp; Computer" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Retinal Camera &amp; Computer" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Retinal Camera &amp; Computer</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Roseburg, OR</div>
+        <div class="bidline"><span class="bid">$100</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386254" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-033" data-search="Matthews Equipment Flags and scrims For Video Production Federal Way, WA Washington SURPLUS  4-1-QSC-I-27-109-033" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="20.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386257" rel="noopener" target="_blank" aria-label="View Matthews Equipment Flags and scrims For Video Production at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-033.jpg" alt="Matthews Equipment Flags and scrims For Video Production" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Matthews Equipment Flags and scrims For Video Production" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Matthews Equipment Flags and scrims For Video Production</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Federal Way, WA</div>
+        <div class="bidline"><span class="bid">$20</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386257" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-034" data-search="Truck Canopy Spokane Valley, WA Washington VEHICLE  4-1-QSC-I-27-109-034" data-cat="VEHICLE" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386258" rel="noopener" target="_blank" aria-label="View Truck Canopy at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-034.jpg" alt="Truck Canopy" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Truck Canopy" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>Truck Canopy</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Spokane Valley, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386258" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-109-037" data-search="2015 Chevrolet Silverado Olympia, WA Washington VEHICLE truck pickup 4-1-QSC-I-27-109-037" data-cat="VEHICLE" data-state="WA"
+             data-end="2026-12-29T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386261" rel="noopener" target="_blank" aria-label="View 2015 Chevrolet Silverado at GSA Auctions"><img src="img/more/4-1-QSC-I-27-109-037.jpg" alt="2015 Chevrolet Silverado" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2015 Chevrolet Silverado" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2015 Chevrolet Silverado</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Olympia, WA</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386261" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-122-001" data-search="7 Meter Rigid Inflatable boat, Hull no: 7MRX0113 San Diego, CA California BOAT  4-1-QSC-I-27-122-001" data-cat="BOAT" data-state="CA"
+             data-end="2026-12-29T00:00:00" data-bid="13100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386271" rel="noopener" target="_blank" aria-label="View 7 Meter Rigid Inflatable boat, Hull no: 7MRX0113 at GSA Auctions"><img src="img/4-1-QSC-I-27-122-001.jpg" alt="7 Meter Rigid Inflatable boat, Hull no: 7MRX0113" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 7 Meter Rigid Inflatable boat, Hull no: 7MRX0113" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">BOAT</div>
+        <h3>7 Meter Rigid Inflatable boat, Hull no: 7MRX0113</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>San Diego, CA</div>
+        <div class="bidline"><span class="bid">$13,100</span><span class="bidnote">current bid · 5 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386271" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-122-002" data-search="7 Meter Rigid Inflatable boat, Hull no: 7MRX0228 San Diego, CA California BOAT  4-1-QSC-I-27-122-002" data-cat="BOAT" data-state="CA"
+             data-end="2026-12-29T00:00:00" data-bid="15300.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386272" rel="noopener" target="_blank" aria-label="View 7 Meter Rigid Inflatable boat, Hull no: 7MRX0228 at GSA Auctions"><img src="img/4-1-QSC-I-27-122-002.jpg" alt="7 Meter Rigid Inflatable boat, Hull no: 7MRX0228" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 7 Meter Rigid Inflatable boat, Hull no: 7MRX0228" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">BOAT</div>
+        <h3>7 Meter Rigid Inflatable boat, Hull no: 7MRX0228</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>San Diego, CA</div>
+        <div class="bidline"><span class="bid">$15,300</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386272" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-122-003" data-search="7 Meter Rigid Inflatable boat, Hull no: 7MRX0237 San Diego, CA California BOAT  4-1-QSC-I-27-122-003" data-cat="BOAT" data-state="CA"
+             data-end="2026-12-29T00:00:00" data-bid="12100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386273" rel="noopener" target="_blank" aria-label="View 7 Meter Rigid Inflatable boat, Hull no: 7MRX0237 at GSA Auctions"><img src="img/4-1-QSC-I-27-122-003.jpg" alt="7 Meter Rigid Inflatable boat, Hull no: 7MRX0237" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 7 Meter Rigid Inflatable boat, Hull no: 7MRX0237" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">BOAT</div>
+        <h3>7 Meter Rigid Inflatable boat, Hull no: 7MRX0237</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>San Diego, CA</div>
+        <div class="bidline"><span class="bid">$12,100</span><span class="bidnote">current bid · 5 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386273" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-122-004" data-search="24 Foot Rigid Inflatable boat, Hull no: 24RX9629 San Diego, CA California BOAT  4-1-QSC-I-27-122-004" data-cat="BOAT" data-state="CA"
+             data-end="2026-12-29T00:00:00" data-bid="13100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386274" rel="noopener" target="_blank" aria-label="View 24 Foot Rigid Inflatable boat, Hull no: 24RX9629 at GSA Auctions"><img src="img/4-1-QSC-I-27-122-004.jpg" alt="24 Foot Rigid Inflatable boat, Hull no: 24RX9629" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 24 Foot Rigid Inflatable boat, Hull no: 24RX9629" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">BOAT</div>
+        <h3>24 Foot Rigid Inflatable boat, Hull no: 24RX9629</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>San Diego, CA</div>
+        <div class="bidline"><span class="bid">$13,100</span><span class="bidnote">current bid · 7 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386274" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-123-001" data-search="C-146A (Dornier 328-100) Aircraft Crestview, FL Florida AIRCRAFT  4-1-QSC-I-27-123-001" data-cat="AIRCRAFT" data-state="FL"
+             data-end="2026-12-29T00:00:00" data-bid="500100.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386199" rel="noopener" target="_blank" aria-label="View C-146A (Dornier 328-100) Aircraft at GSA Auctions"><img src="img/4-1-QSC-I-27-123-001.jpg" alt="C-146A (Dornier 328-100) Aircraft" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save C-146A (Dornier 328-100) Aircraft" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">AIRCRAFT</div>
+        <h3>C-146A (Dornier 328-100) Aircraft</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Crestview, FL</div>
+        <div class="bidline"><span class="bid">$500,100</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386199" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-010" data-search="Philips IntelliVue MX40 Wearable Patient Monitors Vancouver, WA Washington ELECTRONICS  4-1-QSC-I-27-110-010" data-cat="ELECTRONICS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="41010.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386385" rel="noopener" target="_blank" aria-label="View Philips IntelliVue MX40 Wearable Patient Monitors at GSA Auctions"><img src="img/more/4-1-QSC-I-27-110-010.jpg" alt="Philips IntelliVue MX40 Wearable Patient Monitors" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Philips IntelliVue MX40 Wearable Patient Monitors" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>Philips IntelliVue MX40 Wearable Patient Monitors</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$41,010</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386385" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-011" data-search="Cisco Catalyst 3850 Network Switches Vancouver, WA Washington SURPLUS  4-1-QSC-I-27-110-011" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-30T00:00:00" data-bid="300.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386386" rel="noopener" target="_blank" aria-label="View Cisco Catalyst 3850 Network Switches at GSA Auctions"><img src="img/more/4-1-QSC-I-27-110-011.jpg" alt="Cisco Catalyst 3850 Network Switches" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Cisco Catalyst 3850 Network Switches" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Cisco Catalyst 3850 Network Switches</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Vancouver, WA</div>
+        <div class="bidline"><span class="bid">$300</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386386" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-110-020" data-search="HP EliteBook Laptops Portland, OR Oregon ELECTRONICS  4-1-QSC-I-27-110-020" data-cat="ELECTRONICS" data-state="OR"
+             data-end="2026-12-30T00:00:00" data-bid="340.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386395" rel="noopener" target="_blank" aria-label="View HP EliteBook Laptops at GSA Auctions"><img src="img/more/4-1-QSC-I-27-110-020.jpg" alt="HP EliteBook Laptops" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save HP EliteBook Laptops" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">ELECTRONICS</div>
+        <h3>HP EliteBook Laptops</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Portland, OR</div>
+        <div class="bidline"><span class="bid">$340</span><span class="bidnote">current bid · 5 bidders</span></div>
+        <div class="timing"><span class="closing">2 days left · Dec 30</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386395" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-127-001" data-search="Carrier Transicold Refrigerated Storage Container Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-001" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-31T00:00:00" data-bid="1510.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386538" rel="noopener" target="_blank" aria-label="View Carrier Transicold Refrigerated Storage Container at GSA Auctions"><img src="img/more/4-1-QSC-I-27-127-001.jpg" alt="Carrier Transicold Refrigerated Storage Container" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Carrier Transicold Refrigerated Storage Container" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Carrier Transicold Refrigerated Storage Container</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
+        <div class="bidline"><span class="bid">$1,510</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386538" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-127-002" data-search="Penta 5710 Vertical Mix Feed Mixer Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-002" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-31T00:00:00" data-bid="5000.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386539" rel="noopener" target="_blank" aria-label="View Penta 5710 Vertical Mix Feed Mixer at GSA Auctions"><img src="img/more/4-1-QSC-I-27-127-002.jpg" alt="Penta 5710 Vertical Mix Feed Mixer" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Penta 5710 Vertical Mix Feed Mixer" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Penta 5710 Vertical Mix Feed Mixer</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
+        <div class="bidline"><span class="bid">$5,000</span><span class="bidnote">current bid · 10 bidders</span></div>
+        <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386539" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="4-1-QSC-I-27-127-003" data-search="Oil Pollution Containment Boom System Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-003" data-cat="SURPLUS" data-state="WA"
+             data-end="2026-12-31T00:00:00" data-bid="520.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank" aria-label="View Oil Pollution Containment Boom System at GSA Auctions"><img src="img/more/4-1-QSC-I-27-127-003.jpg" alt="Oil Pollution Containment Boom System" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save Oil Pollution Containment Boom System" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">SURPLUS</div>
+        <h3>Oil Pollution Containment Boom System</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
+        <div class="bidline"><span class="bid">$520</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-003" data-search="2016 Chevrolet Silverado K2500 Robstown, TX Texas VEHICLE truck pickup 3-1-QSC-I-27-133-003" data-cat="VEHICLE" data-state="TX"
+             data-end="2027-01-05T00:00:00" data-bid="6473.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386771" rel="noopener" target="_blank" aria-label="View 2016 Chevrolet Silverado K2500 at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-003.jpg" alt="2016 Chevrolet Silverado K2500" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2016 Chevrolet Silverado K2500" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2016 Chevrolet Silverado K2500</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Robstown, TX</div>
+        <div class="bidline"><span class="bid">$6,473</span><span class="bidnote">current bid · 6 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386771" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-004" data-search="2015 Ford F250 4X4 Temple, TX Texas VEHICLE truck pickup 3-1-QSC-I-27-133-004" data-cat="VEHICLE" data-state="TX"
+             data-end="2027-01-05T00:00:00" data-bid="14084.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386772" rel="noopener" target="_blank" aria-label="View 2015 Ford F250 4X4 at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-004.jpg" alt="2015 Ford F250 4X4" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2015 Ford F250 4X4" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2015 Ford F250 4X4</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Temple, TX</div>
+        <div class="bidline"><span class="bid">$14,084</span><span class="bidnote">current bid · 6 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386772" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-005" data-search="2015 Ford F250 4X4 Altus, OK Oklahoma VEHICLE truck pickup 3-1-QSC-I-27-133-005" data-cat="VEHICLE" data-state="OK"
+             data-end="2027-01-05T00:00:00" data-bid="11072.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386773" rel="noopener" target="_blank" aria-label="View 2015 Ford F250 4X4 at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-005.jpg" alt="2015 Ford F250 4X4" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2015 Ford F250 4X4" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2015 Ford F250 4X4</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Altus, OK</div>
+        <div class="bidline"><span class="bid">$11,072</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386773" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-006" data-search="2015 Ford F250 4X4 Nacogdoches, TX Texas VEHICLE truck pickup 3-1-QSC-I-27-133-006" data-cat="VEHICLE" data-state="TX"
+             data-end="2027-01-05T00:00:00" data-bid="9585.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386774" rel="noopener" target="_blank" aria-label="View 2015 Ford F250 4X4 at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-006.jpg" alt="2015 Ford F250 4X4" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2015 Ford F250 4X4" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2015 Ford F250 4X4</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Nacogdoches, TX</div>
+        <div class="bidline"><span class="bid">$9,585</span><span class="bidnote">current bid · 6 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386774" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-007" data-search="2017 Ford F150 4X4 Rosenberg, TX Texas VEHICLE truck pickup 3-1-QSC-I-27-133-007" data-cat="VEHICLE" data-state="TX"
+             data-end="2027-01-05T00:00:00" data-bid="5985.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386775" rel="noopener" target="_blank" aria-label="View 2017 Ford F150 4X4 at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-007.jpg" alt="2017 Ford F150 4X4" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2017 Ford F150 4X4" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2017 Ford F150 4X4</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Rosenberg, TX</div>
+        <div class="bidline"><span class="bid">$5,985</span><span class="bidnote">current bid · 6 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386775" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-008" data-search="2017 Ford F150 4X4 Stephenville, TX Texas VEHICLE truck pickup 3-1-QSC-I-27-133-008" data-cat="VEHICLE" data-state="TX"
+             data-end="2027-01-05T00:00:00" data-bid="15540.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386776" rel="noopener" target="_blank" aria-label="View 2017 Ford F150 4X4 at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-008.jpg" alt="2017 Ford F150 4X4" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2017 Ford F150 4X4" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2017 Ford F150 4X4</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Stephenville, TX</div>
+        <div class="bidline"><span class="bid">$15,540</span><span class="bidnote">current bid · 8 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386776" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-019" data-search="2010 5-Meter Rigid Fiberglass Inflatable Boat with Aluminum Trailer Panama City, PS  BOAT  3-1-QSC-I-27-133-019" data-cat="BOAT" data-state=""
+             data-end="2027-01-05T00:00:00" data-bid="">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386787" rel="noopener" target="_blank" aria-label="View 2010 5-Meter Rigid Fiberglass Inflatable Boat with Aluminum Trailer at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-019.jpg" alt="2010 5-Meter Rigid Fiberglass Inflatable Boat with Aluminum Trailer" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2010 5-Meter Rigid Fiberglass Inflatable Boat with Aluminum Trailer" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">BOAT</div>
+        <h3>2010 5-Meter Rigid Fiberglass Inflatable Boat with Aluminum Trailer</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Panama City, PS</div>
+        <div class="bidline"><span class="bid">No bids yet</span><span class="bidnote">Check the opening bid at GSA</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386787" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article>
+    <article class="card" data-id="3-1-QSC-I-27-133-029" data-search="2005 Dodge RAM 2500 2 Door Pickup Truck Saint Ignatius, MT Montana VEHICLE truck pickup 3-1-QSC-I-27-133-029" data-cat="VEHICLE" data-state="MT"
+             data-end="2027-01-05T00:00:00" data-bid="3050.0">
+      <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386794" rel="noopener" target="_blank" aria-label="View 2005 Dodge RAM 2500 2 Door Pickup Truck at GSA Auctions"><img src="img/more/3-1-QSC-I-27-133-029.jpg" alt="2005 Dodge RAM 2500 2 Door Pickup Truck" loading="lazy"></a>
+      <button type="button" class="save" aria-label="Save 2005 Dodge RAM 2500 2 Door Pickup Truck" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
+      <div class="body">
+        <div class="category">VEHICLE</div>
+        <h3>2005 Dodge RAM 2500 2 Door Pickup Truck</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Saint Ignatius, MT</div>
+        <div class="bidline"><span class="bid">$3,050</span><span class="bidnote">current bid · 5 bidders</span></div>
+        <div class="timing"><span class="closing">8 days left · Jan 5</span></div>
+        <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386794" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
+      </div>
+    </article></div>
+    <p id="empty" hidden>No lots to show. Try browsing by state or category.</p>
   </section>
+  <a class="directory" href="browse/">Browse all auctions by state or category →</a>
+</main>
+<div class="wrap">
   <footer>
     <div class="social"><a href="https://www.instagram.com/unclesamsgaragesale/" rel="noopener" target="_blank">Instagram</a><a href="https://www.tiktok.com/@unclesamsgaragesale" rel="noopener" target="_blank">TikTok</a><a href="https://www.youtube.com/channel/UCOuhfvN817-79XnBnXMH4bQ" rel="noopener" target="_blank">YouTube</a></div>
     <p><a href="how-it-works/">How to buy</a> · <a href="como-funciona/">Cómo comprar</a> · <a href="browse/">Browse every open lot by category or state</a> · <a href="advertise/">Advertise with us</a></p>
@@ -639,15 +833,86 @@
     <p>Bids and closing dates are from when the page was last updated and may have changed. Check the listing before you bid.</p>
   </footer>
 </div>
-<script>
-  document.querySelectorAll('.chip').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); });
-      document.querySelectorAll('.row').forEach(function (r) {
-        r.hidden = !!b.dataset.cat && r.dataset.cat !== b.dataset.cat;
-      });
+<script>(() => {
+  const $ = selector => document.querySelector(selector);
+  const query = $('#query'), state = $('#state'), category = $('#category'), sort = $('#sort');
+  const saved = $('#saved'), reset = $('#reset'), featured = $('#featured'), more = $('#more');
+  const cards = [...document.querySelectorAll('.card')];
+  const key = 'usgs-saved-lots';
+  const normalize = text => text.toLowerCase().replace(/[-.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+  const locations = new Map(cards.map(card => [card, card.parentNode]));
+  let onlySaved = false, ids = new Set();
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || '[]');
+    if (Array.isArray(stored)) ids = new Set(stored.filter(id => typeof id === 'string'));
+  } catch { /* Private browsing can restrict storage. */ }
+
+  function update() {
+    const words = query.value.trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
+    const filtered = Boolean(words.length || category.value || state.value || sort.value || onlySaved);
+    const shown = cards.filter(({dataset:d}) =>
+      (!category.value || d.cat === category.value) && (!state.value || d.state === state.value) &&
+      (!onlySaved || ids.has(d.id)) && words.every(word => normalize(d.search).includes(word)));
+    if (sort.value === 'end') {
+      shown.sort((a,b) => (a.dataset.end || '9999').localeCompare(b.dataset.end || '9999'));
+    } else if (sort.value) {
+      const sign = sort.value === 'low' ? 1 : -1;
+      const rank = c => c.dataset.bid ? sign * Number(c.dataset.bid) : Infinity;
+      shown.sort((a,b) => rank(a) - rank(b));
+    }
+    for (const card of cards) {
+      card.hidden = !shown.includes(card);
+      if (!filtered) locations.get(card).append(card);
+      card.querySelector('.save').setAttribute('aria-pressed', ids.has(card.dataset.id));
+    }
+    if (filtered) more.querySelector('.grid').append(...shown);
+    featured.hidden = filtered || !featured.querySelector('.card');
+    const signup = $('#signup');
+    if (signup) {
+      if (filtered || featured.hidden) {
+        if (signup.previousElementSibling !== more) signup.before(more);
+      } else if (signup.nextElementSibling !== more) signup.after(more);
+    }
+    saved.setAttribute('aria-pressed', onlySaved);
+    $('#number').textContent = cards.filter(card => ids.has(card.dataset.id)).length;
+    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Results') + ' (' + shown.length + ')' :
+      (featured.hidden ? 'Auction finds' : 'More auction finds');
+    more.hidden = !filtered && !featured.hidden && !more.querySelector('.card');
+    reset.hidden = !filtered;
+    $('#empty').hidden = shown.length !== 0;
+    $('#empty').textContent = onlySaved && !Number($('#number').textContent) ?
+      'No saved lots in this selection. Tap a bookmark to save a lot on this device.' :
+      'No matching lots. Clear your filters or browse the full directory below.';
+  }
+  function clear(showSaved) {
+    query.value = state.value = category.value = sort.value = '';
+    onlySaved = showSaved;
+    update();
+  }
+  cards.forEach(card => {
+    const button = card.querySelector('.save');
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      const id = card.dataset.id;
+      if (ids.has(id)) ids.delete(id);
+      else ids.add(id);
+      try {
+        localStorage.setItem(key, JSON.stringify([...ids].slice(-500)));
+      } catch {
+        $('#notice').textContent = 'Your browser only allows saving for this page visit.';
+      }
+      button.setAttribute('aria-pressed', ids.has(id));
+      $('#number').textContent = cards.filter(c => ids.has(c.dataset.id)).length;
+      if (onlySaved) update();
     });
   });
+  saved.addEventListener('click', () => clear(!onlySaved));
+  reset.addEventListener('click', () => clear(false));
+  query.addEventListener('input', update);
+  for (const control of [state, category, sort]) control.addEventListener('change', update);
+  for (const control of [saved, $('.search'), $('.filters')]) control.hidden = false;
+  update();
+})();
 </script>
 </body>
 </html>
