@@ -196,7 +196,7 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
     kinds, waiting, sent, seen = {}, 0, 0, set()
     for c in comments:
         if (c.get("__typename") != "Comment" or c["isOwnEngagement"] or c["isHidden"] or c["isDeleted"]
-                or (c.get("publishedAt") or "") < since or c["id"] in state["answered"]):
+                or (c.get("publishedAt") or "") < since or c["id"] in state["answered"] or c["id"] in state.get("repeats", {})):
             continue
         lot = tracked.get(re.sub(r"-closed$", "", lots_by_post.get(c["postId"], "")))
         kind = classify(c["text"])
@@ -205,7 +205,10 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
             waiting += needs_person(c["text"])
             continue
         asked = (c["postId"], (c.get("author") or {}).get("username"), kind)     # in memory only, never saved
-        if asked in seen or sent >= MAX_REPLIES:
+        if asked in seen:
+            state.setdefault("repeats", {})[c["id"]] = now.strftime("%Y-%m-%d")     # leave it for good
+            continue
+        if sent >= MAX_REPLIES:
             continue
         seen.add(asked)
         kinds[kind] = kinds.get(kind, 0) + 1
@@ -221,6 +224,7 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
     state.pop("answered_in_buffer", None)
     old = (now - timedelta(days=60)).strftime("%Y-%m-%d")
     state["answered"] = {k: v for k, v in state["answered"].items() if v["on"] >= old}
+    state["repeats"] = {k: v for k, v in state.get("repeats", {}).items() if v >= old}
     state["waiting"] = waiting
     state["calls_last_run"] = calls
     print(f"comments: {len(comments)} open, {sent} answered {kinds}, {waiting} left for the owner"
