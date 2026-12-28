@@ -12,6 +12,8 @@ from datetime import timedelta
 
 from PIL import Image, ImageDraw, ImageOps
 
+import voice
+
 from generator import (CATEGORY_TAGS, CREAM, GOLD, NAVY, RED, LIMITS, MUTED, WHITE, ROOT, categorize,
                        clip, fetch_photo, fit_font, font, lot_id, make_video, nice_title, parse_date,
                        parse_money, placeholder, wrap)
@@ -152,7 +154,10 @@ def make_followups(tracked, now, out_dir, cfg, limit=1):
         card = render_card(t, photo, "card")
         card.save(folder / "vertical.png")
         card.resize((1080, 1920)).crop((0, 285, 1080, 1635)).save(folder / "portrait.png")
-        video = make_video(folder / "hook.jpg", folder / "vertical.png", folder / "short.mp4")
+        name = voice.spoken_name(t["title"])
+        video = make_video(folder / "hook.jpg", folder / "vertical.png", folder / "short.mp4", speaker=cfg.get("voice"),
+                           lines=(f"Bidding closed on this {name}.",
+                                  f"It went for at least {voice.money(t['bid'], over=False)}. Did you guess right?"))
         (folder / "captions.json").write_text(json.dumps(captions(t, cfg), indent=2, ensure_ascii=False))
         t["followup"] = now.strftime("%Y-%m-%d")
         manifest.append({"lot": f"{lid}-closed", "score": 0, "kind": "closed",

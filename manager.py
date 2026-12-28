@@ -30,6 +30,7 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config.json"
 STEP, LIMIT, MIN_POSTS = 2, 15, 3    # runs daily, so small steps: at most 14 points a week
 VIEW_WEIGHT = 0.7
+TEST_POSTS = 7          # videos of each opening before the test is decided
 MODEL = "claude-opus-5-5"
 TAG_RE = re.compile(r"^#[a-z0-9]{2,30}$")
 
@@ -102,6 +103,25 @@ def gather(now, cfg):
                               "bid_now": t["bid"], "bid_when_posted": t["start_bid"]} for t in posts),
                             key=lambda x: -x["new_bidders"])[:5],
     }
+
+
+def opening_result(videos, start, now):
+    """Compare the two video openings by median YouTube views, once each has TEST_POSTS videos that
+    are at least two days old and were published since the test began. Returns (winner or None, text)."""
+    settled = (now - timedelta(days=2)).strftime("%Y-%m-%d")
+    views = {"guess": [], "price": []}
+    for v in videos:
+        if start <= v["published"] <= settled:
+            if "Guess the bid?" in v["title"]:
+                views["guess"].append(v["views"])
+            elif "right now" in v["title"]:
+                views["price"].append(v["views"])
+    counts = ", ".join(f"{k}: {len(x)} videos" + (f", median {statistics.median(x):.0f} views" if x else "")
+                       for k, x in views.items())
+    if min(len(x) for x in views.values()) < TEST_POSTS:
+        return None, f"still running ({counts})"
+    winner = max(views, key=lambda k: statistics.median(views[k]))
+    return winner, f"finished, \"{winner}\" won ({counts})"
 
 
 def relative(values):
@@ -206,6 +226,11 @@ def main():
     bonus = {c: v for c, v in bonus.items() if c in known and v}
     claude = ask_claude(metrics, tuning, why)
     tuning["category_bonus"] = bonus
+    test_note = None
+    if tuning.get("opening") == "test":
+        winner, test_note = opening_result(load("youtube_views.json", {}).values(), tuning.get("test_start", "9999"), now)
+        if winner:
+            tuning["opening"] = winner
     if claude:
         tuning["extra_tags"] = {c: t for c, t in claude["extra_tags"].items() if c in known}
     cfg["tuning"] = tuning
@@ -217,6 +242,8 @@ def main():
         lines += [claude["report"], ""]
     lines += ["## Numbers", f"- Posts tracked (last 28 days): {metrics['posts_last_28_days']}",
               f"- Posts sent to platforms (last 7 days): {metrics['posts_sent_to_platforms_last_7_days']}", ""]
+    if test_note:
+        lines += [f"## Opening test (\"Guess the bid?\" vs price first)", f"- {test_note}", ""]
     if metrics["top_youtube_videos"]:
         lines += ["## Most-watched on YouTube", *(f"- {v['views']:,} views: {v['title']}" for v in metrics["top_youtube_videos"]), ""]
     if metrics["top_posts"]:

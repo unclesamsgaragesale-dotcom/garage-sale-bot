@@ -418,8 +418,38 @@ def render(lot, size, cfg, sample=False, photo=None):
     return img
 
 
-def render_hook(lot, photo, size=(1080, 1920)):
-    """Opening frame of the short: the whole photo and a question, before the price shows."""
+TRUCK = re.compile(r"\bf[- ]?[1-4]50\b|silverado|\bsierra\b|\bram\s?[1-3]500\b|\btundra\b|\btacoma\b|"
+                   r"\bcolorado\b|\bcanyon\b|\bford ranger\b|\bfrontier\b|\btitan\b|\bpickup\b", re.I)
+
+
+def is_pickup(name):
+    return bool(TRUCK.search(name)) and categorize(name)[0] == "VEHICLE" and not is_dull(name)
+
+
+def opening_for(cfg, now, bid):
+    """How the video opens: "guess" ("Guess the bid?") or "price" (leads with the current bid).
+    config.json tuning.opening is "test" (alternate days) until manager.py picks the winner."""
+    choice = cfg.get("tuning", {}).get("opening", "guess")
+    if choice == "test":
+        choice = "price" if now.toordinal() % 2 else "guess"
+    return "price" if choice == "price" and bid else "guess"
+
+
+def voice_lines(lot, opening):
+    """What the voice says over the opening and over the price card."""
+    import voice
+    name = voice.spoken_name(nice_title(lot.get("ItemName", "")))
+    bid = parse_money(lot.get("HighBidAmount"))
+    if opening == "price":
+        return f"This {name} is at {voice.money(bid)}.", "What will it go for? Follow for a new one every day."
+    if not bid:
+        return f"Guess the bid on this {name}.", "Nobody has bid yet. Follow for a new one every day."
+    return f"Guess the bid on this {name}.", f"It's at {voice.money(bid)}. Follow for a new one every day."
+
+
+def render_hook(lot, photo, size=(1080, 1920), opening="guess"):
+    """Opening frame of the short: the whole photo and a question. The "guess" opening keeps the
+    price for the next scene; the "price" opening leads with it."""
     W, H = size
     cat, _ = categorize(lot.get("ItemName", ""))
     img = Image.new("RGB", size, NAVY)
@@ -438,21 +468,33 @@ def render_hook(lot, photo, size=(1080, 1920)):
     pic = ImageOps.fit(photo, (W, ph), Image.LANCZOS) if photo else placeholder((W, ph), cat)
     img.paste(pic, (0, py))
     y = py + ph + 70
-    q = "Guess the bid?"
+    if opening == "price":
+        q, sub = f"${parse_money(lot.get('HighBidAmount')):,.0f} right now", "What will it go for? Comment your guess."
+    else:
+        q, sub = "Guess the bid?", "Comment your guess, then keep watching."
     qf = fit_font(d, q, "InterDisplay-Black.otf", 120, W - 2 * M)
     d.text((M, y), q, font=qf, fill=GOLD)
-    d.text((M, y + 150), "Comment your guess, then keep watching.",
+    d.text((M, y + 150), sub,
            font=font("Inter-SemiBold.otf", 38), fill=CREAM)
     return img
 
 
-def make_video(hook_path, card_path, out_path, hook_s=3, card_s=5):
+def make_video(hook_path, card_path, out_path, hook_s=3, card_s=5, lines=None, speaker=None):
     """Two scenes: the hook (photo + question), then the price card, each with a slow push-in.
-    Silent H.264, 30 fps, about 8 seconds."""
+    H.264, 30 fps, about 8 seconds. With `lines` (one per scene) and a `speaker` it is narrated and
+    the scenes stretch to fit; otherwise, or if the voice fails, it is silent."""
     ffmpeg = shutil.which("ffmpeg")
     if not ffmpeg:
         return False
     fade = 0.4
+    wavs = [Path(out_path).with_suffix(f".{n}.wav") for n in (0, 1)]
+    spoken = False
+    if lines and speaker and speaker != "off":
+        import voice
+        secs = [voice.speak(text, wav, speaker) for text, wav in zip(lines, wavs)]
+        if all(secs):
+            spoken = True
+            hook_s, card_s = max(hook_s, secs[0] + 0.7), max(card_s, secs[1] + 1.1)
 
     def scene(n, secs):
         frames = int(secs * 30)
@@ -460,14 +502,27 @@ def make_video(hook_path, card_path, out_path, hook_s=3, card_s=5):
                 f"y='ih/2-(ih/zoom/2)':d={frames}:s=1080x1920:fps=30,setsar=1[v{n}]")
     graph = ";".join([scene(0, hook_s), scene(1, card_s),
                       f"[v0][v1]xfade=transition=slideup:duration={fade}:offset={hook_s - fade},format=yuv420p[out]"])
-    cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(hook_path), "-i", str(card_path),
-           "-filter_complex", graph, "-map", "[out]", "-c:v", "libx264", "-preset", "medium",
+    sound_in, sound_out = [], []
+    if spoken:
+        second = int((hook_s - fade + 0.3) * 1000)          # the second line starts as the card lands
+        graph += (f";[2:a]adelay=100:all=1[a0];[3:a]adelay={second}:all=1[a1];[a0][a1]amix=inputs=2:duration=longest:"
+                  f"normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad[aud]")
+        sound_in = ["-i", str(wavs[0]), "-i", str(wavs[1])]
+        sound_out = ["-map", "[aud]", "-c:a", "aac", "-b:a", "128k", "-ac", "2",
+                     "-t", f"{int(hook_s * 30) / 30 + int(card_s * 30) / 30 - fade:.2f}"]
+    cmd = [ffmpeg, "-y", "-loglevel", "error", "-i", str(hook_path), "-i", str(card_path), *sound_in,
+           "-filter_complex", graph, "-map", "[out]", *sound_out, "-c:v", "libx264", "-preset", "medium",
            "-crf", "20", "-movflags", "+faststart", str(out_path)]
-    return subprocess.run(cmd).returncode == 0
+    ok = subprocess.run(cmd).returncode == 0
+    for wav in wavs:
+        wav.unlink(missing_ok=True)
+    if spoken and not ok:                        # never lose a post over the sound
+        return make_video(hook_path, card_path, out_path)
+    return ok
 
 
 # ---------------------------------------------------------------- captions
-def captions(lot, cfg):
+def captions(lot, cfg, opening="guess"):
     name = nice_title(lot.get("ItemName", ""))
     cat, _ = categorize(lot.get("ItemName", ""))
     bid = parse_money(lot.get("HighBidAmount"))
@@ -486,10 +541,13 @@ def captions(lot, cfg):
              "with or endorsed by the U.S. government. All bidding and purchases take place through the "
              "official government auction websites. Prices and availability are subject to change.")
     hook = HOOKS[cat]
-    question = f"Guess what this {name} is going for 👇"
-    short_name = clip(name, 48)
+    question = (f"This {name} is at ${bid:,.0f} right now. What will it go for? 👇" if opening == "price"
+                else f"Guess what this {name} is going for 👇")
+    short_name = clip(name, 42)
     a = "an" if short_name[:1].lower() in "aeiou" else "a"
     stop = "" if short_name.endswith("…") else "."
+    # manager.py tells the two openings apart by "Guess the bid?" / "right now" in the YouTube title
+    ask = f" ${bid:,.0f} right now" if opening == "price" else " Guess the bid?"
     extra = cfg.get("tuning", {}).get("extra_tags", {}).get(cat, [])
     tag_list = list(dict.fromkeys(cfg["hashtags"] + CATEGORY_TAGS.get(cat, []) + extra))
     tags = " ".join(tag_list)
@@ -515,9 +573,9 @@ def captions(lot, cfg):
         "facebook": clip(long_link, LIMITS["facebook"]),
         "threads": clip(f"{short}\n\n{url}\nNot affiliated with GSA.", LIMITS["threads"]),
         "x": clip(f"{hook} {name}. {bid_line}.", LIMITS["x"] - 25) + " " + url,
-        "tiktok_title": clip(f"Uncle Sam is selling {a} {short_name}{stop} Guess the bid?", LIMITS["tiktok_title"]),
+        "tiktok_title": clip(f"Uncle Sam is selling {a} {short_name}{stop}{ask}", LIMITS["tiktok_title"]),
         "tiktok": clip(long + "\n\n" + tags, LIMITS["tiktok"]),
-        "youtube_title": clip(f"The government is selling {a} {short_name}{stop} Guess the bid?",
+        "youtube_title": clip(f"The government is selling {a} {short_name}{stop}{ask}",
                               LIMITS["youtube_title"] - 8) + " #Shorts",
         "youtube": clip(long_yt, LIMITS["youtube"]),
         "pinterest_title": clip(name, LIMITS["pinterest_title"]),
@@ -937,6 +995,16 @@ def main():
         if len(picks) < count and item not in picks:
             picks.append(item)
 
+    if cfg.get("youtube_truck_first"):           # publish.py gives YouTube only the first post of the day
+        truck = next((item for item in ranked if is_pickup(item[1]["ItemName"])), None)
+        if truck:
+            others = [p for p in picks if p[1] is not truck[1]]
+            # keep one per category: the truck stands in for the day's other vehicle, if there is one
+            swap = next((p for p in others if categorize(p[1]["ItemName"])[0] == "VEHICLE"), None)
+            if len(others) >= count and swap:
+                others.remove(swap)
+            picks = ([truck] + others)[:count]
+
     day = now.strftime("%Y-%m-%d")
     out_dir = ROOT / "out" / day
     # The live link-in-bio page lives in docs/ (served by GitHub Pages). Test runs get a preview copy.
@@ -950,10 +1018,11 @@ def main():
         watermark = args.sample
         render(lot, (1080, 1350), cfg, watermark, photo).save(folder / "portrait.png")
         render(lot, (1080, 1920), cfg, watermark, photo).save(folder / "vertical.png")
-        render_hook(lot, photo).save(folder / "hook.jpg", quality=88)
-        video = False if args.no_video else make_video(folder / "hook.jpg", folder / "vertical.png",
-                                                       folder / "short.mp4")
-        caps = captions(lot, cfg)
+        opening = opening_for(cfg, now, parse_money(lot.get("HighBidAmount")))
+        render_hook(lot, photo, opening=opening).save(folder / "hook.jpg", quality=88)
+        video = False if args.no_video else make_video(folder / "hook.jpg", folder / "vertical.png", folder / "short.mp4",
+                                                       lines=voice_lines(lot, opening), speaker=cfg.get("voice"))
+        caps = captions(lot, cfg, opening)
         (folder / "captions.json").write_text(json.dumps(caps, indent=2, ensure_ascii=False))
         img_name = re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(lot)) + ".jpg"
         save_thumb(photo, folder / "portrait.png", site_dir / "img" / img_name)

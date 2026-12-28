@@ -24,6 +24,10 @@
       "POWERSPORTS": -6,
       "BOAT": 2
     },
-    "extra_tags": {}
-  }
+    "extra_tags": {},
+    "opening": "test",
+    "test_start": "2026-12-29"
+  },
+  "youtube_truck_first": true,
+  "voice": "off"
 }

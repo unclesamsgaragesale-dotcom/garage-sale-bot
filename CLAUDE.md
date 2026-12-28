@@ -18,6 +18,14 @@ them, and hands those posts to Buffer for publishing.
   `fetch_photo()` tries each photo up to three times (GSA's photo storage sometimes
   refuses a request with a 403 and serves it later), then falls back to a placeholder.
   It only creates files; it never publishes.
+  - With `youtube_truck_first`, the best open pickup is the day's first post, because `publish.py`
+    gives YouTube only the first one.
+  - `tuning.opening` is how videos open: `guess` ("Guess the bid?"), `price` (leads with the bid) or
+    `test` (alternate days since `tuning.test_start`; `manager.py` sets the winner once each has 7
+    settled YouTube videos). It tells them apart by the title, so keep "Guess the bid?" and "right now" there.
+- `voice.py` narrates the videos when `config.json` `voice` names a Kokoro speaker (e.g. `am_michael`);
+  `off` means silent. The model files are in `../voice/`, outside the repo. Any failure gives a silent
+  video. Don't use macOS `say`: check Apple's licence for its system voices before any business use.
   - `--sample` reads `sample_data/sample_lots.json`, which is not in this repo; a copy is in
     the parent folder. Use `--file`, `--today`, `--count` or `--no-video` for other test runs.
   - Any run writes into `out/<date>/` and the state files. Run tests in a scratch copy so
@@ -43,8 +51,8 @@ them, and hands those posts to Buffer for publishing.
   70% median YouTube views (public channel feed, kept in `state/youtube_views.json`), 30% new bidders
   gained after posting (each needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
   finds credentials (`ANTHROPIC_API_KEY` in the local key file, or `ant auth login`), Claude
-  (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It must never change
-  `publish_mode`, posting volume or anything outside `tuning`. The generator writes
+  (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It also settles the `tuning.opening` test. It must never
+  change `publish_mode`, posting volume or anything outside `tuning`. The generator writes
   `state/feed_stats.json` for it.
 - `publish.py` reads today's manifest and creates Buffer posts (YouTube, Instagram, TikTok)
   through Buffer's GraphQL API (`BUFFER_API_KEY`). Instagram is sent as a Reel; if Buffer refuses
