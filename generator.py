@@ -786,46 +786,6 @@ def time_left(end, now):
     return f"{days} days left", ""
 
 
-def more_html(more, now, e, snapshot):
-    if not more:
-        return ""
-    cats = sorted({categorize(m["title"])[0] for m in more})
-    chips = ['<button class="chip on" data-cat="">All</button>'] + [
-        f'<button class="chip" data-cat="{e(c)}">{e(c.title())}</button>' for c in cats]
-    rows = []
-    for m in more:
-        end = parse_date(m.get("closes"))
-        left, hot = time_left(end, now)
-        bid = f"${m['bid']:,.0f}" if m["bid"] else "No bids"
-        if not is_fresh(m, snapshot, now):
-            left, hot = f"Last seen {seen_text(m, snapshot)}, availability unconfirmed", ""
-            bid = bid if m["bid"] else "See listing"
-        meta = " · ".join(p for p in [left, m["place"]] if p)
-        m = {**m, "category": categorize(m["title"])[0]}
-        thumb = (f'<img class="thumb" src="img/{e(m["img"])}" alt="" width="96" height="72" loading="lazy">'
-                 if m.get("img") else f'<span class="thumb none">{e(m["category"][:1])}</span>')
-        rows.append(f"""
-      <a class="row" data-cat="{e(m['category'])}" href="{e(m['url'])}" rel="noopener" target="_blank">
-        {thumb}
-        <span class="rmain">
-          <span class="rcat">{e(m['category'])}</span>
-          <span class="rtitle">{e(m['title'])}</span>
-          <span class="rmeta{' hot' if hot else ''}">{e(meta)}</span>
-        </span>
-        <span class="rbid">{e(bid)}<span class="rgo" aria-hidden="true">&rarr;</span></span>
-      </a>""")
-    return f"""
-  <section class="more" id="more">
-    <div class="sechead">
-      <h2>More lots closing soon</h2>
-      <p>Not today's pick? {len(more)} more lots, soonest first.</p>
-    </div>
-    <div class="chips" role="toolbar" aria-label="Filter by category">{''.join(chips)}</div>
-    <div class="rows">{''.join(rows)}
-    </div>
-  </section>"""
-
-
 def signup_html(cfg, e):
     """Email signup box. Shown only once config.json has newsletter_form (a Beehiiv subscribe form ID)."""
     form_id = str(cfg.get("newsletter_form") or "").strip().lower()
@@ -834,8 +794,8 @@ def signup_html(cfg, e):
     return f"""
   <section class="signup" id="signup">
     <div class="signup-text">
-      <h2>Get the best lots by email</h2>
-      <p>The best government auction finds, free in your inbox. Unsubscribe anytime.</p>
+      <h2>Get the weekly picks</h2>
+      <p>A free roundup of government auction finds. Unsubscribe anytime.</p>
     </div>
     <div class="signup-form">
       <script async src="https://subscribe-forms.beehiiv.com/v3/loader.js" data-beehiiv-form="{form_id}"></script>
@@ -847,41 +807,61 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
     from html import escape as e
     more = list(more)
     today = now.strftime("%Y-%m-%d")
-    cards = []
-    for x in entries:
+    from seo import STATES, state_of
+    entries = list(entries)
+    picks, others, categories, states = [], [], set(), set()
+    for i, x in enumerate(entries + more):
+        fresh = is_fresh(x, snapshot, now)
+        featured = i < len(entries) and fresh and x["posted"] == today
         end = parse_date(x.get("closes"))
-        closes = end.strftime("%a, %b %-d") if end else "See listing"
+        closes = end.strftime("%b %-d") if end else "See listing"
         left, hot = time_left(end, now)
         bid = f"${x['bid']:,.0f}" if x["bid"] else "No bids yet"
         bidders = x.get("bidders") or 0
         bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Be the first"
         label = "current bid"
-        if not is_fresh(x, snapshot, now):
-            left, hot = "Availability unconfirmed", ""
+        if not fresh:
             label = f"last bid we saw, {seen_text(x, snapshot)}"
             if not x["bid"]:
                 bid, bid_note, label = "See listing", f"no bids when we looked {seen_text(x, snapshot)}", ""
-        new = '<span class="tag new">New today</span>' if x["posted"] == today else ""
         cat = categorize(x["title"])[0]
-        left_html = f'<span class="left{" hot" if hot else ""}">{e(left)}</span>' if left else ""
-        cards.append(f"""
-    <article class="card">
-      <a class="photo" href="{e(x['url'])}" rel="noopener" target="_blank">
-        <img src="img/{e(x['img'])}" alt="{e(x['title'])}" loading="lazy">
-        <span class="tags"><span class="tag cat">{e(cat)}</span>{new}</span>
-      </a>
+        state = state_of(x) or ""
+        categories.add(cat)
+        if state:
+            states.add(state)
+        photo = (f'<img src="img/{e(x["img"])}" alt="{e(x["title"])}" loading="{"eager" if i < 3 else "lazy"}">'
+                 if x.get("img") else '<span>See listing for photos</span>')
+        if fresh:
+            timing = f'<span class="{"hot" if hot else "closing"}">{e(left)} · {e(closes)}</span>' if end else "See listing"
+        else:
+            timing = f'<span>Availability unconfirmed · Last seen {e(seen_text(x, snapshot))}</span>'
+        url = e(safe_url(x.get("url")))
+        truck = "truck pickup" if is_pickup(x["title"]) else ""
+        keywords = f"{x['title']} {x['place']} {STATES.get(state, '')} {cat} {truck} {x['lot']}"
+        card = f"""
+    <article class="card" data-id="{e(x['lot'])}" data-search="{e(keywords)}" data-cat="{e(cat)}" data-state="{state}"
+             data-end="{e(x.get('closes') or '')}" data-bid="{float(x['bid']) if fresh and x['bid'] else ''}">
+      <a class="photo" href="{url}" rel="noopener" target="_blank" aria-label="View {e(x['title'])} at GSA Auctions">{photo}</a>
+      <button type="button" class="save" aria-label="Save {e(x['title'])}" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
+        <div class="category">{e(cat)}</div>
         <h3>{e(x['title'])}</h3>
+        <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>{e(x['place'] or 'See listing')}</div>
         <div class="bidline"><span class="bid">{e(bid)}</span><span class="bidnote">{e(" · ".join(filter(None, [label, bid_note])))}</span></div>
-        <dl>
-          <div><dt>Closes</dt><dd>{e(closes)}{left_html}</dd></div>
-          <div><dt>Location</dt><dd>{e(x['place'] or 'See listing')}</dd></div>
-        </dl>
-        <a class="btn" href="{e(x['url'])}" rel="noopener" target="_blank">View &amp; bid <span aria-hidden="true">&rarr;</span></a>
-        <p class="src">Opens the official listing on gsaauctions.gov</p>
+        <div class="timing">{timing}</div>
+        <a class="btn" href="{url}" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
-    </article>""")
-    picks = "".join(cards) or '<p class="empty">No picks open right now. Check back tomorrow morning.</p>'
+    </article>"""
+        if featured:
+            picks.append(card)
+        else:
+            others.append((not fresh, x.get("closes") or "9999", card))
+    options = "".join(f'<option value="{e(c)}">{e(c.title())}</option>' for c in sorted(categories))
+    places = "".join(f'<option value="{st}">{e(STATES[st])}</option>' for st in sorted(states, key=STATES.get))
+    signup = signup_html(cfg, e)
+    email = '<a class="email" href="#signup">Weekly picks</a>' if signup else ""
+    css = (ROOT / "homepage.css").read_text()
+    js = (ROOT / "homepage.js").read_text()
     brand = e(cfg["brand"].title().replace("'S", "'s"))
     handle = cfg["handle"].lstrip("@")
     socials = [("Instagram", f"https://www.instagram.com/{handle}/"),
@@ -894,7 +874,7 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
     read_at = parse_date(snapshot) if full_time(snapshot) else None
     updated = f"Bids as of {read_at.strftime('%a, %b %-d, %-I:%M %p ET')}" if read_at else "Check each listing for the current bid"
     site_url = cfg.get("site_url", "")
-    more_link = '<a class="jump" href="#more">See more lots &darr;</a>' if more else ""
+
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -912,116 +892,52 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
 <link rel="canonical" href="{e(site_url)}/">
 <meta property="og:url" content="{e(site_url)}/">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-  @font-face {{ font-family:"Display"; src:url(assets/display-black.woff) format("woff"); font-weight:900; font-display:swap; }}
-  @font-face {{ font-family:"InterB"; src:url(assets/inter-bold.woff) format("woff"); font-weight:700; font-display:swap; }}
-  :root {{ --navy:#0b1f3a; --navy2:#0f2a4d; --panel:#132f55; --line:#1d3d68; --cream:#f7f0de; --gold:#ffc43d;
-           --red:#e03b3c; --muted:#9fb3cf; --radius:18px; }}
-  * {{ box-sizing:border-box; }}
-  html {{ scroll-behavior:smooth; }}
-  body {{ margin:0; color:var(--cream); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-          background:radial-gradient(1200px 500px at 50% -120px, #1b3d6c 0%, var(--navy) 60%) no-repeat, var(--navy);
-          -webkit-font-smoothing:antialiased; }}
-  a {{ color:inherit; }}
-  .hero {{ max-width:1040px; margin:0 auto; }}
-  .hero img {{ display:block; width:100%; height:auto; }}
-  @media (min-width:1060px) {{ .hero {{ margin-top:18px; }} .hero img {{ border-radius:20px; box-shadow:0 18px 40px rgba(0,0,0,.45); }} }}
-  .sr {{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }}
-  .wrap {{ max-width:1040px; margin:0 auto; padding:0 18px; }}
-  .tagline {{ margin:18px 0 0; color:var(--cream); font:700 clamp(17px,4.4vw,22px)/1.3 "InterB",-apple-system,sans-serif; text-align:center; }}
-  .meta {{ display:flex; flex-wrap:wrap; gap:8px 14px; align-items:center; justify-content:center; margin:10px 0 30px; font-size:13px; color:var(--muted); }}
-  .live {{ display:inline-flex; align-items:center; gap:7px; }}
-  .live::before {{ content:""; width:8px; height:8px; border-radius:50%; background:#3ddc84; box-shadow:0 0 0 4px rgba(61,220,132,.18); }}
-  .jump {{ color:var(--gold); text-decoration:none; font-weight:700; }}
-  .sechead {{ margin:0 0 14px; }}
-  .sechead h2 {{ margin:0; font:900 24px/1.1 "Display",-apple-system,sans-serif; color:#fff; }}
-  .sechead p {{ margin:4px 0 0; color:var(--muted); font-size:14px; }}
-  .grid {{ display:grid; grid-template-columns:minmax(0,1fr); gap:20px; }}
-  @media (min-width:760px) {{ .grid {{ grid-template-columns:repeat(2,minmax(0,1fr)); }} }}
-  @media (min-width:1020px) {{ .grid {{ grid-template-columns:repeat(3,minmax(0,1fr)); }} }}
-  .card {{ background:linear-gradient(180deg,var(--panel),var(--navy2)); border:1px solid var(--line); border-radius:var(--radius);
-           overflow:hidden; display:flex; flex-direction:column; box-shadow:0 10px 30px rgba(0,0,0,.25); }}
-  .photo {{ position:relative; display:block; aspect-ratio:3/2; background:var(--line); overflow:hidden; }}
-  .photo img {{ width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease; }}
-  .card:hover .photo img {{ transform:scale(1.04); }}
-  .photo::after {{ content:""; position:absolute; inset:auto 0 0 0; height:40%; background:linear-gradient(transparent, rgba(11,31,58,.55)); }}
-  .tags {{ position:absolute; top:12px; left:12px; display:flex; gap:6px; z-index:1; }}
-  .tag {{ font:700 11px/1 "InterB",-apple-system,sans-serif; letter-spacing:.07em; text-transform:uppercase;
-          padding:7px 10px; border-radius:99px; }}
-  .cat {{ background:var(--gold); color:var(--navy); }}
-  .new {{ background:var(--red); color:#fff; }}
-  .tags {{ flex-wrap:wrap; right:12px; }}
-  .left {{ display:block; font-size:13px; font-weight:600; color:var(--muted); }}
-  .left.hot {{ color:#ff8f8f; }}
-  .src {{ margin:8px 0 0; text-align:center; font-size:12px; color:var(--muted); }}
-  .body {{ padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }}
-  h3 {{ margin:0 0 10px; font:700 19px/1.25 "InterB",-apple-system,sans-serif; color:#fff; }}
-  .bidline {{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:12px; }}
-  .bid {{ font:900 34px/1 "Display",-apple-system,sans-serif; color:var(--gold); font-variant-numeric:tabular-nums; }}
-  .bidnote {{ font-size:13px; color:var(--muted); }}
-  dl {{ display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 16px; padding-top:12px; border-top:1px solid var(--line); }}
-  dt {{ font-size:11px; color:var(--muted); letter-spacing:.07em; text-transform:uppercase; }}
-  dd {{ margin:2px 0 0; font-weight:600; }}
-  .btn {{ margin-top:auto; display:flex; justify-content:center; gap:8px; background:var(--gold); color:var(--navy);
-          font:700 16px/1 "InterB",-apple-system,sans-serif; text-decoration:none; padding:15px; border-radius:12px;
-          box-shadow:0 4px 0 #c9922a; transition:transform .1s, box-shadow .1s; white-space:nowrap; }}
-  .btn:active {{ transform:translateY(3px); box-shadow:0 1px 0 #c9922a; }}
-  .empty {{ color:var(--muted); text-align:center; padding:40px 0; }}
-  .more {{ margin-top:44px; }}
-  .signup {{ margin-top:40px; padding:22px 20px; border-radius:var(--radius); border:1px solid var(--gold);
-             background:linear-gradient(135deg, rgba(255,196,61,.14), rgba(224,59,60,.10)); display:grid; gap:12px; }}
-  @media (min-width:760px) {{ .signup {{ grid-template-columns:1fr 1fr; align-items:center; }} }}
-  .signup h2 {{ margin:0; font:900 24px/1.1 "Display",-apple-system,sans-serif; color:#fff; }}
-  .signup p {{ margin:6px 0 0; color:var(--muted); font-size:14px; }}
-  .signup-form {{ min-height:48px; }}
-  /* Beehiiv hides its form for someone who already signed up; say so instead of an empty box */
-  .signup-form:has(script[data-bhv-suppressed])::after {{ content:"You're on the list. Thanks for signing up!";
-    display:block; padding:14px 0; color:var(--gold); font-weight:700; }}
-  .chips {{ display:flex; gap:8px; overflow-x:auto; padding:2px 0 10px; margin-bottom:6px; scrollbar-width:none; }}
-  .chips::-webkit-scrollbar {{ display:none; }}
-  .chip {{ flex:none; border:1px solid var(--line); background:var(--navy2); color:var(--cream); font:600 13px/1 -apple-system,sans-serif;
-           padding:10px 15px; border-radius:99px; cursor:pointer; }}
-  .chip.on {{ background:var(--gold); border-color:var(--gold); color:var(--navy); }}
-  .rows {{ display:grid; gap:8px; }}
-  @media (min-width:760px) {{ .rows {{ grid-template-columns:1fr 1fr; }} }}
-  .row {{ display:flex; gap:12px; align-items:center; justify-content:space-between; background:var(--navy2);
-          border:1px solid var(--line); border-radius:14px; padding:10px 14px 10px 10px; text-decoration:none; transition:border-color .15s, background .15s; }}
-  .row:hover {{ border-color:var(--gold); background:var(--panel); }}
-  .row[hidden] {{ display:none; }}
-  .rmain {{ display:grid; gap:2px; min-width:0; flex:1; }}
-  .thumb {{ flex:none; width:96px; height:72px; border-radius:10px; object-fit:cover; background:var(--line); }}
-  .thumb.none {{ display:grid; place-items:center; font:900 28px/1 "Display",-apple-system,sans-serif; color:var(--gold); }}
-  .rcat {{ font:700 10px/1.2 "InterB",-apple-system,sans-serif; letter-spacing:.08em; color:var(--gold); text-transform:uppercase; }}
-  .rtitle {{ font-weight:700; color:#fff; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }}
-  .rmeta {{ font-size:13px; color:var(--muted); }}
-  .rmeta.hot {{ color:#ff8f8f; }}
-  .rbid {{ flex:none; text-align:right; font:900 17px/1 "Display",-apple-system,sans-serif; color:var(--gold); font-variant-numeric:tabular-nums; }}
-  .rgo {{ display:block; margin-top:6px; font-size:18px; }}
-  footer {{ margin-top:56px; padding:28px 0 48px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }}
-  .social {{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px; }}
-  .social a {{ text-decoration:none; color:var(--cream); border:1px solid var(--line); padding:9px 14px; border-radius:99px; font-weight:600; }}
-  .social a:hover {{ border-color:var(--gold); }}
-  footer p {{ max-width:680px; margin:0 0 8px; }}
-</style>
+<style>{css}</style>
 </head>
 <body>
-<header class="hero">
-  <picture>
-    <source type="image/webp" srcset="assets/banner-1000.webp 1000w, assets/banner-2000.webp 2000w" sizes="(min-width:1060px) 1040px, 100vw">
-    <img src="assets/banner-1000.jpg" srcset="assets/banner-1000.jpg 1000w, assets/banner-2000.jpg 2000w"
-         sizes="(min-width:1060px) 1040px, 100vw" width="2000" height="667"
-         alt="Uncle Sam's Garage Sale: government auctions">
-  </picture>
+<svg class="icons" aria-hidden="true"><defs>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+</defs></svg>
+<header>
+ <div class="mast wrap">
+  <h1><picture>
+    <source type="image/webp" srcset="assets/banner-1000.webp 1000w, assets/banner-2000.webp 2000w" sizes="(max-width:760px) 100vw, 460px">
+    <img src="assets/banner-1000.jpg" width="2000" height="667" alt="{brand} — government auctions">
+  </picture></h1>
+  <div class="tools">
+    <nav aria-label="Main"><a href="browse/">Browse all</a><a href="how-it-works/">How to bid</a>{email}
+      <button id="saved" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg>Saved <span id="number">0</span></button>
+    </nav>
+    <label class="search" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="query" type="search" placeholder="Search by item, city or lot" aria-label="Search picks by item, city or lot number">
+    </label>
+  </div>
+ </div>
 </header>
+<main class="wrap">
+  <div class="filters" hidden>
+    <select id="category" aria-label="Category"><option value="">All categories</option>{options}</select>
+    <select id="state" aria-label="Pickup state"><option value="">All states</option>{places}</select>
+    <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="end">Closing soon</option><option value="low">Bid low to high</option><option value="high">Bid high to low</option></select>
+    <button id="reset" hidden>Clear filters</button>
+    <div class="meta"><span>{open_count}</span> · {e(updated)}</div>
+  </div>
+  <noscript>{open_count} · {e(updated)}</noscript>
+  <div id="notice" role="status"></div>
+  <section id="featured"{"" if picks else " hidden"}>
+    <div class="title"><h2>Today’s picks</h2><a href="#more"{"" if others else " hidden"}>More lots ↓</a></div>
+    <div class="grid">{''.join(picks)}</div>
+  </section>
+  {signup}
+  <section id="more">
+    <div class="title"><h2 id="heading" aria-live="polite">More auction finds</h2><a href="browse/">All auctions ↗</a></div>
+    <div class="grid">{''.join(c for _, _, c in sorted(others))}</div>
+    <p id="empty"{' hidden' if others or picks else ''}>No lots to show. Try browsing by state or category.</p>
+  </section>
+  <a class="directory" href="browse/">Browse all auctions by state or category →</a>
+</main>
 <div class="wrap">
-  <h1 class="sr">{brand}</h1>
-  <p class="tagline">Government auction finds worth a look, picked every morning.</p>
-  <div class="meta"><span class="live">{e(updated)}</span><span>{open_count}</span>{more_link}</div>
-  <section>
-    <div class="sechead"><h2>Today's picks</h2><p>Tap a lot to see photos and bid on the official GSA site. <a class="jump" href="how-it-works/">New to this?</a></p></div>
-    <div class="grid">{picks}
-    </div>
-  </section>{signup_html(cfg, e)}{more_html(more, now, e, snapshot)}
   <footer>
     <div class="social">{social_links}</div>
     <p><a href="how-it-works/">How to buy</a> · <a href="como-funciona/">Cómo comprar</a> · <a href="browse/">Browse every open lot by category or state</a> · <a href="advertise/">Advertise with us</a></p>
@@ -1030,16 +946,7 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
     <p>Bids and closing dates are from when the page was last updated and may have changed. Check the listing before you bid.</p>
   </footer>
 </div>
-<script>
-  document.querySelectorAll('.chip').forEach(function (b) {{
-    b.addEventListener('click', function () {{
-      document.querySelectorAll('.chip').forEach(function (x) {{ x.classList.toggle('on', x === b); }});
-      document.querySelectorAll('.row').forEach(function (r) {{
-        r.hidden = !!b.dataset.cat && r.dataset.cat !== b.dataset.cat;
-      }});
-    }});
-  }});
-</script>
+<script>{js}</script>
 </body>
 </html>
 """
