@@ -30,7 +30,7 @@ def card(l, posted="2026-12-25", **extra):
     return {**g.site_entry(l, posted, "x.jpg"), **extra}
 
 
-class Site(unittest.TestCase):
+class SiteCase(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.dir = Path(self.tmp.name)
@@ -46,6 +46,8 @@ class Site(unittest.TestCase):
         block = html[html.index(f"preview/{n}"):]
         return re.search(r'class="bid">([^<]+)', block)[1], re.search(r'class="bidnote">([^<]+)', block)[1]
 
+
+class Site(SiteCase):
     def test_changed_bid_is_the_same_on_home_and_search_pages(self):
         now_lot = lot(1, bid=12100, bidders=9)
         cards, html = self.build([card(lot(1, bid=5800))], [now_lot])
@@ -78,6 +80,8 @@ class Site(unittest.TestCase):
         old = card(lot(1, bid=5000), seen="2026-12-26T08:02")
         cards, html = self.build([old, card(lot(2))], [lot(2, bid=700)])
         self.assertEqual(self.home_bid(html, 1), ("$5,000", "last bid we saw, Dec 26 · 3 bidders"))
+        self.assertIn("Availability unconfirmed", html)
+        self.assertIn("<span>1 open lot</span>", html)
         self.assertEqual(self.home_bid(html, 2)[1], "current bid · 3 bidders")
 
     def test_old_card_without_seen_uses_its_post_date(self):
@@ -112,11 +116,71 @@ class Tracking(unittest.TestCase):
         self.assertEqual(sold.final_view({"bid": 700, "bidders": 2})["bid"], 700)
 
 
-class Email(unittest.TestCase):
-    def test_lots_missing_from_the_latest_feed_are_left_out(self):
-        fresh, stale = card(lot(1), seen="2026-12-28T08:02"), card(lot(2, "2019 Ram 2500"), seen="2026-12-26T08:02")
-        chosen, _ = newsletter.pick([fresh, stale], NOW, 8, 2)
-        self.assertEqual([e["lot"] for _, _, e in chosen], [fresh["lot"]])
+class Unconfirmed(SiteCase):
+    """Astra's six cases (bridge discussion 229121f4): a lot is open and its bid current only if the latest feed listed it today."""
+    LATER = datetime(2026, 12, 28, 12, 0)
+
+    def check(self, cards, html, n, fresh, now=NOW):
+        """The card, the open count and the email must all agree."""
+        note = self.home_bid(html, n)[1]
+        self.assertEqual(note.startswith("current bid") or note == "current bid · Be the first", fresh, note)
+        chosen, _ = newsletter.pick(cards, g.load_snapshot(self.dir), now, 8, 2)
+        self.assertEqual(g.lot_id(lot(n)) in [e["lot"] for _, _, e in chosen], fresh)
+
+    def test_1_only_card_is_two_days_old(self):
+        old = card(lot(1, bid=5000), seen="2026-12-26T08:02:00", confirmed=True)
+        for feed in ([], [lot(9)]):
+            cards, html = self.build([old], feed)
+            self.check(cards, html, 1, False)
+            self.assertEqual(self.home_bid(html, 1), ("$5,000", "last bid we saw, Dec 26 · 3 bidders"))
+            self.assertIn("No lots confirmed open right now", html)
+
+    def test_2_rebuild_the_next_day_without_a_feed(self):
+        cards, _ = self.build([card(lot(1))], [lot(1)], now=datetime(2026, 12, 27, 8, 2))
+        tomorrow, html = self.build(cards, None)
+        self.assertEqual(tomorrow, cards)
+        self.check(tomorrow, html, 1, False)
+        self.assertIn("Bids as of Sun, Dec 27, 8:02 AM ET", html)
+        self.assertIn("No lots confirmed open right now", html)
+
+    def test_3_two_feeds_on_one_day(self):
+        cards, _ = self.build([card(lot(1)), card(lot(2, "2019 Ram 2500"))], [lot(1), lot(2, "2019 Ram 2500")])
+        cards, html = self.build(cards, [lot(2, "2019 Ram 2500")], now=self.LATER)
+        self.check(cards, html, 1, False, self.LATER)
+        self.check(cards, html, 2, True, self.LATER)
+        self.assertEqual(self.home_bid(html, 1)[1], "last bid we saw, Dec 28, 8:02 AM · 3 bidders")
+        self.assertIn("<span>1 open lot</span>", html)
+
+    def test_4_empty_feed_after_a_good_one_the_same_day(self):
+        cards, html = self.build([card(lot(1))], [lot(1)], more=[card(lot(2, "2019 Ram 2500"))])
+        self.check(cards, html, 1, True)
+        cards, html = self.build(cards, [], now=self.LATER)
+        saved_more = json.loads((self.dir / "more.json").read_text())
+        self.assertEqual([c["confirmed"] for c in cards + saved_more], [False, False])
+        self.check(cards + saved_more, html, 1, False, self.LATER)
+        self.assertIn("No lots confirmed open right now", html)
+        self.assertIn("Last seen", html[html.index('id="more"'):])
+
+    def test_5_missing_lot_comes_back_with_the_same_bid(self):
+        cards, _ = self.build([card(lot(1))], [lot(1)], now=datetime(2026, 12, 26, 8, 2))
+        cards, html = self.build(cards, [lot(9)], now=datetime(2026, 12, 27, 8, 2))
+        self.check(cards, html, 1, False, datetime(2026, 12, 27, 8, 2))
+        cards, html = self.build(cards, [lot(1)])
+        self.check(cards, html, 1, True)
+        self.assertIn("<span>1 open lot</span>", html)
+
+    def test_6_old_card_without_seen_and_old_card_without_bids(self):
+        legacy, no_bids = card(lot(1)), card(lot(2, bid=0, bidders=0), seen="2026-12-26T08:02:00", confirmed=True)
+        cards, html = self.build([legacy, no_bids], None)
+        self.check(cards, html, 1, False)
+        self.check(cards, html, 2, False)
+        self.assertEqual(self.home_bid(html, 2), ("See listing", "no bids when we looked Dec 26"))
+        self.assertIn("Check each listing for the current bid", html)
+
+    def test_more_lots_from_this_run_are_confirmed(self):
+        _, html = self.build([], [lot(2)], more=[card(lot(2))])
+        self.assertIn("<span>1 open lot</span>", html)
+        self.assertNotIn("Last seen", html)
 
 
 if __name__ == "__main__":

@@ -148,7 +148,7 @@ def make_followups(tracked, now, out_dir, cfg, limit=1):
     for lid in [k for k, t in tracked.items() if closed(t, now) and parse_date(t["closes"]).date() < done_cut]:
         del tracked[lid]
     ready = [(lid, t) for lid, t in tracked.items() if closed(t, now) and not t["followup"] and final_view(t)["bid"]]
-    ready.sort(key=lambda x: -x[1]["bid"])
+    ready.sort(key=lambda x: -final_view(x[1])["bid"])
     manifest = []
     for n, (lid, record) in enumerate(ready[:limit], 1):
         t = final_view(record)

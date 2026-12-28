@@ -44,7 +44,8 @@ changing captions, videos, the site or the email.
   ownership check for the project Google account; deleting it un-verifies the site). `docs/robots.txt`
   and `docs/sitemap.xml` are static. The page lists recent picks that are still
   open, each with a button to its gsaauctions.gov listing. Every run refreshes their bids and closing times from the
-  feed (`refresh_entry()`); `seen` is when we read them, and a lot missing from the feed shows "last bid we saw" with its date.
+  feed (`refresh_entry()`); `seen` is when we read them and `docs/snapshot.json` when that feed was read. Only a lot the latest feed listed,
+  read today (`is_fresh()`), counts as open, says "current bid" or enters the email. Others show "last bid we saw" and "Availability unconfirmed".
   Never rebuild a page with figures newer or older than its label. The log prints `BID CONFLICT` if a page disagrees with the feed. Lots drop off once they close, or 14
   days after posting. Instagram, TikTok and YouTube Shorts don't make caption links clickable, so
   the captions and images say "link in bio" and the profiles link to this page. Test runs write

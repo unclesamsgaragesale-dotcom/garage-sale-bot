@@ -16,7 +16,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 
-from generator import categorize, fetch_photo, is_dull, parse_date, safe_url
+from generator import categorize, fetch_photo, is_dull, is_fresh, load_snapshot, parse_date, safe_url
 
 ROOT = Path(__file__).resolve().parent
 IMG_DIR = ROOT / "docs" / "email-img"   # served by the site, so email apps can load the photos
@@ -29,14 +29,14 @@ def load(name):
     return json.loads(path.read_text()) if path.exists() else []
 
 
-def pick(entries, now, count, min_days):
+def pick(entries, snapshot, now, count, min_days):
+    """Only lots the latest feed listed today. Choosing nothing is right when nothing is confirmed."""
     seen, ranked = set(), []
-    newest = max((e.get("seen", "")[:10] for e in entries), default="")
     for e in entries:
         if e["lot"] in seen or is_dull(e["title"]):
             continue
         seen.add(e["lot"])
-        if e.get("seen", "")[:10] < newest:         # missing from the latest feed: its bid may be days old
+        if not is_fresh(e, snapshot, now):
             continue
         end = parse_date(e.get("closes"))
         if end is None or (end.date() - now.date()).days < min_days:
@@ -108,9 +108,9 @@ def main():
     cfg = json.loads((ROOT / "config.json").read_text())
     site_url = cfg.get("site_url", "").rstrip("/")
     now = datetime.now()
-    chosen, top = pick(load("lots.json") + load("more.json"), now, args.count, args.min_days)
+    chosen, top = pick(load("lots.json") + load("more.json"), load_snapshot(ROOT / "docs"), now, args.count, args.min_days)
     if not chosen:
-        raise SystemExit("No open lots with enough time left. Run after the daily update.")
+        raise SystemExit("No lots confirmed open today with enough time left, so there is no draft. Run it after the daily update.")
 
     first = top["title"]
     subjects = [
