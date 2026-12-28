@@ -826,8 +826,8 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
         left, hot = time_left(end, now)
         bid = f"${x['bid']:,.0f}" if x["bid"] else "No bids yet"
         bidders = x.get("bidders") or 0
-        bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Be the first"
-        label = "current bid"
+        bid_note = f"{bidders} bidder{'s' if bidders != 1 else ''}" if x["bid"] else "Check the opening bid at GSA"
+        label = "current bid" if x["bid"] else ""
         if not fresh:
             label = f"last bid we saw, {seen_text(x, snapshot)}"
             if not x["bid"]:

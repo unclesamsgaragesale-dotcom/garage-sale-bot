@@ -96,6 +96,7 @@ footer p{max-width:800px;margin-top:12px}
  .filters{padding:12px 0;gap:6px}
  select{flex:1;padding:0 4px;font-size:13px}
  #category{flex:1.2}
+ #reset{flex-basis:100%;text-align:left;min-height:36px;font-size:14px}
  .meta{font-size:12px;margin-top:4px}
  .title{margin:18px 0 12px}
  h2{font-size:25px}
