@@ -24,13 +24,13 @@ changing captions, videos, the site or the email.
   - With `youtube_truck_first`, the best open pickup is the day's first post, because `publish.py`
     gives YouTube only the first one. Off since 2026-12-28: across all platforms, pickups had a few big
     hits but typically did no better than other lots.
-  - `tuning.opening` is how videos open: `guess` ("Guess the bid?"), `price` (leads with the bid) or
-    `test` (alternate days since `tuning.test_start`; `manager.py` sets the winner once each has 7
-    settled YouTube videos). It tells them apart by the title, so keep "Guess the bid?" and "right now" there.
+  - `tuning.opening` is how videos open: `story` (Uncle Sam's personality, from `story.py`), `guess` (plain "Guess
+    the bid?") or `test` (alternating posts since 2026-12-29). `manager.py` picks the winner on TikTok watch time
+    after 20 narrated posts of each. Don't change either style during the test.
+- `story.py` writes the personality lines only from facts in the listing (agency, mileage, faults, bidders, bid).
 - `roundup.py` (called by the generator on `roundup_day`, 6 = Saturday) makes a short of 3 to 5 pickups
   with current bids under the lowest of `roundup_limits` that finds enough. It goes first in the manifest
-  (`"kind": "roundup"`), so it takes that day's YouTube slot. Its title must not contain "right now" or
-  "Guess the bid?", or `manager.py` would count it in the opening test.
+  (`"kind": "roundup"`), so it takes that day's YouTube slot.
 - `voice.py` narrates the videos when `config.json` `voice` names a Kokoro speaker (e.g. `am_michael`);
   `off` means silent. The model files are in `../voice/`, outside the repo. Any failure gives a silent
   video. Don't use macOS `say`: check Apple's licence for its system voices before any business use.
@@ -58,7 +58,7 @@ changing captions, videos, the site or the email.
   unsold if its hidden reserve isn't met.
 - `manager.py` runs every morning before the generator. It moves `config.json` `tuning.category_bonus`
   (score points per category, at most 2 a day, within ±15) toward categories whose posts did best:
-  70% median views (YouTube from its public feed, kept in `state/youtube_views.json`; TikTok and Instagram
+  70% median views and TikTok watch time (YouTube from its public feed, kept in `state/youtube_views.json`; TikTok and Instagram
   from `state/metrics.json`), 30% new bidders
   gained after posting (each needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
   finds credentials (`ANTHROPIC_API_KEY` in the local key file, or `ant auth login`), Claude

@@ -11,7 +11,11 @@ resellers and bargain hunters. Many read Spanish.
 **Promise:** a new find every morning, with the real current bid.
 
 ## Voice
-- Plain, short, a little dry. A knowledgeable friend at the auction, not a salesman.
+- Dry, curious and a little sarcastic: a friend who can't believe what the government is getting rid of.
+  "Uncle Sam is cleaning out his garage again." "$760. Not a typo." "Follow. He's got more."
+- The joke is on Uncle Sam or the item, never on the viewer, the agency's people or anyone's misfortune.
+- Every line must be true of that lot, from its listing: the agency, mileage, faults, bidders, bid. No invented
+  comparisons ("worth $40,000"), no "seized" or "confiscated" unless the listing says so. Say the bad news too.
 - Lead with the thing and the number: "2017 Ford F-150. $2,100 right now."
 - No hype ("INSANE deal"), no pressure ("last chance"), no political jokes.
 - Bids are always "current bid", "right now" or "at least". Never "price", "sold for",

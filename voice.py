@@ -17,6 +17,9 @@ ONES = ("zero one two three four five six seven eight nine ten eleven twelve thi
 TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
 
 
+NOUNS = {"truck", "trailer", "boat", "tractor", "loader", "forklift", "backhoe", "van", "bus", "excavator", "crane"}
+
+
 def number(n):
     if n < 20:
         return ONES[n]
@@ -65,17 +68,20 @@ def spoken_name(title, max_words=5):
     t = re.sub(r"\([^)]*\)", " ", t)
     # trim codes nobody says out loud
     t = re.sub(r"\b([46]\s?x\s?[246]|[42A]WD|(super\s?crew|supercrew|crew|double|quad|extended|ext|king|super)\s+cab|"
-               r"XLT?|HD|[24]\s?dr|sdn|SE)\b", " ", t, flags=re.I)
+               r"XLT?|HD|[24]\s?(?:dr|door)|sdn|SE|LS|inc|super\s?duty|heavy\s?duty|pickup(?:\s+truck)?)\b", " ", t, flags=re.I)
     t = re.sub(r"\bF[- ]?([1-7])50\b", lambda m: f"F {ONES[int(m.group(1))]} fifty", t, flags=re.I)
     t = re.sub(r"\b(\d{4})(HD)?\b", lambda m: pairs(int(m.group(1))), t)
     words = re.sub(r"[^\w\s'-]", " ", t).split()
-    # cut before trim codes; number words don't count towards the limit
+    noun = words[-1].lower() if words and words[-1].lower() in NOUNS else None
+    # number words don't count towards the limit
     out, count = [], 0
     for w in words:
         count += w.lower() not in ONES + TENS + ["hundred", "thousand", "oh"]
         if count > max_words:
             break
         out.append(w.title() if w.isupper() and len(w) > 3 else w)
+    if noun and noun not in " ".join(out).lower():      # "Ford F-800 Dump" -> "... Dump Truck"
+        out.append(noun)
     return " ".join(out)
 
 

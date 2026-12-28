@@ -187,12 +187,16 @@ def nice_title(raw):
     return " ".join(words)
 
 
+WHOLE_WORDS = {"van", "bus", "atv", "utv", "suv", "ford"}
+
+
 def categorize(name):
     low = " " + str(name).lower() + " "
     if any(w in low for w in PARTS_WORDS):
         return DEFAULT_CATEGORY  # parts and accessories are not the vehicle itself
     for label, pts, keys in CATEGORIES:
-        if any(k in low for k in keys):
+        # short words must stand alone: "van" is also in "advanced", "bus" in "business"
+        if any(re.search(rf"\b{k}s?\b", low) if k in WHOLE_WORDS else k in low for k in keys):
             return label, pts
     return DEFAULT_CATEGORY
 
@@ -426,40 +430,42 @@ def is_pickup(name):
     return bool(TRUCK.search(name)) and categorize(name)[0] == "VEHICLE" and not is_dull(name)
 
 
-def opening_for(cfg, now, bid):
-    """How the video opens: "guess" ("Guess the bid?") or "price" (leads with the current bid).
-    config.json tuning.opening is "test" (alternate days) until manager.py picks the winner."""
-    choice = cfg.get("tuning", {}).get("opening", "guess")
-    if choice == "test":
-        choice = "price" if now.toordinal() % 2 else "guess"
-    return "price" if choice == "price" and bid else "guess"
+def opening_for(cfg, now, n):
+    """How post number n opens: "guess" (plain: "Guess the bid?") or "story" (Uncle Sam's personality,
+    story.py). config.json tuning.opening is "test" until manager.py picks the winner: posts then
+    alternate, and the order flips every day, so both kinds share the same days and time slots."""
+    choice = cfg.get("tuning", {}).get("opening", "story")
+    return ("story" if (now.toordinal() + n) % 2 else "guess") if choice == "test" else choice
 
 
-def voice_lines(lot, opening):
-    """What the voice says over the opening and over the price card."""
+def script_for(lot, opening, used=()):
+    """{"kind", "lines" (spoken over each scene), "headline" (on screen; None for the plain opening)}."""
+    import story
     import voice
-    name = voice.spoken_name(nice_title(lot.get("ItemName", "")))
-    bid = parse_money(lot.get("HighBidAmount"))
-    if opening == "price":
-        return f"This {name} is at {voice.money(bid)}.", "What will it go for? Follow for a new one every day."
-    if not bid:
-        return f"Guess the bid on this {name}.", "Nobody has bid yet. Follow for a new one every day."
-    return f"Guess the bid on this {name}.", f"It's at {voice.money(bid)}. Follow for a new one every day."
+    title = nice_title(lot.get("ItemName", ""))
+    bid, bidders = parse_money(lot.get("HighBidAmount")), int(lot.get("BiddersCount") or 0)
+    if opening == "story":
+        kind, lines, headline = story.tell(lot, title, categorize(lot.get("ItemName", ""))[0], bid, bidders, used)
+        return {"kind": kind, "lines": lines, "headline": headline}
+    name = voice.spoken_name(title)
+    second = f"It's at {voice.money(bid)}." if bid else "Nobody has bid yet."
+    return {"kind": "guess", "lines": (f"Guess the bid on this {name}.", f"{second} Follow for a new one every day."), "headline": None}
 
 
-def render_hook(lot, photo, size=(1080, 1920), opening="guess"):
+def render_hook(lot, photo, size=(1080, 1920), headline=None):
     """Opening frame of the short: the whole photo and a question. The "guess" opening keeps the
-    price for the next scene; the "price" opening leads with it."""
+    price for the next scene; with a `headline` (story.py) that line leads instead."""
     W, H = size
     cat, _ = categorize(lot.get("ItemName", ""))
     img = Image.new("RGB", size, NAVY)
     d = ImageDraw.Draw(img)
     M = 72
     y = 230                                                    # below the app's top bar
-    d.text((M, y), "UNCLE SAM IS SELLING", font=font("Inter-Bold.otf", 40), fill=GOLD)
+    title = nice_title(lot.get("ItemName", ""))
+    d.text((M, y), "UNCLE SAM'S GARAGE SALE" if headline else "UNCLE SAM IS SELLING", font=font("Inter-Bold.otf", 40), fill=GOLD)
     y += 66
     tf = font("InterDisplay-Black.otf", 88)
-    lines = wrap(d, nice_title(lot.get("ItemName", "")), tf, W - 2 * M, 3)
+    lines = wrap(d, headline or title, tf, W - 2 * M, 3)
     for line in lines:
         d.text((M, y), line, font=tf, fill=WHITE)
         y += 100
@@ -468,8 +474,11 @@ def render_hook(lot, photo, size=(1080, 1920), opening="guess"):
     pic = ImageOps.fit(photo, (W, ph), Image.LANCZOS) if photo else placeholder((W, ph), cat)
     img.paste(pic, (0, py))
     y = py + ph + 70
-    if opening == "price":
-        q, sub = f"${parse_money(lot.get('HighBidAmount')):,.0f} right now", "What will it go for? Comment your guess."
+    if headline:
+        for line in wrap(d, title, font("InterDisplay-Black.otf", 76), W - 2 * M, 2):
+            d.text((M, y), line, font=font("InterDisplay-Black.otf", 76), fill=GOLD)
+            y += 88
+        return img
     else:
         q, sub = "Guess the bid?", "Comment your guess, then keep watching."
     qf = fit_font(d, q, "InterDisplay-Black.otf", 120, W - 2 * M)
@@ -521,8 +530,15 @@ def make_video(hook_path, card_path, out_path, hook_s=3, card_s=5, lines=None, s
     return ok
 
 
+def video_info(path):
+    """(length in seconds, has sound), read from ffmpeg's description of the file."""
+    out = subprocess.run([shutil.which("ffmpeg"), "-hide_banner", "-i", str(path)], capture_output=True, text=True).stderr
+    m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", out)
+    return (round(int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3]), 1) if m else None), "Audio:" in out
+
+
 # ---------------------------------------------------------------- captions
-def captions(lot, cfg, opening="guess"):
+def captions(lot, cfg, script=None):
     name = nice_title(lot.get("ItemName", ""))
     cat, _ = categorize(lot.get("ItemName", ""))
     bid = parse_money(lot.get("HighBidAmount"))
@@ -541,19 +557,22 @@ def captions(lot, cfg, opening="guess"):
              "with or endorsed by the U.S. government. All bidding and purchases take place through the "
              "official government auction websites. Prices and availability are subject to change.")
     hook = HOOKS[cat]
-    question = (f"This {name} is at ${bid:,.0f} right now. What will it go for? 👇" if opening == "price"
-                else f"Guess what this {name} is going for 👇")
+    import story
+    headline = (script or {}).get("headline")
+    question = f"{headline} {name}. What would you pay? 👇" if headline else f"Guess what this {name} is going for 👇"
     short_name = clip(name, 42)
     a = "an" if short_name[:1].lower() in "aeiou" else "a"
     stop = "" if short_name.endswith("…") else "."
-    # manager.py tells the two openings apart by "Guess the bid?" / "right now" in the YouTube title
-    ask = f" ${bid:,.0f} right now" if opening == "price" else " Guess the bid?"
+    ask = " Guess the bid?"
     extra = cfg.get("tuning", {}).get("extra_tags", {}).get(cat, [])
     tag_list = list(dict.fromkeys(cfg["hashtags"] + CATEGORY_TAGS.get(cat, []) + extra))
     tags = " ".join(tag_list)
     follow = "Follow for a new government auction find every day."
 
-    facts = [name, bid_line, close_line]
+    listed = story.facts(lot)                    # what the seller admits, which most posts leave out
+    extra_facts = ([f"Miles: {listed['miles']:,} (per listing)"] if listed["miles"] else []) + \
+                  ([f"Heads up: {', '.join(short for _, short in listed['faults'])}"] if listed["faults"] else [])
+    facts = [name, bid_line, close_line, *extra_facts]
     if place:
         facts.append(f"Location: {place}")
     if agency:
@@ -573,9 +592,9 @@ def captions(lot, cfg, opening="guess"):
         "facebook": clip(long_link, LIMITS["facebook"]),
         "threads": clip(f"{short}\n\n{url}\nNot affiliated with GSA.", LIMITS["threads"]),
         "x": clip(f"{hook} {name}. {bid_line}.", LIMITS["x"] - 25) + " " + url,
-        "tiktok_title": clip(f"Uncle Sam is selling {a} {short_name}{stop}{ask}", LIMITS["tiktok_title"]),
+        "tiktok_title": clip(f"{headline} {short_name}", LIMITS["tiktok_title"]) if headline else clip(f"Uncle Sam is selling {a} {short_name}{stop}{ask}", LIMITS["tiktok_title"]),
         "tiktok": clip(long + "\n\n" + tags, LIMITS["tiktok"]),
-        "youtube_title": clip(f"The government is selling {a} {short_name}{stop}{ask}",
+        "youtube_title": clip(f"{headline} {short_name}", LIMITS["youtube_title"] - 8) + " #Shorts" if headline else clip(f"The government is selling {a} {short_name}{stop}{ask}",
                               LIMITS["youtube_title"] - 8) + " #Shorts",
         "youtube": clip(long_yt, LIMITS["youtube"]),
         "pinterest_title": clip(name, LIMITS["pinterest_title"]),
@@ -1009,7 +1028,7 @@ def main():
     out_dir = ROOT / "out" / day
     # The live link-in-bio page lives in docs/ (served by GitHub Pages). Test runs get a preview copy.
     site_dir = (out_dir / "site-preview") if (args.sample or args.file) else (ROOT / "docs")
-    manifest, site_entries, new_posts = [], [], []
+    manifest, site_entries, new_posts, used = [], [], [], []
     for n, (s, lot) in enumerate(picks, 1):
         slug = re.sub(r"[^a-z0-9]+", "-", nice_title(lot["ItemName"]).lower()).strip("-")[:40]
         folder = out_dir / f"{n:02d}-{slug}"
@@ -1018,11 +1037,12 @@ def main():
         watermark = args.sample
         render(lot, (1080, 1350), cfg, watermark, photo).save(folder / "portrait.png")
         render(lot, (1080, 1920), cfg, watermark, photo).save(folder / "vertical.png")
-        opening = opening_for(cfg, now, parse_money(lot.get("HighBidAmount")))
-        render_hook(lot, photo, opening=opening).save(folder / "hook.jpg", quality=88)
+        script = script_for(lot, opening_for(cfg, now, n), used)
+        used.append(script["kind"])
+        render_hook(lot, photo, headline=script["headline"]).save(folder / "hook.jpg", quality=88)
         video = False if args.no_video else make_video(folder / "hook.jpg", folder / "vertical.png", folder / "short.mp4",
-                                                       lines=voice_lines(lot, opening), speaker=cfg.get("voice"))
-        caps = captions(lot, cfg, opening)
+                                                       lines=script["lines"], speaker=cfg.get("voice"))
+        caps = captions(lot, cfg, script)
         (folder / "captions.json").write_text(json.dumps(caps, indent=2, ensure_ascii=False))
         img_name = re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(lot)) + ".jpg"
         save_thumb(photo, folder / "portrait.png", site_dir / "img" / img_name)
@@ -1030,7 +1050,9 @@ def main():
         manifest.append({"lot": lot_id(lot), "score": s, "folder": str(folder.relative_to(ROOT)),
                          "video": bool(video), "listing": lot.get("ItemDescURL", "")})
         posted.add(lot_id(lot))
-        new_posts.append((lot, str(folder.relative_to(ROOT))))
+        length, sound = video_info(folder / "short.mp4") if video else (None, False)
+        new_posts.append((lot, str(folder.relative_to(ROOT)),
+                          {"opening": "story" if script["headline"] else "guess", "hook": script["kind"], "seconds": length, "voice": sound}))
         print(f"{n}. score {s:>3}  {lot_id(lot):<14} {nice_title(lot['ItemName'])[:60]}")
 
     if manifest:

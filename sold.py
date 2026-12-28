@@ -34,7 +34,7 @@ def save(tracked):
 def update(tracked, feed, new_posts, day):
     """Start tracking today's posts and refresh bids for tracked lots still in the feed."""
     by_id = {lot_id(l): l for l in feed}
-    for lot, folder in new_posts:
+    for lot, folder, made in new_posts:
         tracked[lot_id(lot)] = {
             "title": nice_title(lot.get("ItemName", "")), "category": categorize(lot.get("ItemName", ""))[0],
             "posted": day, "folder": folder, "photo_url": lot.get("ImageURL") or "",
@@ -43,7 +43,7 @@ def update(tracked, feed, new_posts, day):
             "bid": parse_money(lot.get("HighBidAmount")), "bidders": int(lot.get("BiddersCount") or 0),
             "place": ", ".join(p for p in [str(lot.get("PropertyCity") or "").title(),
                                            str(lot.get("PropertyState") or "").upper()] if p),
-            "followup": None,
+            "followup": None, **made,
         }
     for lid, t in tracked.items():
         lot = by_id.get(lid)

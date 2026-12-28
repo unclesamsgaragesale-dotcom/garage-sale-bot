@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "config.json"
 STEP, LIMIT, MIN_POSTS = 2, 15, 3    # runs daily, so small steps: at most 14 points a week
 VIEW_WEIGHT = 0.7
-TEST_POSTS = 7          # videos of each opening before the test is decided
+TEST_POSTS = 20         # posts of each opening before the test is decided (about two weeks)
+OLD_LENGTH = 7.6        # seconds; videos made before lengths were recorded
 MODEL = "claude-opus-5-5"
 TAG_RE = re.compile(r"^#[a-z0-9]{2,30}$")
 
@@ -104,11 +105,17 @@ def gather(now, cfg):
             market.setdefault(cat, []).append(v["avg_bidders"])
     sent = sum(1 for v in published.values() if v.get("due", "") >= week)
     views, top_videos = youtube_views(cfg, now)
+    rows = scorecard(tracked, now)
     return {
         "youtube_views_per_post": {c: {"posts": len(v), "median_views": statistics.median(v)} for c, v in views.items()},
         "top_youtube_videos": top_videos,
         "platform_views_per_post": platform_views(tracked),
         "failed_posts": load("metrics.json", {}).get("failed", []),
+        "tiktok_by_opening": compare(rows, "opening"),
+        "tiktok_by_hook": compare(rows, "hook"),
+        "tiktok_narrated_vs_silent": {("narrated" if k else "silent"): v for k, v in compare(rows, "voice").items()},
+        "tiktok_by_category": compare(rows, "category"),
+        "_rows": rows,
         "comments_waiting": load("community.json", {}).get("waiting", 0),
         "comments_answered_last_7_days": sum(v["on"] >= (now - timedelta(days=7)).strftime("%Y-%m-%d")
                                              for v in load("community.json", {}).get("answered", {}).values()),
@@ -134,23 +141,54 @@ def missing_on_youtube(now):
     return sorted(d for d in due if after <= d < now.strftime("%Y-%m-%d") and d not in live)
 
 
-def opening_result(videos, start, now):
-    """Compare the two video openings by median YouTube views, once each has TEST_POSTS videos that
-    are at least two days old and were published since the test began. Returns (winner or None, text)."""
+def scorecard(tracked, now):
+    """Every settled post with its results: how it was made (opening, hook, voice) next to views, the share
+    of the video people watched, and shares + saves per 1,000 views. From state/metrics.json (Buffer).
+    Not available from any platform here: three-second retention, TikTok followers per video, link clicks."""
     settled = (now - timedelta(days=2)).strftime("%Y-%m-%d")
-    views = {"guess": [], "price": []}
-    for v in videos:
-        if start <= v["published"] <= settled:
-            if "Guess the bid?" in v["title"]:
-                views["guess"].append(v["views"])
-            elif "right now" in v["title"]:
-                views["price"].append(v["views"])
-    counts = ", ".join(f"{k}: {len(x)} videos" + (f", median {statistics.median(x):.0f} views" if x else "")
-                       for k, x in views.items())
-    if min(len(x) for x in views.values()) < TEST_POSTS:
-        return None, f"still running ({counts})"
-    winner = max(views, key=lambda k: statistics.median(views[k]))
-    return winner, f"finished, \"{winner}\" won ({counts})"
+    rows = []
+    for tag, m in load("metrics.json", {}).get("posts", {}).items():
+        lot, _, service = tag.partition("@")
+        t = tracked.get(lot)
+        if not t or t["posted"] > settled or not m.get("views"):
+            continue
+        seconds, watched = t.get("seconds") or OLD_LENGTH, m.get("averageTimeWatched")
+        rows.append({"service": service, "category": t["category"], "opening": t.get("opening"), "hook": t.get("hook"),
+                     "voice": bool(t.get("voice")), "views": m["views"], "watched_seconds": watched or None,
+                     "watched_share": min(watched / seconds, 1.5) if watched else None,
+                     "shares_saves_per_1000": 1000 * (m.get("shares", 0) + m.get("saves", 0)) / m["views"]})
+    return rows
+
+
+def compare(rows, key, service="tiktok"):
+    """{value of key: medians} for one platform, so unlike audiences are never mixed."""
+    groups = {}
+    for r in rows:
+        if r["service"] == service and r.get(key) is not None:
+            groups.setdefault(r[key], []).append(r)
+    med = lambda rs, f: round(statistics.median([r[f] for r in rs if r[f] is not None]), 3) if any(r[f] is not None for r in rs) else None
+    return {k: {"posts": len(rs), "views": med(rs, "views"), "watched_seconds": med(rs, "watched_seconds"),
+                "watched_share": med(rs, "watched_share"),
+                "shares_saves_per_1000": round(statistics.mean(r["shares_saves_per_1000"] for r in rs), 2)} for k, rs in groups.items()}
+
+
+def opening_result(rows):
+    """Personality ("story") or plain ("guess") openings? Judged on TikTok, which shows every post and
+    reports watch time. Watching (seconds and share together) decides if it differs by 10% or more; otherwise views do, with twice
+    the posts. Returns (winner or None, text)."""
+    c = compare([r for r in rows if r["voice"]], "opening")
+    story, plain = c.get("story", {"posts": 0}), c.get("guess", {"posts": 0})
+    text = "; ".join(f"{name}: {g['posts']} posts" + (f", {g['views']:.0f} views, {g['watched_share'] or 0:.0%} watched" if g["posts"] else "")
+                     for name, g in (("personality", story), ("plain", plain)))
+    n = min(story["posts"], plain["posts"])
+    if n >= TEST_POSTS and story["watched_share"] and plain["watched_share"]:
+        # personality videos run a little longer: seconds alone would favour them, share alone the plain ones
+        ratio = ((story["watched_share"] / plain["watched_share"]) * (story["watched_seconds"] / plain["watched_seconds"])) ** 0.5
+        if ratio >= 1.1 or ratio <= 1 / 1.1:
+            return ("story" if ratio > 1 else "guess"), f"decided on how much people watched ({text})"
+    if n >= 2 * TEST_POSTS:
+        return ("story" if story["views"] >= plain["views"] else "guess"), f"decided on views, watching was about equal ({text})"
+    return None, f"still running, needs {TEST_POSTS} posts of each ({text})"
 
 
 def relative(values):
@@ -167,8 +205,9 @@ def rule_bonus(metrics, current):
     views = {c: v["median_views"] for c, v in metrics["youtube_views_per_post"].items() if v["posts"] >= MIN_POSTS}
     gains = {c: v["avg_new_bidders"] for c, v in metrics["bidder_gain_after_posting"].items()
              if v["posts"] >= MIN_POSTS}
-    # each platform is compared with its own average, then the platforms count equally
-    scores = [relative(v) for v in [views, *metrics.get("platform_views_per_post", {}).values()]]
+    # views on each platform, and how much of the video TikTok viewers watch, count equally
+    watched = {c: g["watched_share"] for c, g in metrics["tiktok_by_category"].items() if g["posts"] >= MIN_POSTS and g["watched_share"]}
+    scores = [relative(v) for v in [views, *metrics.get("platform_views_per_post", {}).values(), watched]]
     by_views = {c: statistics.mean(s[c] for s in scores if c in s) for c in {c for s in scores for c in s}}
     by_gain = relative(gains)
     new, why = dict(current), {}
@@ -182,7 +221,7 @@ def rule_bonus(metrics, current):
         moved = max(cur - STEP, min(cur + STEP, target))
         if moved != cur:
             new[c] = moved
-            facts = ([f"views {by_views[c]:+.0%} against our average"] if c in by_views else []) + \
+            facts = ([f"views and watching {by_views[c]:+.0%} against our average"] if c in by_views else []) + \
                     ([f"{gains[c]:.1f} new bidders per post"] if c in by_gain else [])
             why[c] = f"{cur:+d} -> {moved:+d} ({', '.join(facts)})"
     return new, why
@@ -256,11 +295,11 @@ def main():
     known = {c[0] for c in CATEGORIES} | {DEFAULT_CATEGORY[0]}
     bonus, why = rule_bonus(metrics, tuning.get("category_bonus", {}))
     bonus = {c: v for c, v in bonus.items() if c in known and v}
-    claude = ask_claude(metrics, tuning, why)
+    claude = ask_claude({k: v for k, v in metrics.items() if not k.startswith("_")}, tuning, why)
     tuning["category_bonus"] = bonus
     test_note = None
     if tuning.get("opening") == "test":
-        winner, test_note = opening_result(load("youtube_views.json", {}).values(), tuning.get("test_start", "9999"), now)
+        winner, test_note = opening_result(metrics["_rows"])
         if winner:
             tuning["opening"] = winner
     if claude:
@@ -295,7 +334,13 @@ def main():
         if missing[-1] == (now - timedelta(days=1)).strftime("%Y-%m-%d"):
             notify("Yesterday's YouTube video never went live. Check the queue in Buffer.")
     if test_note:
-        lines += [f"## Opening test (\"Guess the bid?\" vs price first)", f"- {test_note}", ""]
+        lines += ["## Opening test: personality vs plain", f"- {test_note}", ""]
+    table = [(f"{label}: {k}", g) for label, part in (("Sound", "tiktok_narrated_vs_silent"), ("Opening", "tiktok_by_opening"), ("Hook", "tiktok_by_hook"))
+             for k, g in sorted(metrics[part].items(), key=lambda x: -(x[1]["watched_share"] or 0))]
+    if table:
+        lines += ["## What holds attention on TikTok", "", "| | Posts | Views | Seconds watched | Share watched | Shares + saves per 1,000 |", "|---|---|---|---|---|---|"]
+        lines += [f"| {k} | {g['posts']} | {g['views']:.0f} | {g['watched_seconds'] or 0:.1f} | {g['watched_share'] or 0:.0%} | {g['shares_saves_per_1000']} |" for k, g in table]
+        lines += ["", "Middle values. Fewer than about 10 posts in a row is too few to trust.", ""]
     if metrics["top_youtube_videos"]:
         lines += ["## Most-watched on YouTube", *(f"- {v['views']:,} views: {v['title']}" for v in metrics["top_youtube_videos"]), ""]
     if metrics["top_posts"]:
