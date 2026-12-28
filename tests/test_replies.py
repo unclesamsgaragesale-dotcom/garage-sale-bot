@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import community as c
 import mailbot as m
+import state_alerts
 
 LOT = {"bid": 9000, "latest_bid": 4000, "start_bid": 1000, "place": "San Diego, CA", "closes": (datetime.now() + timedelta(days=5)).isoformat()}
 
@@ -126,7 +127,8 @@ class Sending(unittest.TestCase):
                 if crash_at == len(sent):
                     raise KeyboardInterrupt
                 sent.append(out)
-        with patch.object(m, "STATE", self.dir / "mail.json"), patch.object(m.imaplib, "IMAP4_SSL", Imap), patch.object(m.smtplib, "SMTP_SSL", Smtp), \
+        with patch.object(m, "STATE", self.dir / "mail.json"), patch.object(state_alerts, "FILE", self.dir / "alerts.json"), \
+                patch.object(state_alerts, "live_counts", lambda now: {}), patch.object(m.imaplib, "IMAP4_SSL", Imap), patch.object(m.smtplib, "SMTP_SSL", Smtp), \
                 patch.object(m, "classify_claude", return_value=None), patch.object(m, "notify", lambda title, text: self.shown.append((title, text)) or self.works), patch.object(m, "check_jobs"), \
                 patch.dict(m.os.environ, {"GMAIL_APP_PASSWORD": "x"}), patch("sys.argv", ["mailbot.py"]), contextlib.redirect_stdout(io.StringIO()):
             with contextlib.suppress(KeyboardInterrupt):
@@ -158,6 +160,14 @@ class Sending(unittest.TestCase):
         self.assertIn("Refund now", str(self.shown))
         self.mail(letters)
         self.assertEqual(self.shown, [])
+
+    def test_a_state_request_is_handled_apart_from_ordinary_mail(self):
+        with patch.object(state_alerts, "genuine", return_value=True):
+            letters = [("a@x.com", "Notify me about Idaho", "Please email me once"), ("b@x.com", "Q", "How do I bid?"), ("jo@gsa.gov", "Notify me about Idaho", "hi"),
+                       ("c@x.com", "Notify me about Ohio", "Is this legit?")]
+            self.assertEqual([to for to, _ in self.mail(letters)], ["a@x.com", "b@x.com", "c@x.com"])
+            self.assertIn("2 emails need you", self.shown[-1][0])
+            self.assertEqual(self.mail(letters), [])
 
     def test_many_alerts_are_counted_and_kept_until_shown(self):
         letters = [(f"p{n}@x.com", f"Problem {n}", "refund") for n in range(4)]

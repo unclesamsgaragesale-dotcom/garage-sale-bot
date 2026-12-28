@@ -7,6 +7,7 @@ that account) in the environment; without it, it does nothing.
 What it does with each new email in the inbox:
   - sponsor / advertising inquiry  -> replies asking what they want to promote, dates and budget
   - "how do I bid / is this real"   -> replies explaining that bidding happens on gsaauctions.gov
+  - "Notify me about <state>"      -> puts them on the one-alert list (state_alerts.py)
   - a reply from someone we already answered, or anything else -> no reply; flags it for the owner
 It never quotes prices, agrees to deals or replies twice to the same person within a week.
 Automated mail (newsletters, notifications, no-reply senders, mailing lists) is ignored, except warnings
@@ -213,6 +214,25 @@ def main():
     state = load_state()
     week_ago = (datetime.now() - timedelta(days=7)).isoformat()
 
+    smtp = None
+
+    def connect():
+        nonlocal smtp
+        if smtp is None:
+            smtp = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60)
+            smtp.login(me, password)
+
+    def send(message):
+        connect()
+        smtp.send_message(message)
+
+    import state_alerts
+    try:
+        alerts = state_alerts.Alerts(me, send, dry=args.dry_run, connect=connect)
+    except Exception as err:                      # ordinary mail still gets answered
+        print(f"  state alerts unavailable: {type(err).__name__}")
+        alerts = None
+
     imap = imaplib.IMAP4_SSL("imap.gmail.com", timeout=60)
     imap.login(me, password)
     imap.select("INBOX")
@@ -221,7 +241,6 @@ def main():
     ids = data[0].split() if typ == "OK" else []
     sent = []
     flagged = state.setdefault("alerts", [])      # saved with the state, so a crash can't lose one; cleared once shown
-    smtp = None
     for num in ids:
         typ, raw = imap.fetch(num, "(BODY.PEEK[])")    # PEEK: don't mark as read
         if typ != "OK":
@@ -240,6 +259,24 @@ def main():
                 flagged.append(f"{sender.split('@')[-1]}: {subject}")
             continue
         body = text_of(msg)
+        if alerts and not any(OFFICIAL.search(s) for s in senders):
+            try:
+                result = alerts.handle(msg, subject, body)
+            except state_alerts.NotReady:
+                result = "wait"
+            except Exception as err:
+                print(f"  state alert failed: {type(err).__name__}")
+                result = "owner"
+            if result == "wait":
+                continue
+            if result:
+                state["handled"][mid] = result
+                own = "\n".join(line for line in body.splitlines() if not line.startswith(">"))
+                if result == "owner" or (result != "alert:stopped" and ("?" in own or SENSITIVE.search(own))):
+                    flagged.append(f"{name or sender}: {subject}")
+                if not args.dry_run:
+                    save_state(state)
+                continue
         if state["replied_to"].get(sender.lower(), "") >= week_ago:
             state["handled"][mid] = "follow-up"
             flagged.append(f"{name or sender}: {subject}")
@@ -266,16 +303,23 @@ def main():
         if args.dry_run:
             print(f"--- would reply ({kind}) to {sender}: {out['Subject']}\n{reply}\n")
             continue
-        if smtp is None:
-            smtp = smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=60)
-            smtp.login(me, password)
-        smtp.send_message(out)
+        send(out)
         state["handled"][mid] = f"replied:{kind}"
         state["replied_to"][sender.lower()] = datetime.now().isoformat()
         save_state(state)                         # at once, so a crash later can't answer it twice
         sent.append(f"{kind}: {sender}")
+    if alerts:
+        try:
+            flagged += alerts.deliver()
+        except Exception as err:
+            print(f"  state alerts failed: {type(err).__name__}")
+        if alerts.sent:
+            print(f"  state alert emails{' (dry run)' if args.dry_run else ''}: {alerts.sent}")
     if smtp:
-        smtp.quit()
+        try:
+            smtp.quit()
+        except Exception:                         # already gone; everything was saved as it was sent
+            pass
     imap.logout()
     if not args.dry_run:
         check_jobs(state)
