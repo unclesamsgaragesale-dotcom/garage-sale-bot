@@ -219,11 +219,11 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
 
 def collect_results(key, org, tags_by_post):
     since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
-    posts = pages(key, Q_POSTS, "posts", {"input": {"organizationId": org, "filter": {"status": ["sent", "error"], "startDate": since}}})
-    counts = {"returned": len(posts), "matched": sum(p["id"] in tags_by_post for p in posts), "known": len(tags_by_post)}
-    if not posts:                             # which part of the filter hides them?
-        for name, flt in (("no_date", {"status": ["sent", "error"]}), ("no_status", {"startDate": since}), ("no_filter", {})):
-            counts[name] = len(gql(key, Q_POSTS, {"after": None, "input": {"organizationId": org, "filter": flt}})["posts"]["edges"] or [])
+    status = ["sent", "error"]
+    posts = pages(key, Q_POSTS, "posts", {"input": {"organizationId": org, "filter": {"status": status, "dueAt": {"start": since}}}})
+    if not posts:                             # Buffer's date filters are fussy; fall back to everything
+        posts = pages(key, Q_POSTS, "posts", {"input": {"organizationId": org, "filter": {"status": status}}})
+    counts = {"returned": len(posts), "matched": sum(p["id"] in tags_by_post for p in posts)}
     keep = {"views", "reactions", "comments", "shares", "saves", "reach", "follows", "averageTimeWatched"}
     results, failed = {}, []
     for p in posts:
