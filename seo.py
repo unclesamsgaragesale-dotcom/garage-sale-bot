@@ -9,24 +9,13 @@ every open lot in the feed, a browse page linking them (docs/browse/), the adver
 import json
 import re
 import shutil
+import tempfile
 from html import escape as e
+from pathlib import Path
 
-from generator import categorize, is_dull, parse_date, site_entry, time_left
+from generator import categorize, is_dull, parse_date, site_entry, time_left, still_open, lot_id
 
-STATES = {
-    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas", "CA": "California",
-    "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware", "DC": "Washington, D.C.",
-    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho", "IL": "Illinois",
-    "IN": "Indiana", "IA": "Iowa", "KS": "Kansas", "KY": "Kentucky", "LA": "Louisiana",
-    "ME": "Maine", "MD": "Maryland", "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota",
-    "MS": "Mississippi", "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
-    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
-    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma", "OR": "Oregon",
-    "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina", "SD": "South Dakota",
-    "TN": "Tennessee", "TX": "Texas", "UT": "Utah", "VT": "Vermont", "VA": "Virginia",
-    "WA": "Washington", "WV": "West Virginia", "WI": "Wisconsin", "WY": "Wyoming",
-    "PR": "Puerto Rico", "GU": "Guam", "VI": "U.S. Virgin Islands",
-}
+from state_alerts import STATES, US, request_link
 
 # What people type into a search box, per category.
 CATEGORY_PAGES = {
@@ -55,7 +44,42 @@ MAX_ROWS = 150
 
 def state_of(entry):
     m = re.search(r",\s*([A-Z]{2})$", entry.get("place") or "")
-    return m.group(1) if m and m.group(1) in STATES else None
+    code = m.group(1) if m else entry.get("place", "")
+    return code if code in STATES else None
+
+
+def active(lot, now):
+    start = parse_date(lot.get("AucStartDt"))
+    end = parse_date(lot.get("AucEndDt"))
+    return bool(str(lot.get("AuctionStatus") or "").strip().lower() == "active"
+                and (lot.get("ItemName") or "").strip() and (not start or start <= now)
+                and end and still_open({"closes": end.isoformat()}, now))
+
+
+def inventory(lots, now):
+    counts = dict.fromkeys(STATES, 0)
+    total = 0
+    for lot in lots:
+        if active(lot, now):
+            total += 1
+            code = str(lot.get("PropertyState") or "").strip().upper()
+            if code in counts:
+                counts[code] += 1
+    return {"at": now.isoformat(timespec="seconds"), "total": total, "counts": counts if lots else {}}
+
+
+def count_text(items):
+    return f"{len(items)} lot{'s' if len(items) != 1 else ''}"
+
+
+def notify_link(cfg, st):
+    me = cfg.get("contact_email")
+    if not me:
+        return ""
+    return (f'<a class="cta" href="{e(request_link(me, st))}">Notify me by email</a>'
+            f'<p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in '
+            f'{e(STATES[st])}. The request ends after 90 days, and it is not a newsletter.</p>'
+            f'<p>Button not working? Email {e(me)} with the subject <b>Notify me about {e(STATES[st])}</b>.</p>')
 
 
 def page(cfg, title, description, path, body, now, lang="en", head=""):
@@ -121,9 +145,9 @@ All bidding happens on gsaauctions.gov. Updated {now.strftime("%b %-d, %Y")}; bi
 """
 
 
-def rows_html(entries, now):
+def rows_html(entries, now, limit=MAX_ROWS):
     out = []
-    for m in entries[:MAX_ROWS]:
+    for m in entries[:limit]:
         left, _ = time_left(parse_date(m.get("closes")), now)
         bid = f"${m['bid']:,.0f}" if m["bid"] else "No bids"
         meta = " · ".join(p for p in [left, m["place"]] if p)
@@ -226,13 +250,20 @@ with your business, what you'd like to promote and your budget, and we'll get ba
 def build(site_dir, lots, now, cfg, followers=None):
     """lots: every lot in today's feed. Writes the search pages, advertise page and sitemap."""
     day = now.strftime("%Y-%m-%d")
-    entries = []
+    lots = list({lot_id(l): l for l in lots}.values())
+    stats_by_state = inventory(lots, now)
+    (site_dir / "state-counts.json").write_text(json.dumps(stats_by_state, indent=2, sort_keys=True))
+    entries, previews = [], {}
     for lot in lots:
-        end = parse_date(lot.get("AucEndDt"))
-        name = lot.get("ItemName") or ""
-        if not name.strip() or end is None or end.date() < now.date():
+        if not active(lot, now):
+            code = str(lot.get("PropertyState") or "").strip().upper()
+            start = parse_date(lot.get("AucStartDt"))
+            if str(lot.get("AuctionStatus")).lower() == "preview" and start and start.date() > now.date():
+                previews.setdefault(code, []).append(start)
             continue
+        name = lot["ItemName"]
         x = site_entry(lot, day, None)
+        x["state"] = str(lot.get("PropertyState") or "").strip().upper()
         x["category"], x["points"] = categorize(name)
         x["dull"] = is_dull(name)
         entries.append(x)
@@ -249,7 +280,7 @@ def build(site_dir, lots, now, cfg, followers=None):
         items = [x for x in entries if x["category"] == cat]
         if not items:
             continue
-        body = (f"<h1>{e(title)}</h1><p class='lede'>{e(desc)}. {len(items)} open lots right now, headline lots first. "
+        body = (f"<h1>{e(title)}</h1><p class='lede'>{e(desc)}. {count_text(items)} marked active by GSA, headline lots first. "
                 f"Tap any lot to see photos and bid on the official GSA Auctions site.</p>{rows_html(items, now)}")
         out = site_dir / "c" / slug
         out.mkdir(parents=True, exist_ok=True)
@@ -260,28 +291,47 @@ def build(site_dir, lots, now, cfg, followers=None):
 
     by_state = {}
     for x in entries:
-        st = state_of(x)
-        if st:
+        st = x["state"]
+        if st in STATES:
             by_state.setdefault(st, []).append(x)
-    for st in sorted(by_state, key=lambda s: STATES[s]):
-        items, name = by_state[st], STATES[st]
+    extra_links = []
+    for st in sorted(US | set(by_state), key=STATES.get):
+        items, name = by_state.get(st, []), STATES[st]
         title = f"Government auctions in {name}"
         desc = f"Federal surplus vehicles, equipment and more for sale at auction in {name}"
-        body = (f"<h1>{e(title)}</h1><p class='lede'>{e(desc)}. {len(items)} open lots right now, headline lots first. "
+        body = (f"<h1>{e(title)}</h1><p class='lede'>{e(desc)}. {count_text(items)} marked active by GSA, headline lots first. "
                 f"Pickup is in {e(name)}. Tap any lot to see photos and bid on the official GSA Auctions site.</p>"
-                f"{rows_html(items, now)}")
+                f"{rows_html(items, now, None)}")
+        if not items:
+            body = (f"<h1>{e(title)}</h1><p class='lede'>No active lots in {e(name)} in the "
+                    f"{now.strftime('%b %-d')} update.</p><div class='box'>{notify_link(cfg, st)}</div>")
+            desc = f"Track government auction openings in {name}"
+        if not lots:
+            body = f"<h1>{e(title)}</h1><p>Counts unavailable. Check GSA Auctions for current listings.</p>"
+        if st in previews:
+            body += (f"<p>{len(previews[st])} upcoming. Earliest scheduled opening "
+                     f"{min(previews[st]).strftime('%b %-d, %Y')}. Previews are excluded from the active count.</p>")
         out = site_dir / "s" / st.lower()
         out.mkdir(parents=True, exist_ok=True)
-        (out / "index.html").write_text(page(cfg, f"{title} ({len(items)} open lots)",
+        (out / "index.html").write_text(page(cfg, f"{title} ({count_text(items)})" if items else title,
                                              f"{desc}. Updated daily.", f"s/{st.lower()}/", body, now))
-        urls.append(f"{site}/s/{st.lower()}/")
-        state_links.append(f'<a href="/s/{st.lower()}/">{e(name)} ({len(items)})</a>')
+        if items:
+            urls.append(f"{site}/s/{st.lower()}/")
+        label = " · Notify me" if lots and not items and cfg.get("contact_email") else ""
+        links = state_links if st in US else extra_links
+        count = str(len(items)) if lots else "—"
+        links.append(f'<a href="/s/{st.lower()}/">{e(name)} ({count}){label}</a>')
 
+    extras = f'<h2>District and territories</h2><div class="links">{"".join(extra_links)}</div>' if extra_links else ""
+    unassigned = len(entries) - sum(stats_by_state["counts"].values())
+    other = f" {unassigned} are outside the states and territories listed here. Find them by category." if unassigned else ""
+    summary = (f"{len(entries)} lots marked active by GSA on {now.strftime('%b %-d at %-I:%M %p ET')}. "
+               f"Previews excluded. Verify closing times on GSA.{other}" if lots else "Counts unavailable. Please check back later.")
     browse = page(cfg, "Browse government auctions by category and state",
                   "Every open federal surplus auction lot, sorted by category and by state.", "browse/",
-                  f"""<h1>Browse government auctions</h1><p class="lede">{len(entries)} open lots across the country, updated every morning.</p>
+                  f"""<h1>Browse government auctions</h1><p class="lede">{summary}</p>
 <h2>By category</h2><div class="links">{''.join(cat_links)}</div>
-<h2>By state</h2><div class="links">{''.join(state_links)}</div>""", now)
+<h2 id="states">All 50 states</h2><div class="links">{''.join(state_links)}</div>{extras}""", now)
     (site_dir / "browse").mkdir(exist_ok=True)
     (site_dir / "browse" / "index.html").write_text(browse)
 
@@ -296,3 +346,14 @@ def build(site_dir, lots, now, cfg, followers=None):
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     return len(urls)
+
+
+def publish(site_dir, lots, now, cfg, followers=None):
+    """build() in a scratch folder, then swap it in, so an error halfway can't leave the site without its pages."""
+    with tempfile.TemporaryDirectory() as tmp:
+        tmp = Path(tmp)
+        number = build(tmp, lots, now, cfg, followers)
+        for sub in ("c", "s"):
+            shutil.rmtree(site_dir / sub, ignore_errors=True)
+        shutil.copytree(tmp, site_dir, dirs_exist_ok=True)
+    return number

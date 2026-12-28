@@ -14,6 +14,9 @@
 
   function update() {
     const words = query.value.trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
+    for (const panel of document.querySelectorAll('.regions > div')) {
+      panel.hidden = panel.id !== 'region-' + state.value;
+    }
     const filtered = Boolean(words.length || category.value || state.value || sort.value || onlySaved);
     const shown = cards.filter(({dataset:d}) =>
       (!category.value || d.cat === category.value) && (!state.value || d.state === state.value) &&
@@ -40,14 +43,14 @@
     }
     saved.setAttribute('aria-pressed', onlySaved);
     $('#number').textContent = cards.filter(card => ids.has(card.dataset.id)).length;
-    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Results') + ' (' + shown.length + ')' :
+    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Matching picks') + ' (' + shown.length + ')' :
       (featured.hidden ? 'Auction finds' : 'More auction finds');
     more.hidden = !filtered && !featured.hidden && !more.querySelector('.card');
     reset.hidden = !filtered;
     $('#empty').hidden = shown.length !== 0;
     $('#empty').textContent = onlySaved && !Number($('#number').textContent) ?
       'No saved lots in this selection. Tap a bookmark to save a lot on this device.' :
-      'No matching lots. Clear your filters or browse the full directory below.';
+      'No matching featured picks. Browse the full directory or clear your filters.';
   }
   function clear(showSaved) {
     query.value = state.value = category.value = sort.value = '';

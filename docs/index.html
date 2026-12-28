@@ -146,6 +146,14 @@ footer p{max-width:800px;margin-top:12px}
  #featured .card:first-child:nth-last-child(odd) .photo{aspect-ratio:1.65;border-radius:13px 13px 0 0}
  select{font-size:12px}
 }
+.regions>div{margin:14px 0;padding:16px;background:white;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;overflow-wrap:anywhere}
+.regions a{font:700 16px InterB,sans-serif}
+.regions .cta{display:inline-block;padding:12px 16px;border-radius:8px;background:var(--gold);color:var(--ink);text-decoration:none}
+.regions p{margin-top:8px;color:var(--muted);font-size:14px}
+@media(max-width:760px){
+ #state{order:-1;flex-basis:100%}
+ .regions .cta{display:block;text-align:center;margin-top:12px}
+}
 </style>
 </head>
 <body>
@@ -172,12 +180,13 @@ footer p{max-width:800px;margin-top:12px}
 <main class="wrap">
   <div class="filters" hidden>
     <select id="category" aria-label="Category"><option value="">All categories</option><option value="AIRCRAFT">Aircraft</option><option value="BOAT">Boat</option><option value="ELECTRONICS">Electronics</option><option value="FURNITURE">Furniture</option><option value="HEAVY EQUIPMENT">Heavy Equipment</option><option value="POWERSPORTS">Powersports</option><option value="SURPLUS">Surplus</option><option value="VEHICLE">Vehicle</option></select>
-    <select id="state" aria-label="Pickup state"><option value="">All states</option><option value="CA">California</option><option value="DE">Delaware</option><option value="FL">Florida</option><option value="IL">Illinois</option><option value="KS">Kansas</option><option value="LA">Louisiana</option><option value="MT">Montana</option><option value="NJ">New Jersey</option><option value="NM">New Mexico</option><option value="OK">Oklahoma</option><option value="OR">Oregon</option><option value="PA">Pennsylvania</option><option value="PR">Puerto Rico</option><option value="TX">Texas</option><option value="VT">Vermont</option><option value="VA">Virginia</option><option value="WA">Washington</option></select>
+    <select id="state" aria-label="Pickup state and active lots in full directory"><option value="">All states</option><option value="AL">Alabama (0)</option><option value="AK">Alaska (0)</option><option value="AZ">Arizona (0)</option><option value="AR">Arkansas (3)</option><option value="CA">California (16)</option><option value="CO">Colorado (4)</option><option value="CT">Connecticut (0)</option><option value="DE">Delaware (1)</option><option value="FL">Florida (4)</option><option value="GA">Georgia (6)</option><option value="HI">Hawaii (0)</option><option value="ID">Idaho (0)</option><option value="IL">Illinois (13)</option><option value="IN">Indiana (0)</option><option value="IA">Iowa (12)</option><option value="KS">Kansas (2)</option><option value="KY">Kentucky (7)</option><option value="LA">Louisiana (2)</option><option value="ME">Maine (1)</option><option value="MD">Maryland (6)</option><option value="MA">Massachusetts (2)</option><option value="MI">Michigan (5)</option><option value="MN">Minnesota (3)</option><option value="MS">Mississippi (4)</option><option value="MO">Missouri (3)</option><option value="MT">Montana (20)</option><option value="NE">Nebraska (14)</option><option value="NV">Nevada (0)</option><option value="NH">New Hampshire (0)</option><option value="NJ">New Jersey (9)</option><option value="NM">New Mexico (2)</option><option value="NY">New York (6)</option><option value="NC">North Carolina (3)</option><option value="ND">North Dakota (4)</option><option value="OH">Ohio (5)</option><option value="OK">Oklahoma (3)</option><option value="OR">Oregon (9)</option><option value="PA">Pennsylvania (10)</option><option value="RI">Rhode Island (0)</option><option value="SC">South Carolina (2)</option><option value="SD">South Dakota (19)</option><option value="TN">Tennessee (4)</option><option value="TX">Texas (22)</option><option value="UT">Utah (3)</option><option value="VT">Vermont (3)</option><option value="VA">Virginia (5)</option><option value="WA">Washington (38)</option><option value="WV">West Virginia (0)</option><option value="WI">Wisconsin (7)</option><option value="WY">Wyoming (14)</option><optgroup label="District and territories"><option value="PR">Puerto Rico (8)</option></optgroup></select>
     <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="end">Closing soon</option><option value="low">Bid low to high</option><option value="high">Bid high to low</option></select>
     <button id="reset" hidden>Clear filters</button>
-    <div class="meta"><span>48 open lots</span> · Bids as of Mon, Dec 28, 2:14 PM ET</div>
+    <div class="meta"><span>48 open lots</span> featured · Bids as of Mon, Dec 28, 4:26 PM ET</div>
   </div>
-  <noscript>48 open lots · Bids as of Mon, Dec 28, 2:14 PM ET</noscript>
+  <noscript>48 open lots · Bids as of Mon, Dec 28, 4:26 PM ET</noscript>
+  <div class="regions" aria-live="polite"><div id="region-AK" hidden><strong>No active lots in Alaska at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Alaska&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Alaska.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Alaska. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Alaska</b>.</p></div><div id="region-AL" hidden><strong>No active lots in Alabama at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Alabama&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Alabama.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Alabama. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Alabama</b>.</p></div><div id="region-AR" hidden><a href="s/ar/">View all 3 active lots in Arkansas →</a></div><div id="region-AZ" hidden><strong>No active lots in Arizona at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Arizona&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Arizona.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Arizona. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Arizona</b>.</p></div><div id="region-CA" hidden><a href="s/ca/">View all 16 active lots in California →</a></div><div id="region-CO" hidden><a href="s/co/">View all 4 active lots in Colorado →</a></div><div id="region-CT" hidden><strong>No active lots in Connecticut at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Connecticut&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Connecticut.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Connecticut. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Connecticut</b>.</p></div><div id="region-DE" hidden><a href="s/de/">View all 1 active lot in Delaware →</a></div><div id="region-FL" hidden><a href="s/fl/">View all 4 active lots in Florida →</a></div><div id="region-GA" hidden><a href="s/ga/">View all 6 active lots in Georgia →</a></div><div id="region-HI" hidden><strong>No active lots in Hawaii at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Hawaii&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Hawaii.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Hawaii. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Hawaii</b>.</p></div><div id="region-IA" hidden><a href="s/ia/">View all 12 active lots in Iowa →</a></div><div id="region-ID" hidden><strong>No active lots in Idaho at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Idaho&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Idaho.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Idaho. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Idaho</b>.</p></div><div id="region-IL" hidden><a href="s/il/">View all 13 active lots in Illinois →</a></div><div id="region-IN" hidden><strong>No active lots in Indiana at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Indiana&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Indiana.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Indiana. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Indiana</b>.</p></div><div id="region-KS" hidden><a href="s/ks/">View all 2 active lots in Kansas →</a></div><div id="region-KY" hidden><a href="s/ky/">View all 7 active lots in Kentucky →</a></div><div id="region-LA" hidden><a href="s/la/">View all 2 active lots in Louisiana →</a></div><div id="region-MA" hidden><a href="s/ma/">View all 2 active lots in Massachusetts →</a></div><div id="region-MD" hidden><a href="s/md/">View all 6 active lots in Maryland →</a></div><div id="region-ME" hidden><a href="s/me/">View all 1 active lot in Maine →</a></div><div id="region-MI" hidden><a href="s/mi/">View all 5 active lots in Michigan →</a></div><div id="region-MN" hidden><a href="s/mn/">View all 3 active lots in Minnesota →</a></div><div id="region-MO" hidden><a href="s/mo/">View all 3 active lots in Missouri →</a></div><div id="region-MS" hidden><a href="s/ms/">View all 4 active lots in Mississippi →</a></div><div id="region-MT" hidden><a href="s/mt/">View all 20 active lots in Montana →</a></div><div id="region-NC" hidden><a href="s/nc/">View all 3 active lots in North Carolina →</a></div><div id="region-ND" hidden><a href="s/nd/">View all 4 active lots in North Dakota →</a></div><div id="region-NE" hidden><a href="s/ne/">View all 14 active lots in Nebraska →</a></div><div id="region-NH" hidden><strong>No active lots in New Hampshire at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20New%20Hampshire&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20New%20Hampshire.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in New Hampshire. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about New Hampshire</b>.</p></div><div id="region-NJ" hidden><a href="s/nj/">View all 9 active lots in New Jersey →</a></div><div id="region-NM" hidden><a href="s/nm/">View all 2 active lots in New Mexico →</a></div><div id="region-NV" hidden><strong>No active lots in Nevada at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Nevada&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Nevada.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Nevada. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Nevada</b>.</p></div><div id="region-NY" hidden><a href="s/ny/">View all 6 active lots in New York →</a></div><div id="region-OH" hidden><a href="s/oh/">View all 5 active lots in Ohio →</a></div><div id="region-OK" hidden><a href="s/ok/">View all 3 active lots in Oklahoma →</a></div><div id="region-OR" hidden><a href="s/or/">View all 9 active lots in Oregon →</a></div><div id="region-PA" hidden><a href="s/pa/">View all 10 active lots in Pennsylvania →</a></div><div id="region-PR" hidden><a href="s/pr/">View all 8 active lots in Puerto Rico →</a></div><div id="region-RI" hidden><strong>No active lots in Rhode Island at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20Rhode%20Island&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20Rhode%20Island.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in Rhode Island. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about Rhode Island</b>.</p></div><div id="region-SC" hidden><a href="s/sc/">View all 2 active lots in South Carolina →</a></div><div id="region-SD" hidden><a href="s/sd/">View all 19 active lots in South Dakota →</a></div><div id="region-TN" hidden><a href="s/tn/">View all 4 active lots in Tennessee →</a></div><div id="region-TX" hidden><a href="s/tx/">View all 22 active lots in Texas →</a></div><div id="region-UT" hidden><a href="s/ut/">View all 3 active lots in Utah →</a></div><div id="region-VA" hidden><a href="s/va/">View all 5 active lots in Virginia →</a></div><div id="region-VT" hidden><a href="s/vt/">View all 3 active lots in Vermont →</a></div><div id="region-WA" hidden><a href="s/wa/">View all 38 active lots in Washington →</a></div><div id="region-WI" hidden><a href="s/wi/">View all 7 active lots in Wisconsin →</a></div><div id="region-WV" hidden><strong>No active lots in West Virginia at the last check.</strong> <a class="cta" href="mailto:unclesamsgaragesale@gmail.com?subject=Notify%20me%20about%20West%20Virginia&amp;body=Please%20email%20me%20once%20when%20a%20government%20auction%20opens%20in%20West%20Virginia.">Notify me by email</a><p>Opens an email that is ready to send. We email you once, when our daily check finds an active lot in West Virginia. The request ends after 90 days, and it is not a newsletter.</p><p>Button not working? Email unclesamsgaragesale@gmail.com with the subject <b>Notify me about West Virginia</b>.</p></div><div id="region-WY" hidden><a href="s/wy/">View all 14 active lots in Wyoming →</a></div></div>
   <div id="notice" role="status"></div>
   <section id="featured">
     <div class="title"><h2>Today’s picks</h2><a href="#more">More lots ↓</a></div>
@@ -196,14 +205,14 @@ footer p{max-width:800px;margin-top:12px}
       </div>
     </article>
     <article class="card" data-id="4-1-QSC-I-27-109-001" data-search="1970 Tractor Cle Elum, WA Washington HEAVY EQUIPMENT  4-1-QSC-I-27-109-001" data-cat="HEAVY EQUIPMENT" data-state="WA"
-             data-end="2026-12-29T00:00:00" data-bid="441.0">
+             data-end="2026-12-29T00:00:00" data-bid="485.0">
       <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank" aria-label="View 1970 Tractor at GSA Auctions"><img src="img/4-1-QSC-I-27-109-001.jpg" alt="1970 Tractor" loading="eager"></a>
       <button type="button" class="save" aria-label="Save 1970 Tractor" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
         <div class="category">HEAVY EQUIPMENT</div>
         <h3>1970 Tractor</h3>
         <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Cle Elum, WA</div>
-        <div class="bidline"><span class="bid">$441</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="bidline"><span class="bid">$485</span><span class="bidnote">current bid · 3 bidders</span></div>
         <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
         <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386229" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
@@ -275,14 +284,14 @@ footer p{max-width:800px;margin-top:12px}
       </div>
     </article>
     <article class="card" data-id="1-1-QSC-I-27-098-004" data-search="Office Equipment Lyons, NJ New Jersey SURPLUS  1-1-QSC-I-27-098-004" data-cat="SURPLUS" data-state="NJ"
-             data-end="2026-12-29T00:00:00" data-bid="25.0">
+             data-end="2026-12-29T00:00:00" data-bid="55.0">
       <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386701" rel="noopener" target="_blank" aria-label="View Office Equipment at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-004.jpg" alt="Office Equipment" loading="lazy"></a>
       <button type="button" class="save" aria-label="Save Office Equipment" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
         <div class="category">SURPLUS</div>
         <h3>Office Equipment</h3>
         <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Lyons, NJ</div>
-        <div class="bidline"><span class="bid">$25</span><span class="bidnote">current bid · 1 bidder</span></div>
+        <div class="bidline"><span class="bid">$55</span><span class="bidnote">current bid · 3 bidders</span></div>
         <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
         <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386701" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
@@ -314,14 +323,14 @@ footer p{max-width:800px;margin-top:12px}
       </div>
     </article>
     <article class="card" data-id="1-1-QSC-I-27-098-009" data-search="Dell Laptops Erie, PA Pennsylvania ELECTRONICS  1-1-QSC-I-27-098-009" data-cat="ELECTRONICS" data-state="PA"
-             data-end="2026-12-29T00:00:00" data-bid="35.0">
+             data-end="2026-12-29T00:00:00" data-bid="45.0">
       <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386704" rel="noopener" target="_blank" aria-label="View Dell Laptops at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-009.jpg" alt="Dell Laptops" loading="lazy"></a>
       <button type="button" class="save" aria-label="Save Dell Laptops" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
         <div class="category">ELECTRONICS</div>
         <h3>Dell Laptops</h3>
         <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Erie, PA</div>
-        <div class="bidline"><span class="bid">$35</span><span class="bidnote">current bid · 2 bidders</span></div>
+        <div class="bidline"><span class="bid">$45</span><span class="bidnote">current bid · 3 bidders</span></div>
         <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
         <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386704" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
@@ -353,27 +362,27 @@ footer p{max-width:800px;margin-top:12px}
       </div>
     </article>
     <article class="card" data-id="1-1-QSC-I-27-098-015" data-search="Exam Tables Danville, IL Illinois FURNITURE  1-1-QSC-I-27-098-015" data-cat="FURNITURE" data-state="IL"
-             data-end="2026-12-29T00:00:00" data-bid="721.0">
+             data-end="2026-12-29T00:00:00" data-bid="1513.0">
       <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386709" rel="noopener" target="_blank" aria-label="View Exam Tables at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-015.jpg" alt="Exam Tables" loading="lazy"></a>
       <button type="button" class="save" aria-label="Save Exam Tables" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
         <div class="category">FURNITURE</div>
         <h3>Exam Tables</h3>
         <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Danville, IL</div>
-        <div class="bidline"><span class="bid">$721</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="bidline"><span class="bid">$1,513</span><span class="bidnote">current bid · 4 bidders</span></div>
         <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
         <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386709" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
     </article>
     <article class="card" data-id="1-1-QSC-I-27-098-016" data-search="Podiatry Procedure Chair Danville, IL Illinois FURNITURE  1-1-QSC-I-27-098-016" data-cat="FURNITURE" data-state="IL"
-             data-end="2026-12-29T00:00:00" data-bid="154.0">
+             data-end="2026-12-29T00:00:00" data-bid="503.0">
       <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386710" rel="noopener" target="_blank" aria-label="View Podiatry Procedure Chair at GSA Auctions"><img src="img/more/1-1-QSC-I-27-098-016.jpg" alt="Podiatry Procedure Chair" loading="lazy"></a>
       <button type="button" class="save" aria-label="Save Podiatry Procedure Chair" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
         <div class="category">FURNITURE</div>
         <h3>Podiatry Procedure Chair</h3>
         <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Danville, IL</div>
-        <div class="bidline"><span class="bid">$154</span><span class="bidnote">current bid · 3 bidders</span></div>
+        <div class="bidline"><span class="bid">$503</span><span class="bidnote">current bid · 4 bidders</span></div>
         <div class="timing"><span class="hot">Ends tomorrow · Dec 29</span></div>
         <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386710" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
@@ -704,14 +713,14 @@ footer p{max-width:800px;margin-top:12px}
       </div>
     </article>
     <article class="card" data-id="4-1-QSC-I-27-127-003" data-search="Oil Pollution Containment Boom System Tumwater, WA Washington SURPLUS  4-1-QSC-I-27-127-003" data-cat="SURPLUS" data-state="WA"
-             data-end="2026-12-31T00:00:00" data-bid="520.0">
+             data-end="2026-12-31T00:00:00" data-bid="580.0">
       <a class="photo" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank" aria-label="View Oil Pollution Containment Boom System at GSA Auctions"><img src="img/more/4-1-QSC-I-27-127-003.jpg" alt="Oil Pollution Containment Boom System" loading="lazy"></a>
       <button type="button" class="save" aria-label="Save Oil Pollution Containment Boom System" aria-pressed="false" hidden><svg aria-hidden="true"><use href="#bookmark"/></svg></button>
       <div class="body">
         <div class="category">SURPLUS</div>
         <h3>Oil Pollution Containment Boom System</h3>
         <div class="place"><svg aria-hidden="true"><use href="#pin"/></svg>Tumwater, WA</div>
-        <div class="bidline"><span class="bid">$520</span><span class="bidnote">current bid · 4 bidders</span></div>
+        <div class="bidline"><span class="bid">$580</span><span class="bidnote">current bid · 5 bidders</span></div>
         <div class="timing"><span class="closing">3 days left · Dec 31</span></div>
         <a class="btn" href="https://www.gsaauctions.gov/auctions/preview/386540" rel="noopener" target="_blank">View at GSA <span aria-hidden="true">↗</span></a>
       </div>
@@ -849,6 +858,9 @@ footer p{max-width:800px;margin-top:12px}
 
   function update() {
     const words = query.value.trim().toLowerCase().split(/\s+/).map(normalize).filter(Boolean);
+    for (const panel of document.querySelectorAll('.regions > div')) {
+      panel.hidden = panel.id !== 'region-' + state.value;
+    }
     const filtered = Boolean(words.length || category.value || state.value || sort.value || onlySaved);
     const shown = cards.filter(({dataset:d}) =>
       (!category.value || d.cat === category.value) && (!state.value || d.state === state.value) &&
@@ -875,14 +887,14 @@ footer p{max-width:800px;margin-top:12px}
     }
     saved.setAttribute('aria-pressed', onlySaved);
     $('#number').textContent = cards.filter(card => ids.has(card.dataset.id)).length;
-    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Results') + ' (' + shown.length + ')' :
+    $('#heading').textContent = filtered ? (onlySaved ? 'Saved' : 'Matching picks') + ' (' + shown.length + ')' :
       (featured.hidden ? 'Auction finds' : 'More auction finds');
     more.hidden = !filtered && !featured.hidden && !more.querySelector('.card');
     reset.hidden = !filtered;
     $('#empty').hidden = shown.length !== 0;
     $('#empty').textContent = onlySaved && !Number($('#number').textContent) ?
       'No saved lots in this selection. Tap a bookmark to save a lot on this device.' :
-      'No matching lots. Clear your filters or browse the full directory below.';
+      'No matching featured picks. Browse the full directory or clear your filters.';
   }
   function clear(showSaved) {
     query.value = state.value = category.value = sort.value = '';

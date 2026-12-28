@@ -54,9 +54,14 @@ changing captions, videos, the site or the email.
   the captions and images say "link in bio" and the profiles link to this page. Test runs write
   a copy to `out/<date>/site-preview/` instead of `docs/`.
 - `seo.py` (called by the generator) writes search pages from every open lot in the feed: one
-  per category (`docs/c/<slug>/`), one per state (`docs/s/<xx>/`), `docs/browse/`, the buyer guide in
+  per category (`docs/c/<slug>/`), one for each of the 50 states, even at zero (`docs/s/<xx>/`), `docs/browse/`, the buyer guide in
   English and Spanish (`docs/how-it-works/`, `docs/como-funciona/`; facts from GSA's own terms), the sponsor page
   `docs/advertise/` (contact: `contact_email`), and `docs/sitemap.xml`. `c/` and `s/` are rebuilt daily.
+  Counts include only lots GSA marks Active; previews are left out. `docs/state-counts.json` holds the counts and when they were read. An error here keeps
+  the old pages and never stops the day's posts (the log says `DIRECTORY FAILED`).
+- `state_alerts.py` is "Notify me" for states at zero: the visitor sends a prefilled email, `mailbot.py` lists them and emails them once when the live
+  `state-counts.json`, read today, shows active lots. Only senders Gmail confirms (DMARC) are listed. STOP removes them; requests end after 90 days.
+  Addresses stay in `~/.config/garage-sale-bot/alerts.json`, never in the repo or logs.
 - `sold.py` (called by the generator) tracks every posted lot in `state/tracked.json`, refreshes its
   bid daily (`latest_bid` is what GSA shows now, `bid` the highest seen), and after it closes makes one follow-up short a day (`out/<date>/9N-closed-*`, manifest
   `"kind": "closed"`): "Bidding closed... it reached at least $X". We only see morning bids, so the

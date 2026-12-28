@@ -614,7 +614,8 @@ def pick_more(ranked, exclude, day):
     more, per_cat = [], {}
     for _, lot in ranked:
         name = lot.get("ItemName", "")
-        if lot_id(lot) in exclude or is_dull(name):
+        preview = str(lot.get("AuctionStatus") or "").strip().lower() == "preview"     # bidding hasn't opened
+        if lot_id(lot) in exclude or is_dull(name) or preview:
             continue
         cat = categorize(name)[0]
         if per_cat.get(cat, 0) >= MORE_PER_CATEGORY:
@@ -686,7 +687,8 @@ def refresh_entry(entry, feed, now):
     even if the bid went down. "seen" is when we last read them. A lot missing from the feed keeps its old
     figures and its old "seen", and is marked unconfirmed: it may be sold, withdrawn or closed early."""
     lot = feed.get(entry["lot"])
-    if not lot:
+    from seo import active
+    if not lot or not active(lot, now):
         return {**entry, "confirmed": False}
     end = parse_date(lot.get("AucEndDt"))
     return {**entry, "bid": parse_money(lot.get("HighBidAmount")), "bidders": int(lot.get("BiddersCount") or 0),
@@ -769,7 +771,17 @@ def build_site(site_dir, new_entries, now, cfg, more=None, feed=None):
             f.unlink()
 
     (site_dir / ".nojekyll").write_text("")
-    (site_dir / "index.html").write_text(site_html(entries, now, cfg, more, load_snapshot(site_dir)))
+    from seo import inventory
+    snapshot = load_snapshot(site_dir)
+    if feed is not None:
+        catalog = inventory(list(feed.values()), now)
+    else:
+        try:
+            catalog = json.loads((site_dir / "state-counts.json").read_text())
+        except (OSError, ValueError):
+            catalog = {}
+    counts = catalog.get("counts") if catalog.get("at") == snapshot and snapshot[:10] == now.date().isoformat() else None
+    (site_dir / "index.html").write_text(site_html(entries, now, cfg, more, snapshot, counts))
 
 
 def bid_conflicts(site_dir, feed):
@@ -811,11 +823,11 @@ def signup_html(cfg, e):
   </section>"""
 
 
-def site_html(entries, now, cfg, more=(), snapshot=""):
+def site_html(entries, now, cfg, more=(), snapshot="", counts=None):
     from html import escape as e
     more = list(more)
     today = now.strftime("%Y-%m-%d")
-    from seo import STATES, state_of
+    from seo import STATES, US, state_of, notify_link
     entries = list(entries)
     picks, others, categories, states = [], [], set(), set()
     for i, x in enumerate(entries + more):
@@ -865,7 +877,26 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
         else:
             others.append((not fresh, x.get("closes") or "9999", card))
     options = "".join(f'<option value="{e(c)}">{e(c.title())}</option>' for c in sorted(categories))
-    places = "".join(f'<option value="{st}">{e(STATES[st])}</option>' for st in sorted(states, key=STATES.get))
+    counts = counts or {}
+    def option(st):
+        number = counts.get(st)
+        label = f" ({number})" if number is not None else ""
+        return f'<option value="{st}">{e(STATES[st])}{label}</option>'
+    places = "".join(option(st) for st in sorted(US, key=STATES.get))
+    extra = sorted((states | {st for st, n in counts.items() if n}) - US, key=STATES.get)
+    if extra:
+        places += '<optgroup label="District and territories">' + "".join(map(option, extra)) + '</optgroup>'
+    state_panels = []
+    for st in sorted(US | set(extra)):
+        n = counts.get(st)
+        name = e(STATES[st])
+        if n is None:
+            action = '<a href="browse/#states">Check the state directory →</a>'
+        elif n:
+            action = f'<a href="s/{st.lower()}/">View all {n} active lot{"s" if n != 1 else ""} in {name} →</a>'
+        else:
+            action = f'<strong>No active lots in {name} at the last check.</strong> {notify_link(cfg, st)}'
+        state_panels.append(f'<div id="region-{st}" hidden>{action}</div>')
     signup = signup_html(cfg, e)
     email = '<a class="email" href="#signup">Weekly picks</a>' if signup else ""
     css = (ROOT / "homepage.css").read_text()
@@ -926,12 +957,13 @@ def site_html(entries, now, cfg, more=(), snapshot=""):
 <main class="wrap">
   <div class="filters" hidden>
     <select id="category" aria-label="Category"><option value="">All categories</option>{options}</select>
-    <select id="state" aria-label="Pickup state"><option value="">All states</option>{places}</select>
+    <select id="state" aria-label="Pickup state and active lots in full directory"><option value="">All states</option>{places}</select>
     <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="end">Closing soon</option><option value="low">Bid low to high</option><option value="high">Bid high to low</option></select>
     <button id="reset" hidden>Clear filters</button>
-    <div class="meta"><span>{open_count}</span> · {e(updated)}</div>
+    <div class="meta"><span>{open_count}</span> featured · {e(updated)}</div>
   </div>
   <noscript>{open_count} · {e(updated)}</noscript>
+  <div class="regions" aria-live="polite">{''.join(state_panels)}</div>
   <div id="notice" role="status"></div>
   <section id="featured"{"" if picks else " hidden"}>
     <div class="title"><h2>Today’s picks</h2><a href="#more"{"" if others else " hidden"}>More lots ↓</a></div>
@@ -1078,7 +1110,10 @@ def main():
         print(f"BID CONFLICT: {problem}")
     print(f"link-in-bio page updated: {site_dir / 'index.html'}")
     import seo
-    print(f"search pages: {seo.build(site_dir, lots, now, cfg, cfg.get('followers'))} in sitemap")
+    try:
+        print(f"search pages: {seo.publish(site_dir, lots, now, cfg, cfg.get('followers'))} in sitemap")
+    except Exception as err:                     # the old pages stay up; a directory error must never block the day's posts
+        print(f"DIRECTORY FAILED, yesterday's pages kept: {type(err).__name__}: {err}")
     print(f"{len(manifest)} post(s) written to {out_dir}  ({len(lots)} lots read, {len(ranked)} eligible)")
 
 
