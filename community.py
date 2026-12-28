@@ -204,6 +204,11 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
             break
         state["answered"][c["id"]] = {"kind": kind, "on": now.strftime("%Y-%m-%d")}
         sent += 1
+    try:                                      # proof that the inbox query itself works
+        state["answered_in_buffer"] = len(pages(key, Q_INBOX if have_author else Q_AUTHOR_FALLBACK, "engagementInboxByChannelIds",
+                                                {"input": {**variables["input"], "filters": {"status": "replied"}}}))
+    except RuntimeError:
+        state["answered_in_buffer"] = None
     old = (now - timedelta(days=60)).strftime("%Y-%m-%d")
     state["answered"] = {k: v for k, v in state["answered"].items() if v["on"] >= old}
     state["waiting"] = waiting
@@ -215,6 +220,10 @@ def answer_comments(key, org, channels, lots_by_post, cfg, dry):
 def collect_results(key, org, tags_by_post):
     since = (datetime.now(timezone.utc) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     posts = pages(key, Q_POSTS, "posts", {"input": {"organizationId": org, "filter": {"status": ["sent", "error"], "startDate": since}}})
+    counts = {"returned": len(posts), "matched": sum(p["id"] in tags_by_post for p in posts), "known": len(tags_by_post)}
+    if not posts:                             # which part of the filter hides them?
+        for name, flt in (("no_date", {"status": ["sent", "error"]}), ("no_status", {"startDate": since}), ("no_filter", {})):
+            counts[name] = len(gql(key, Q_POSTS, {"after": None, "input": {"organizationId": org, "filter": flt}})["posts"]["edges"] or [])
     keep = {"views", "reactions", "comments", "shares", "saves", "reach", "follows", "averageTimeWatched"}
     results, failed = {}, []
     for p in posts:
@@ -225,7 +234,7 @@ def collect_results(key, org, tags_by_post):
             failed.append(tag)
         else:
             results[tag] = {m["type"]: m["value"] for m in p.get("metrics") or [] if m["type"] in keep}
-    METRICS.write_text(json.dumps({"posts": results, "failed": sorted(failed)}, indent=1, sort_keys=True))
+    METRICS.write_text(json.dumps({"posts": results, "failed": sorted(failed), "counts": counts}, indent=1, sort_keys=True))
     print(f"results: {len(results)} posts, {sum('views' in r for r in results.values())} with views, {len(failed)} failed")
 
 
