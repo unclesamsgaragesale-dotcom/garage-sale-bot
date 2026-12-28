@@ -57,7 +57,7 @@ WARNING = re.compile(r"\b(expir\w*|fail(ed|ure)|suspend\w*|violat\w*|disabled|de
 # Never answered automatically: government and platform staff, and anyone upset or raising money, law, press or privacy.
 OFFICIAL = re.compile(r"@([\w-]+\.)*(gov|mil|buffer\.com|buffermail\.com|beehiiv\.com|github\.com|porkbun\.com|google\.com|youtube\.com|"
                       r"tiktok\.com|instagram\.com|facebookmail\.com)$", re.I)
-SENSITIVE = re.compile(r"\b(refund\w*|money back|charged (me|us|twice)|double[ -]charg\w*|overcharg\w*|me cobr\w*|cobraron|cobro doble|charge ?back|scam\w*|stole\w*|steal\w*|fraud\w*|complain\w*|rip(ped)?[ -]?off|misleading|cheat\w*|"
+SENSITIVE = re.compile(r"\b(refund\w*|money back|(over)?charg(e|es|ed|ing)|double[ -]charg\w*|cobr(ar|o|a|an|aron|ado|ados|aste|[oó])|unauthori[sz]ed|without (my )?permission|sin (mi )?permiso|my (card|money|bank)|mi (tarjeta|dinero|banco)|charge ?back|scam\w*|stole\w*|steal\w*|fraud\w*|complain\w*|rip(ped)?[ -]?off|misleading|cheat\w*|"
                        r"never (got|received|arrived|came|answered)|lawyer|attorney|lawsuit|sue|legal (action|notice|team)|cease and desist|illegal|"
                        r"police|copyright\w*|dmca|trademark\w*|journalist|reporter|unsubscribe|remove my|delete my|privacy request|personal data|"
                        r"angry|unacceptable|terrible|disappoint\w*|injur\w*|"
@@ -164,10 +164,12 @@ def classify(subject, body, senders, name):
 
 
 def notify(title, text):
+    """True if macOS accepted the notification."""
     # subjects come from strangers, so they are passed as data, never as part of the script
-    subprocess.run(["osascript", "-e", "on run a", "-e", "display notification (item 1 of a) with title (item 2 of a)", "-e", "end run",
+    done = subprocess.run(["osascript", "-e", "on run a", "-e", "display notification (item 1 of a) with title (item 2 of a)", "-e", "end run",
                     text[:180], title],
                    timeout=10, check=False)
+    return done.returncode == 0
 
 
 def failed_jobs():
@@ -284,9 +286,11 @@ def main():
     if sent:
         notify("Garage sale bot answered email", f"{len(sent)} automatic repl{'y' if len(sent) == 1 else 'ies'} sent.")
     if flagged and not args.dry_run:
-        notify("Garage sale bot: email needs you", "; ".join(flagged[:3]))
-        state["alerts"] = []
-        save_state(state)
+        more = f" (+{len(flagged) - 3} more in the project inbox)" if len(flagged) > 3 else ""
+        if notify(f"Garage sale bot: {len(flagged)} email{'s' if len(flagged) > 1 else ''} need{'' if len(flagged) > 1 else 's'} you{more}",
+                  "; ".join(f[:55] for f in flagged[:3])):
+            state["alerts"] = []                  # if it could not be shown, try again next hour
+            save_state(state)
 
 
 if __name__ == "__main__":

@@ -91,7 +91,7 @@ LEAVE = re.compile(r"\b(deposits?|fees?|tax(es)?|premium|transport\w*|haul\w*|to
 
 
 # Someone upset, or a claim about money, law or safety: never a standard answer.
-COMPLAINT = re.compile(r"\b(refund\w*|money back|charged (me|us|twice)|double[ -]charg\w*|overcharg\w*|me cobr\w*|cobraron|cobro doble|scammed|stole|steal\w*|thie(f|ves)|rip(ped)?[ -]?off|fraud\w*|complain\w*|cheat\w*|liars?|misleading|"
+COMPLAINT = re.compile(r"\b(refund\w*|money back|(over)?charg(e|es|ed|ing)|double[ -]charg\w*|cobr(ar|o|a|an|aron|ado|ados|aste|[oó])|unauthori[sz]ed|without (my )?permission|sin (mi )?permiso|my (card|money|bank)|mi (tarjeta|dinero|banco)|scammed|stole|steal\w*|thie(f|ves)|rip(ped)?[ -]?off|fraud\w*|complain\w*|cheat\w*|liars?|misleading|"
                        r"never (got|received|arrived|came|answered)|illegal|attorney|disgust\w*|terrible|worst|shame|hacked|unsubscribe|"
                        r"reembols\w*|devu[eé]lv\w*|devoluci[oó]n|denunci\w*|roban|robaron|robo|ladr[oó]n\w*|queja\w*|abogad\w*|fraude|estafaron|estafador\w*|"
                        r"mentiros\w*|nunca (lleg|recib|respond|contest)\w*|ilegal|verg[uü]enza)\b", re.I)
@@ -121,6 +121,8 @@ def money(n):
     return f"${n:,.0f}"
 
 
+# "How much" about something other than the lot: the bid would be the wrong answer.
+NOT_THE_LOT = re.compile(r"\b(regist\w*|sign(ing)?[ -]?up|accounts?|member\w*|cuentas?|inscri\w*|do you make|you guys|followers|ganan?|advertis\w*|sponsor\w*|promo\w*)\b", re.I)
 LINK = re.compile(r"^\W*((where|what)('?s| is| are)?\s+(the |a |your )?|(d[oó]nde|cu[aá]l) (est[aá] |queda |es )?(el |la |su )?)?(link|enlace)\W*(please|pls|por favor)?\W*$", re.I)
 
 
@@ -133,6 +135,8 @@ def classify(text):
     if LINK.match(t):
         return "how"
     kinds = [kind for kind, pattern in KINDS if pattern.search(t)]
+    if kinds == ["price"] and NOT_THE_LOT.search(t):
+        return None
     return kinds[0] if len(kinds) == 1 else None          # two questions in one: a single fixed sentence would dodge one of them
 
 

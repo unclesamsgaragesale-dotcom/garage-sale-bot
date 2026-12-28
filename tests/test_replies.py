@@ -27,7 +27,9 @@ class Sorting(unittest.TestCase):
         for text in ("Is this real? You stole my money", "I want a refund, how do I register", "scammed me, where is it", "I never received it, do you ship?",
                      "how much and where is it?", "is this real and how do i bid", "worst site ever, link?", "¿Es real? Me robaron", "quiero mi reembolso, cuánto cuesta",
                      "nunca llegó, dónde está", "cuánto cuesta y dónde está?", "son unos ladrones, precio?", "does it run? how much", "You charged me twice, how do I bid?", "Me cobraron dos veces, ¿cuánto cuesta?",
-                     "How much is the deposit?", "¿Cuánto cuesta el transporte?", "how much are the fees", "how much is shipping?", "Is this real? Link?"):
+                     "How much is the deposit?", "¿Cuánto cuesta el transporte?", "how much are the fees", "how much is shipping?", "Is this real? Link?",
+                     "I was charged twice for shipping", "Me han cobrado dos veces, ¿cuánto cuesta?", "My card was charged $500 without permission. How do I bid?",
+                     "How much does registration cost?", "¿Cuánto cuesta registrarse?", "how much do you make"):
             self.assertIsNone(c.classify(text), text)
             self.assertTrue(c.needs_person(text), text)
 
@@ -51,7 +53,9 @@ class Sorting(unittest.TestCase):
             self.assertEqual(m.classify("Refund", "refund please", {"a@x.com"}, ""), "other")
             self.assertEqual(m.classify("Hi", "advertise? how do I bid?", {"a@x.com"}, ""), "other")
             self.assertEqual(m.classify("Hi", "how do I bid", {"a@x.com", "jo@gsa.gov"}, ""), "other")
-            self.assertEqual(m.classify("Bill", "You charged me twice. How do I register?", {"a@x.com"}, ""), "other")
+            for text in ("You charged me twice. How do I register?", "I was charged twice for shipping", "Me han cobrado dos veces, how do I bid?",
+                         "My card was charged $500 without permission. How do I bid?"):
+                self.assertEqual(m.classify("Hi", text, {"a@x.com"}, ""), "other")
 
 
 class Sending(unittest.TestCase):
@@ -93,7 +97,7 @@ class Sending(unittest.TestCase):
         self.comments([("1", "somebody", "how do i bid")])
         self.assertNotRegex((self.dir / "community.json").read_text(), "somebody|how do i")
 
-    shown = []
+    shown, works = [], True
 
     def mail(self, letters, crash_at=None):
         self.shown = []
@@ -123,7 +127,7 @@ class Sending(unittest.TestCase):
                     raise KeyboardInterrupt
                 sent.append(out)
         with patch.object(m, "STATE", self.dir / "mail.json"), patch.object(m.imaplib, "IMAP4_SSL", Imap), patch.object(m.smtplib, "SMTP_SSL", Smtp), \
-                patch.object(m, "classify_claude", return_value=None), patch.object(m, "notify", lambda title, text: self.shown.append((title, text))), patch.object(m, "check_jobs"), \
+                patch.object(m, "classify_claude", return_value=None), patch.object(m, "notify", lambda title, text: self.shown.append((title, text)) or self.works), patch.object(m, "check_jobs"), \
                 patch.dict(m.os.environ, {"GMAIL_APP_PASSWORD": "x"}), patch("sys.argv", ["mailbot.py"]), contextlib.redirect_stdout(io.StringIO()):
             with contextlib.suppress(KeyboardInterrupt):
                 m.main()
@@ -155,9 +159,21 @@ class Sending(unittest.TestCase):
         self.mail(letters)
         self.assertEqual(self.shown, [])
 
+    def test_many_alerts_are_counted_and_kept_until_shown(self):
+        letters = [(f"p{n}@x.com", f"Problem {n}", "refund") for n in range(4)]
+        self.works = False
+        self.mail(letters)
+        self.works = True
+        self.mail(letters)
+        self.assertIn("4 emails need you (+1 more", self.shown[0][0])
+        self.assertIn("Problem 2", self.shown[0][1])
+        self.mail(letters)
+        self.assertEqual(self.shown, [])
+
     def test_a_strange_subject_cannot_change_the_notification_script(self):
         with patch.object(m.subprocess, "run") as run:
-            m.notify("t", 'x" & (do shell script "id") & "\\')
+            run.return_value.returncode = 1
+            self.assertFalse(m.notify("t", 'x" & (do shell script "id") & "\\'))
         script = [a for a in run.call_args[0][0] if "display" in a]
         self.assertEqual(script, ["display notification (item 1 of a) with title (item 2 of a)"])
 
