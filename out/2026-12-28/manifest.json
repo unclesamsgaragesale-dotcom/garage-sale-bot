@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "4-1-QSC-I-27-109-001",
+    "score": 82,
+    "folder": "out/2026-12-28/01-1970-tractor",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386229"
+  },
+  {
+    "lot": "2-1-QSC-I-27-084-001",
+    "score": 78,
+    "folder": "out/2026-12-28/02-2012-white-heavy-duty-tandem-axle-end-du",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386087"
+  },
+  {
+    "lot": "4-1-QSC-I-27-109-002",
+    "score": 70,
+    "folder": "out/2026-12-28/03-salvage-snowmobiles",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386230"
+  },
+  {
+    "lot": "3-1-QSC-I-27-124-006-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-28/91-closed-2018-ford-f-150",
+    "video": true,
+    "listing": ""
+  }
+]

@@ -112,8 +112,8 @@
     "title": "International 4800"
   },
   "1-1-QSC-I-27-086-011": {
-    "bid": 18600.0,
-    "bidders": 17,
+    "bid": 24000.0,
+    "bidders": 18,
     "category": "VEHICLE",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-24/01-2018-ram-2500",
@@ -126,7 +126,7 @@
     "title": "2018 Ram 2500"
   },
   "1-1-QSC-I-27-086-012": {
-    "bid": 26387.0,
+    "bid": 28777.0,
     "bidders": 10,
     "category": "VEHICLE",
     "closes": "2026-12-28T00:00:00",
@@ -140,8 +140,8 @@
     "title": "2019 Ford F-350"
   },
   "1-1-QSC-I-27-086-013": {
-    "bid": 5677.0,
-    "bidders": 11,
+    "bid": 6100.0,
+    "bidders": 12,
     "category": "VEHICLE",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-27/01-2019-chevrolet-silverado-2500hd-4wd-doub",
@@ -210,8 +210,8 @@
     "title": "Moto Electric Golf Cart"
   },
   "1-1-QSC-I-27-094-015": {
-    "bid": 16500.0,
-    "bidders": 9,
+    "bid": 20090.0,
+    "bidders": 10,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-23/02-2009-john-deere-310j-backhoe",
@@ -236,6 +236,20 @@
     "start_bid": 5710.0,
     "start_bidders": 9,
     "title": "John Deere Tractor"
+  },
+  "2-1-QSC-I-27-084-001": {
+    "bid": 18052.0,
+    "bidders": 3,
+    "category": "VEHICLE",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-28/02-2012-white-heavy-duty-tandem-axle-end-du",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27084001.jpg",
+    "place": "Roswell, NM",
+    "posted": "2026-12-28",
+    "start_bid": 18052.0,
+    "start_bidders": 3,
+    "title": "2012 White Heavy Duty Tandem Axle End dump Semi-Trailer"
   },
   "2-1-QSC-I-27-090-021": {
     "bid": 4500.0,
@@ -307,22 +321,8 @@
     "start_bidders": 2,
     "title": "1992 Aluminum 14' Jon Boat and Boat Trailer"
   },
-  "2-1-QSC-I-27-095-009": {
-    "bid": 7850.0,
-    "bidders": 9,
-    "category": "VEHICLE",
-    "closes": "2026-12-17T00:00:00",
-    "folder": "out/2026-12-13/01-2013-ford-f-350",
-    "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27095009.jpg",
-    "place": "Brunswick, GA",
-    "posted": "2026-12-13",
-    "start_bid": 5600.0,
-    "start_bidders": 8,
-    "title": "2013 Ford F-350"
-  },
   "3-1-QSC-I-27-123-027": {
-    "bid": 1500.0,
+    "bid": 1520.0,
     "bidders": 4,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-28T00:00:00",
@@ -336,8 +336,8 @@
     "title": "1991 Ford F-800 Heavy Duty Dump Truck"
   },
   "3-1-QSC-I-27-123-033": {
-    "bid": 420.0,
-    "bidders": 3,
+    "bid": 565.0,
+    "bidders": 5,
     "category": "HEAVY EQUIPMENT",
     "closes": "2026-12-28T00:00:00",
     "folder": "out/2026-12-27/02-1997-volvo-wg64-tandem-dump-truck",
@@ -383,7 +383,7 @@
     "category": "VEHICLE",
     "closes": "2026-12-23T00:00:00",
     "folder": "out/2026-12-20/01-2018-ford-f-150",
-    "followup": null,
+    "followup": "2026-12-28",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27124006.jpg",
     "place": "Casper, WY",
     "posted": "2026-12-20",
@@ -433,19 +433,33 @@
     "start_bidders": 1,
     "title": "Aircraft Weather Radar"
   },
-  "4-1-QSC-I-27-114-004": {
-    "bid": 80.0,
-    "bidders": 2,
-    "category": "BOAT",
-    "closes": "2026-12-17T00:00:00",
-    "folder": "out/2026-12-15/03-lowe-model-16-aluminum-boat",
+  "4-1-QSC-I-27-109-001": {
+    "bid": 441.0,
+    "bidders": 3,
+    "category": "HEAVY EQUIPMENT",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-28/01-1970-tractor",
     "followup": null,
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27114004.jpg",
-    "place": "Togiak, AK",
-    "posted": "2026-12-15",
-    "start_bid": 60.0,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109001.jpg",
+    "place": "Cle Elum, WA",
+    "posted": "2026-12-28",
+    "start_bid": 441.0,
+    "start_bidders": 3,
+    "title": "1970 Tractor"
+  },
+  "4-1-QSC-I-27-109-002": {
+    "bid": 100.0,
+    "bidders": 1,
+    "category": "POWERSPORTS",
+    "closes": "2026-12-29T00:00:00",
+    "folder": "out/2026-12-28/03-salvage-snowmobiles",
+    "followup": null,
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109002.jpg",
+    "place": "Cle Elum, WA",
+    "posted": "2026-12-28",
+    "start_bid": 100.0,
     "start_bidders": 1,
-    "title": "Lowe Model 16 Aluminum Boat"
+    "title": "SALVAGE Snowmobiles"
   },
   "4-1-QSC-I-27-116-001": {
     "bid": 150200.0,
@@ -532,8 +546,8 @@
     "title": "Skidsteer Loader"
   },
   "4-1-QSC-I-27-122-001": {
-    "bid": 8100.0,
-    "bidders": 3,
+    "bid": 13100.0,
+    "bidders": 5,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-23/03-7-meter-rigid-inflatable-boat-hull-no-7m",
@@ -546,8 +560,8 @@
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0113"
   },
   "4-1-QSC-I-27-122-002": {
-    "bid": 9600.0,
-    "bidders": 2,
+    "bid": 15300.0,
+    "bidders": 3,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-24/03-7-meter-rigid-inflatable-boat-hull-no-7m",
@@ -560,8 +574,8 @@
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228"
   },
   "4-1-QSC-I-27-122-003": {
-    "bid": 7200.0,
-    "bidders": 4,
+    "bid": 12100.0,
+    "bidders": 5,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-25/03-7-meter-rigid-inflatable-boat-hull-no-7m",
@@ -574,8 +588,8 @@
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0237"
   },
   "4-1-QSC-I-27-122-004": {
-    "bid": 6700.0,
-    "bidders": 6,
+    "bid": 13100.0,
+    "bidders": 7,
     "category": "BOAT",
     "closes": "2026-12-29T00:00:00",
     "folder": "out/2026-12-19/03-24-foot-rigid-inflatable-boat-hull-no-24",
