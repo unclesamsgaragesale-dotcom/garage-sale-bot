@@ -62,7 +62,7 @@ class Counts(unittest.TestCase):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         out, tries = Path(tmp.name), []
-        def fetch(url, waits=()):
+        def fetch(url, waits=(), limit=None):
             tries.append(url)
             return None if len(tries) == 2 else Image.new("RGB", (900, 700))
         with patch.object(seo, "fetch_photo", fetch), patch.object(seo, "ThreadPoolExecutor", lambda max_workers: __import__("contextlib").nullcontext(type("P", (), {"map": map}))):
@@ -74,6 +74,27 @@ class Counts(unittest.TestCase):
             seo.publish(out, [lot(2, "NY")], NOW, CFG)
         self.assertEqual((len(tries), len(list((out / "photos").iterdir()))), (3, 1))
         self.assertIn('src="/photos/', (out / "s/ny/index.html").read_text())
+
+    def test_the_lot_list_and_homepage_carry_the_same_time(self):
+        out = self.build([lot(1)])
+        at = NOW.isoformat(timespec="seconds")
+        self.assertIn(f'data-at="{at}"', (out / "all-lots.html").read_text())
+        self.assertIn(f'<body data-at="{at}">', g.site_html([], NOW, CFG, [], at))
+
+    def test_a_trickling_photo_is_given_up(self):
+        import requests
+        import time
+        class Slow:
+            status_code = 200
+            def raise_for_status(self): pass
+            def iter_content(self, size):
+                while True:
+                    time.sleep(0.05)
+                    yield b"x"
+        start = time.monotonic()
+        with patch.object(requests, "get", return_value=Slow()), patch("builtins.print"):
+            self.assertIsNone(g.fetch_photo("https://x/y.jpg", waits=(), limit=0.2))
+        self.assertLess(time.monotonic() - start, 2)
 
     def test_homepage_lists_50_states_with_counts(self):
         html = g.site_html([], NOW, CFG, [], NOW.isoformat(), {**dict.fromkeys(seo.STATES, 0), "TX": 2})

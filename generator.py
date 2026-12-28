@@ -275,7 +275,7 @@ def score(lot, now, min_days, bonus=None):
 PHOTO_RETRY_WAITS = (5, 20)  # seconds to wait before the 2nd and 3rd tries
 
 
-def fetch_photo(url, waits=PHOTO_RETRY_WAITS):
+def fetch_photo(url, waits=PHOTO_RETRY_WAITS, limit=None):
     """Download a lot photo. GSA's photo storage sometimes refuses a request (403) and then
     serves the same photo a little later, so try up to three times before giving up."""
     if not url:
@@ -284,9 +284,18 @@ def fetch_photo(url, waits=PHOTO_RETRY_WAITS):
     import requests
     for attempt in range(len(waits) + 1):
         try:
-            r = requests.get(url, timeout=30, headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
+            stop = time.monotonic() + (limit or 0)       # `limit`: seconds for the whole download, for photos that can wait
+            r = requests.get(url, timeout=min(limit, 30) if limit else 30, stream=limit is not None,
+                             headers={"User-Agent": USER_AGENT, "Accept": "image/*"})
             r.raise_for_status()
-            return Image.open(io.BytesIO(r.content)).convert("RGB")
+            if limit is None:
+                return Image.open(io.BytesIO(r.content)).convert("RGB")
+            data = b""
+            for chunk in r.iter_content(65536):
+                data += chunk
+                if time.monotonic() > stop:
+                    raise TimeoutError("photo took too long")
+            return Image.open(io.BytesIO(data)).convert("RGB")
         except Exception as e:
             status = getattr(getattr(e, "response", None), "status_code", None)
             final = attempt == len(waits) or status == 404
@@ -949,7 +958,7 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None, everything=N
 <meta name="twitter:card" content="summary_large_image">
 <style>{css}</style>
 </head>
-<body>
+<body data-at="{e(str(snapshot))}">
 <svg class="icons" aria-hidden="true"><defs>
   <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-5-7 5V4a1 1 0 0 1 1-1Z"/></symbol>
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></symbol>
@@ -989,6 +998,7 @@ def site_html(entries, now, cfg, more=(), snapshot="", counts=None, everything=N
   <section id="more">
     <div class="title"><h2 id="heading" aria-live="polite">More auction finds</h2><a href="browse/">All auctions ↗</a></div>
     <div class="grid">{''.join(c for _, _, c in sorted(others))}</div>
+    <p id="partial" hidden>We couldn't load every lot, so this covers today's homepage lots only. <a href="browse/">Browse the full directory</a></p>
     <p id="empty"{' hidden' if others or picks else ''}>No lots to show. Try browsing by state or category.</p>
   </section>
   <a class="directory" href="browse/">Browse all auctions by state or category →</a>

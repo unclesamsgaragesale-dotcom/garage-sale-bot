@@ -167,7 +167,7 @@ def save_photos(site_dir, lots, now):
         if (folder / name).exists() or time.monotonic() > stop:
             return
         try:
-            photo = fetch_photo(lot.get("ImageURL"), waits=(2,))
+            photo = fetch_photo(lot.get("ImageURL"), waits=(2,), limit=15)
             if photo is not None:
                 tmp = folder / (name + ".tmp")
                 ImageOps.fit(photo, (480, 320), Image.LANCZOS).save(tmp, "JPEG", quality=70, optimize=True)
@@ -176,10 +176,6 @@ def save_photos(site_dir, lots, now):
             print(f"   directory photo failed: {type(err).__name__}")
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(one, wanted.items()))
-    if wanted:
-        for f in folder.iterdir():
-            if f.name not in wanted:
-                f.unlink()
     return {lot_id(l): f"/photos/{name}" for name, l in wanted.items() if (folder / name).exists()}
 
 
@@ -302,7 +298,7 @@ def build(site_dir, lots, now, cfg, followers=None, photos=None):
     for sub in ("c", "s"):                       # rebuilt from scratch each day
         shutil.rmtree(site_dir / sub, ignore_errors=True)
 
-    (site_dir / "all-lots.html").write_text('<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><title>All lots</title>'
+    (site_dir / "all-lots.html").write_text('<!DOCTYPE html><html lang="en" data-at="' + now.isoformat(timespec="seconds") + '"><meta charset="utf-8"><meta name="robots" content="noindex"><title>All lots</title>'
                                             + cards_html(entries, now))      # read by homepage.js
 
     cat_links, state_links = [], []
@@ -387,4 +383,9 @@ def publish(site_dir, lots, now, cfg, followers=None):
         for sub in ("c", "s"):
             shutil.rmtree(site_dir / sub, ignore_errors=True)
         shutil.copytree(tmp, site_dir, dirs_exist_ok=True)
+    keep = {re.sub(r"[^A-Za-z0-9-]+", "-", lot_id(l)) + ".jpg" for l in lots if active(l, now)}
+    if keep:                                     # only now: until the swap, the old pages still used the old photos
+        for f in (site_dir / "photos").iterdir():
+            if f.name not in keep:
+                f.unlink()
     return number

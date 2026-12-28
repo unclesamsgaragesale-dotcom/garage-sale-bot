@@ -19,8 +19,10 @@
     try {
       const reply = await fetch('all-lots.html');
       if (!reply.ok) throw new Error(reply.status);
-      const known = new Set(cards.map(card => card.dataset.id));
       const page = new DOMParser().parseFromString(await reply.text(), 'text/html');
+      // Left over from another day: its bids are not the ones this page's label describes.
+      if (page.documentElement.dataset.at !== document.body.dataset.at) throw new Error('out of date');
+      const known = new Set(cards.map(card => card.dataset.id));
       for (const card of page.querySelectorAll('.card')) {
         if (known.has(card.dataset.id)) continue;
         const copy = document.importNode(card, true);
@@ -70,6 +72,7 @@
       (featured.hidden ? 'Auction finds' : 'More auction finds');
     more.hidden = !filtered && !featured.hidden && !more.querySelector('.card');
     reset.hidden = !filtered;
+    $('#partial').hidden = !filtered || all !== 'failed';
     $('#empty').hidden = shown.length !== 0 || all === 'loading' || Boolean(state.value && document.querySelector('.regions > div:not([hidden])'));
     $('#empty').textContent = onlySaved && !Number($('#number').textContent) ?
       'No saved lots in this selection. Tap a bookmark to save a lot on this device.' :
@@ -103,8 +106,9 @@
   cards.forEach(wire);
   saved.addEventListener('click', () => clear(!onlySaved));
   reset.addEventListener('click', () => clear(false));
-  query.addEventListener('input', update);
-  for (const control of [state, category, sort]) control.addEventListener('change', update);
+  const changed = () => { if (all === 'failed') all = ''; update(); };       // try again after a failed load
+  query.addEventListener('input', changed);
+  for (const control of [state, category, sort]) control.addEventListener('change', changed);
   for (const control of [saved, $('.search'), $('.filters')]) control.hidden = false;
   update();
   if ([...ids].some(id => !cards.some(card => card.dataset.id === id))) loadAll();
