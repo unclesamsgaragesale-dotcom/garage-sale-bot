@@ -1,0 +1,40 @@
+name: Comments and results
+# Every two hours: answers simple comments and saves post results. See community.py.
+on:
+  schedule:
+    - cron: "41 */2 * * *"
+  push:
+    branches: [main]
+    paths: ["community.py", ".github/workflows/community.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: buffer-state
+  cancel-in-progress: false
+jobs:
+  community:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install tools
+        run: pip install -q requests
+      - name: Answer comments and collect results
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python community.py
+      - name: Save
+        if: always()
+        run: |
+          git config user.name "garage-sale-bot"
+          git config user.email "garage-sale-bot@users.noreply.github.com"
+          git add state
+          git diff --cached --quiet && exit 0
+          git commit -q -m "Comments and results $(date -u +%FT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1

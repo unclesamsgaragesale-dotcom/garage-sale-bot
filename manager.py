@@ -73,6 +73,19 @@ def youtube_views(cfg, now):
     return per_cat, sorted(seen.values(), key=lambda v: -v["views"])[:5]
 
 
+def platform_views(tracked):
+    """Median views per category on TikTok and Instagram, from state/metrics.json (community.py).
+    Only posts at least two days old count. Returns {platform: {category: median}}."""
+    settled = (datetime.now() - timedelta(days=2)).strftime("%Y-%m-%d")
+    per = {}
+    for tag, m in load("metrics.json", {}).get("posts", {}).items():
+        lot, _, service = tag.partition("@")
+        t = tracked.get(lot)
+        if t and service in ("tiktok", "instagram") and m.get("views") and t["posted"] <= settled:
+            per.setdefault(service, {}).setdefault(t["category"], []).append(m["views"])
+    return {s: {c: statistics.median(v) for c, v in cats.items() if len(v) >= MIN_POSTS} for s, cats in per.items()}
+
+
 def gather(now, cfg):
     tracked = load("tracked.json", {})
     feed = load("feed_stats.json", {})
@@ -94,6 +107,11 @@ def gather(now, cfg):
     return {
         "youtube_views_per_post": {c: {"posts": len(v), "median_views": statistics.median(v)} for c, v in views.items()},
         "top_youtube_videos": top_videos,
+        "platform_views_per_post": platform_views(tracked),
+        "failed_posts": load("metrics.json", {}).get("failed", []),
+        "comments_waiting": load("community.json", {}).get("waiting", 0),
+        "comments_answered_last_7_days": sum(v["on"] >= (now - timedelta(days=7)).strftime("%Y-%m-%d")
+                                             for v in load("community.json", {}).get("answered", {}).values()),
         "posts_last_28_days": len(posts),
         "posts_sent_to_platforms_last_7_days": sent,
         "bidder_gain_after_posting": {c: {"posts": len(g), "avg_new_bidders": round(statistics.mean(g), 2)}
@@ -142,14 +160,17 @@ def relative(values):
 
 
 def rule_bonus(metrics, current):
-    """Move categories up or down by how their posts did against our average. YouTube views are what
-    grow the channel, so they count most (VIEW_WEIGHT); new bidders after posting fill in the rest.
+    """Move categories up or down by how their posts did against our average. views are what
+    grow the channels, so they count most (VIEW_WEIGHT); new bidders after posting fill in the rest.
     Each measure needs MIN_POSTS in a category. Feed-wide bidder averages are not used: they favour
     cheap lots."""
     views = {c: v["median_views"] for c, v in metrics["youtube_views_per_post"].items() if v["posts"] >= MIN_POSTS}
     gains = {c: v["avg_new_bidders"] for c, v in metrics["bidder_gain_after_posting"].items()
              if v["posts"] >= MIN_POSTS}
-    by_views, by_gain = relative(views), relative(gains)
+    # each platform is compared with its own average, then the platforms count equally
+    scores = [relative(v) for v in [views, *metrics.get("platform_views_per_post", {}).values()]]
+    by_views = {c: statistics.mean(s[c] for s in scores if c in s) for c in {c for s in scores for c in s}}
+    by_gain = relative(gains)
     new, why = dict(current), {}
     for c in set(by_views) | set(by_gain):
         if c in by_views and c in by_gain:
@@ -161,7 +182,7 @@ def rule_bonus(metrics, current):
         moved = max(cur - STEP, min(cur + STEP, target))
         if moved != cur:
             new[c] = moved
-            facts = ([f"median {views[c]:.0f} YouTube views"] if c in by_views else []) + \
+            facts = ([f"views {by_views[c]:+.0%} against our average"] if c in by_views else []) + \
                     ([f"{gains[c]:.1f} new bidders per post"] if c in by_gain else [])
             why[c] = f"{cur:+d} -> {moved:+d} ({', '.join(facts)})"
     return new, why
@@ -253,6 +274,13 @@ def main():
         lines += [claude["report"], ""]
     lines += ["## Numbers", f"- Posts tracked (last 28 days): {metrics['posts_last_28_days']}",
               f"- Posts sent to platforms (last 7 days): {metrics['posts_sent_to_platforms_last_7_days']}", ""]
+    lines += ["## Comments", f"- Answered automatically in the last 7 days: {metrics['comments_answered_last_7_days']}",
+              f"- Waiting for a person: {metrics['comments_waiting']}", ""]
+    if metrics["failed_posts"]:
+        lines += ["## Failed posts in Buffer", *(f"- {t}" for t in metrics["failed_posts"]), ""]
+    if metrics["comments_waiting"] and metrics["comments_waiting"] != load("notified.json", {}).get("waiting", 0):
+        notify(f"{metrics['comments_waiting']} comment(s) need a person. Open Buffer, Community.")
+    (ROOT / "state" / "notified.json").write_text(json.dumps({"waiting": metrics["comments_waiting"]}))
     missing = missing_on_youtube(now)
     if missing:
         lines += ["## Needs attention", f"- Sent to Buffer but never appeared on YouTube: {', '.join(missing)}", ""]

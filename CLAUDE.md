@@ -57,7 +57,8 @@ changing captions, videos, the site or the email.
   unsold if its hidden reserve isn't met.
 - `manager.py` runs every morning before the generator. It moves `config.json` `tuning.category_bonus`
   (score points per category, at most 2 a day, within ±15) toward categories whose posts did best:
-  70% median YouTube views (public channel feed, kept in `state/youtube_views.json`), 30% new bidders
+  70% median views (YouTube from its public feed, kept in `state/youtube_views.json`; TikTok and Instagram
+  from `state/metrics.json`), 30% new bidders
   gained after posting (each needs 3+ posts per category), and writes `reports/<date>.md`. If the Anthropic SDK
   finds credentials (`ANTHROPIC_API_KEY` in the local key file, or `ant auth login`), Claude
   (`claude-opus-5-5`) also writes the report and sets `tuning.extra_tags`. It also settles the `tuning.opening` test, and reports (and
@@ -70,6 +71,12 @@ changing captions, videos, the site or the email.
   public raw GitHub URLs, so the files must be pushed first. `spacing_hours` in
   `config.json` sets when each post of the day goes out. Each post is recorded in
   `state/published.json` so it is not sent twice.
+- `community.py` runs every two hours on GitHub Actions (`community.yml`). It answers simple comments
+  through Buffer's API with fixed English and Spanish sentences (guess, where, price, how to bid, is it real,
+  shipping) and facts from `state/tracked.json`, and leaves everything else for the owner. `auto_reply`: false in
+  `config.json` turns it off. It also saves views and failures for every platform to `state/metrics.json`.
+  This repo and its Actions logs are public: never save or print comment text or names. Buffer's API can't
+  reach TikTok direct messages.
 - `newsletter.py` drafts the weekly Beehiiv email. It picks the best lots from `docs/lots.json`
   and `docs/more.json` that close at least 2 days out, saves 600px photos to `docs/email-img/`
   (the site hosts them, because GSA's photo server refuses the cloud servers that email apps

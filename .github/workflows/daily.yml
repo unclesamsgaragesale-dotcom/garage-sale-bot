@@ -15,6 +15,9 @@ on:
         options: ["off", "test", "live"]
 permissions:
   contents: write
+concurrency:
+  group: buffer-state
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-24.04
@@ -37,4 +40,4 @@ jobs:
           git config user.email "garage-sale-bot@users.noreply.github.com"
           git add state
           git commit -m "Publishing record $(date -u +%F)" || echo "nothing to commit"
-          git push
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done; exit 1
