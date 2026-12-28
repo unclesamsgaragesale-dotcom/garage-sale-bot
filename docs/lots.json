@@ -10,7 +10,9 @@
     "place": "Cle Elum, WA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386230",
     "img": "4-1-QSC-I-27-109-002.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109002.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109002.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "4-1-QSC-I-27-109-001",
@@ -23,7 +25,9 @@
     "place": "Cle Elum, WA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386229",
     "img": "4-1-QSC-I-27-109-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109001.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27109001.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "2-1-QSC-I-27-084-001",
@@ -36,7 +40,9 @@
     "place": "Roswell, NM",
     "url": "https://www.gsaauctions.gov/auctions/preview/386087",
     "img": "2-1-QSC-I-27-084-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27084001.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27084001.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "4-1-QSC-I-27-123-001",
@@ -49,58 +55,68 @@
     "place": "Crestview, FL",
     "url": "https://www.gsaauctions.gov/auctions/preview/386199",
     "img": "4-1-QSC-I-27-123-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27123001.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27123001.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "4-1-QSC-I-27-122-003",
     "posted": "2026-12-25",
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0237",
     "category": "BOAT",
-    "bid": 5800.0,
-    "bidders": 2,
+    "bid": 12100.0,
+    "bidders": 5,
     "closes": "2026-12-29T00:00:00",
     "place": "San Diego, CA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386273",
     "img": "4-1-QSC-I-27-122-003.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122003.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122003.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "4-1-QSC-I-27-122-002",
     "posted": "2026-12-24",
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0228",
     "category": "BOAT",
-    "bid": 9600.0,
-    "bidders": 2,
+    "bid": 15300.0,
+    "bidders": 3,
     "closes": "2026-12-29T00:00:00",
     "place": "San Diego, CA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386272",
     "img": "4-1-QSC-I-27-122-002.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122002.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122002.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "4-1-QSC-I-27-122-001",
     "posted": "2026-12-23",
     "title": "7 Meter Rigid Inflatable boat, Hull no: 7MRX0113",
     "category": "BOAT",
-    "bid": 7000.0,
-    "bidders": 2,
+    "bid": 13100.0,
+    "bidders": 5,
     "closes": "2026-12-29T00:00:00",
     "place": "San Diego, CA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386271",
     "img": "4-1-QSC-I-27-122-001.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122001.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122001.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   },
   {
     "lot": "4-1-QSC-I-27-122-004",
     "posted": "2026-12-19",
     "title": "24 Foot Rigid Inflatable boat, Hull no: 24RX9629",
     "category": "BOAT",
-    "bid": 5500.0,
-    "bidders": 3,
+    "bid": 13100.0,
+    "bidders": 7,
     "closes": "2026-12-29T00:00:00",
     "place": "San Diego, CA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386274",
     "img": "4-1-QSC-I-27-122-004.jpg",
-    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122004.jpg"
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/41QSCI27122004.jpg",
+    "seen": "2026-12-28T14:14:19",
+    "confirmed": true
   }
 ]
