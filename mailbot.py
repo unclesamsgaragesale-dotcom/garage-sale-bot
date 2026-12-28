@@ -162,6 +162,33 @@ def notify(title, text):
                    timeout=10, check=False)
 
 
+def failed_jobs():
+    """GitHub jobs (publishing, comments) whose latest finished run failed: {name: run id}."""
+    import urllib.request
+    repo = "unclesamsgaragesale-dotcom/garage-sale-bot"
+    failed = {}
+    for name in ("daily.yml", "community.yml"):
+        try:
+            url = f"https://api.github.com/repos/{repo}/actions/workflows/{name}/runs?per_page=1&status=completed"
+            req = urllib.request.Request(url, headers={"User-Agent": "UncleSamsGarageSale/1.0"})
+            runs = json.load(urllib.request.urlopen(req, timeout=20)).get("workflow_runs") or []
+        except Exception:
+            continue                              # offline or rate limited: look again next hour
+        if runs and runs[0]["conclusion"] in ("failure", "timed_out", "startup_failure"):
+            failed[name] = runs[0]["id"]
+    return failed
+
+
+def check_jobs(state):
+    """One notification per failed run. A bad or expired Buffer key shows up here within the hour."""
+    for name, run in failed_jobs().items():
+        if state.setdefault("failed_runs", {}).get(name) != run:
+            state["failed_runs"][name] = run
+            what = "Posting" if name == "daily.yml" else "Answering comments"
+            print(f"  job failed: {name} run {run}")
+            notify("Garage sale bot: something stopped working", f"{what} failed on GitHub. If it repeats, check the Buffer key.")
+
+
 def main():
     ap = argparse.ArgumentParser(description="Answer the project inbox.")
     ap.add_argument("--dry-run", action="store_true", help="show what would be sent; send nothing")
@@ -239,6 +266,7 @@ def main():
         smtp.quit()
     imap.logout()
     if not args.dry_run:
+        check_jobs(state)
         save_state(state)
     print(f"mailbot: {len(sent)} replied, {len(flagged)} need you")
     for f in flagged:
