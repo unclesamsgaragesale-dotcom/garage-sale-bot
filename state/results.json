@@ -1,0 +1,8287 @@
+{
+ "1-1-QSC-I-27-059-013@instagram": {
+  "due": "2026-12-03T23:11:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 608.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 608.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 608.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "1-1-QSC-I-27-059-013@tiktok": {
+  "due": "2026-12-03T23:11:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.7,
+    "comments": 0,
+    "hours": 608.7,
+    "reach": 238,
+    "reactions": 0,
+    "shares": 0,
+    "views": 264
+   },
+   "7d": {
+    "averageTimeWatched": 2.7,
+    "comments": 0,
+    "hours": 608.7,
+    "reach": 238,
+    "reactions": 0,
+    "shares": 0,
+    "views": 264
+   },
+   "last": {
+    "averageTimeWatched": 2.7,
+    "comments": 0,
+    "hours": 608.7,
+    "reach": 238,
+    "reactions": 0,
+    "shares": 0,
+    "views": 264
+   }
+  }
+ },
+ "1-1-QSC-I-27-059-013@youtube": {
+  "due": "2026-12-03T23:11:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 608.7,
+    "reactions": 0,
+    "views": 411
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 608.7,
+    "reactions": 0,
+    "views": 411
+   },
+   "last": {
+    "comments": 0,
+    "hours": 608.7,
+    "reactions": 0,
+    "views": 411
+   }
+  }
+ },
+ "1-1-QSC-I-27-059-047@instagram": {
+  "due": "2026-12-04T01:11:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 606.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 606.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 606.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "1-1-QSC-I-27-059-047@tiktok": {
+  "due": "2026-12-04T01:11:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.05,
+    "comments": 0,
+    "hours": 606.7,
+    "reach": 214,
+    "reactions": 0,
+    "shares": 0,
+    "views": 236
+   },
+   "7d": {
+    "averageTimeWatched": 2.05,
+    "comments": 0,
+    "hours": 606.7,
+    "reach": 214,
+    "reactions": 0,
+    "shares": 0,
+    "views": 236
+   },
+   "last": {
+    "averageTimeWatched": 2.05,
+    "comments": 0,
+    "hours": 606.7,
+    "reach": 214,
+    "reactions": 0,
+    "shares": 0,
+    "views": 236
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-026@instagram": {
+  "due": "2026-12-12T13:18:10.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 402.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 402.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 402.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-026@tiktok": {
+  "due": "2026-12-12T13:18:10.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.38,
+    "comments": 0,
+    "hours": 402.6,
+    "reach": 162,
+    "reactions": 0,
+    "shares": 0,
+    "views": 167
+   },
+   "7d": {
+    "averageTimeWatched": 3.38,
+    "comments": 0,
+    "hours": 402.6,
+    "reach": 162,
+    "reactions": 0,
+    "shares": 0,
+    "views": 167
+   },
+   "last": {
+    "averageTimeWatched": 3.38,
+    "comments": 0,
+    "hours": 402.6,
+    "reach": 162,
+    "reactions": 0,
+    "shares": 0,
+    "views": 167
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-026@youtube": {
+  "due": "2026-12-12T13:18:10.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 402.6,
+    "reactions": 1,
+    "views": 182
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 402.6,
+    "reactions": 1,
+    "views": 182
+   },
+   "last": {
+    "comments": 0,
+    "hours": 402.6,
+    "reactions": 1,
+    "views": 182
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-027@instagram": {
+  "due": "2026-12-11T18:02:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 421.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 421.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 421.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-027@tiktok": {
+  "due": "2026-12-11T18:02:36.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 6.54,
+    "comments": 0,
+    "hours": 421.9,
+    "reach": 130,
+    "reactions": 1,
+    "shares": 0,
+    "views": 143
+   },
+   "7d": {
+    "averageTimeWatched": 6.54,
+    "comments": 0,
+    "hours": 421.9,
+    "reach": 130,
+    "reactions": 1,
+    "shares": 0,
+    "views": 143
+   },
+   "last": {
+    "averageTimeWatched": 6.54,
+    "comments": 0,
+    "hours": 421.9,
+    "reach": 130,
+    "reactions": 1,
+    "shares": 0,
+    "views": 143
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-033@instagram": {
+  "due": "2026-12-10T23:02:49.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 440.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 440.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 440.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "1-1-QSC-I-27-073-033@tiktok": {
+  "due": "2026-12-10T23:02:49.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.32,
+    "comments": 0,
+    "hours": 440.9,
+    "reach": 112,
+    "reactions": 1,
+    "shares": 1,
+    "views": 125
+   },
+   "7d": {
+    "averageTimeWatched": 2.32,
+    "comments": 0,
+    "hours": 440.9,
+    "reach": 112,
+    "reactions": 1,
+    "shares": 1,
+    "views": 125
+   },
+   "last": {
+    "averageTimeWatched": 2.32,
+    "comments": 0,
+    "hours": 440.9,
+    "reach": 112,
+    "reactions": 1,
+    "shares": 1,
+    "views": 125
+   }
+  }
+ },
+ "1-1-QSC-I-27-079-016@instagram": {
+  "due": "2026-12-20T18:03:25.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.12,
+    "comments": 0,
+    "hours": 205.9,
+    "reach": 48,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 54
+   },
+   "7d": {
+    "averageTimeWatched": 2.12,
+    "comments": 0,
+    "hours": 205.9,
+    "reach": 48,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 54
+   },
+   "last": {
+    "averageTimeWatched": 2.12,
+    "comments": 0,
+    "hours": 205.9,
+    "reach": 48,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 54
+   }
+  }
+ },
+ "1-1-QSC-I-27-079-016@tiktok": {
+  "due": "2026-12-20T18:03:25.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.26,
+    "comments": 0,
+    "hours": 205.9,
+    "reach": 192,
+    "reactions": 2,
+    "shares": 0,
+    "views": 209
+   },
+   "7d": {
+    "averageTimeWatched": 4.26,
+    "comments": 0,
+    "hours": 205.9,
+    "reach": 192,
+    "reactions": 2,
+    "shares": 0,
+    "views": 209
+   },
+   "last": {
+    "averageTimeWatched": 4.26,
+    "comments": 0,
+    "hours": 205.9,
+    "reach": 192,
+    "reactions": 2,
+    "shares": 0,
+    "views": 209
+   }
+  }
+ },
+ "1-1-QSC-I-27-081-006@instagram": {
+  "due": "2026-12-19T13:18:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "1-1-QSC-I-27-081-006@tiktok": {
+  "due": "2026-12-19T13:18:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.24,
+    "comments": 0,
+    "hours": 234.6,
+    "reach": 115,
+    "reactions": 0,
+    "shares": 0,
+    "views": 129
+   },
+   "7d": {
+    "averageTimeWatched": 2.24,
+    "comments": 0,
+    "hours": 234.6,
+    "reach": 115,
+    "reactions": 0,
+    "shares": 0,
+    "views": 129
+   },
+   "last": {
+    "averageTimeWatched": 2.24,
+    "comments": 0,
+    "hours": 234.6,
+    "reach": 115,
+    "reactions": 0,
+    "shares": 0,
+    "views": 129
+   }
+  }
+ },
+ "1-1-QSC-I-27-081-006@youtube": {
+  "due": "2026-12-19T13:18:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 234.6,
+    "reactions": 0,
+    "views": 247
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 234.6,
+    "reactions": 0,
+    "views": 247
+   },
+   "last": {
+    "comments": 0,
+    "hours": 234.6,
+    "reactions": 0,
+    "views": 247
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-009@instagram": {
+  "due": "2026-12-17T13:18:08.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.95,
+    "comments": 0,
+    "hours": 282.6,
+    "reach": 65,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 70
+   },
+   "7d": {
+    "averageTimeWatched": 2.95,
+    "comments": 0,
+    "hours": 282.6,
+    "reach": 65,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 70
+   },
+   "last": {
+    "averageTimeWatched": 2.95,
+    "comments": 0,
+    "hours": 282.6,
+    "reach": 65,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 70
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-009@tiktok": {
+  "due": "2026-12-17T13:18:08.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.61,
+    "comments": 0,
+    "hours": 282.6,
+    "reach": 136,
+    "reactions": 0,
+    "shares": 0,
+    "views": 159
+   },
+   "7d": {
+    "averageTimeWatched": 2.61,
+    "comments": 0,
+    "hours": 282.6,
+    "reach": 136,
+    "reactions": 0,
+    "shares": 0,
+    "views": 159
+   },
+   "last": {
+    "averageTimeWatched": 2.61,
+    "comments": 0,
+    "hours": 282.6,
+    "reach": 136,
+    "reactions": 0,
+    "shares": 0,
+    "views": 159
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-009@youtube": {
+  "due": "2026-12-17T13:18:08.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 282.6,
+    "reactions": 0,
+    "views": 152
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 282.6,
+    "reactions": 0,
+    "views": 152
+   },
+   "last": {
+    "comments": 0,
+    "hours": 282.6,
+    "reactions": 0,
+    "views": 152
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-013-closed@instagram": {
+  "due": "2026-12-21T23:03:13.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.52,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 131,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 152
+   },
+   "7d": {
+    "averageTimeWatched": 2.52,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 131,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 152
+   },
+   "last": {
+    "averageTimeWatched": 2.52,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 131,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 152
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-013-closed@tiktok": {
+  "due": "2026-12-21T23:03:13.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.91,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 245,
+    "reactions": 2,
+    "shares": 0,
+    "views": 269
+   },
+   "7d": {
+    "averageTimeWatched": 4.91,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 245,
+    "reactions": 2,
+    "shares": 0,
+    "views": 269
+   },
+   "last": {
+    "averageTimeWatched": 4.91,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 245,
+    "reactions": 2,
+    "shares": 0,
+    "views": 269
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-013@instagram": {
+  "due": "2026-12-15T13:18:05.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.84,
+    "comments": 0,
+    "hours": 330.6,
+    "reach": 100,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 114
+   },
+   "7d": {
+    "averageTimeWatched": 2.84,
+    "comments": 0,
+    "hours": 330.6,
+    "reach": 100,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 114
+   },
+   "last": {
+    "averageTimeWatched": 2.84,
+    "comments": 0,
+    "hours": 330.6,
+    "reach": 100,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 114
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-013@tiktok": {
+  "due": "2026-12-15T13:18:05.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.6,
+    "comments": 0,
+    "hours": 330.6,
+    "reach": 132,
+    "reactions": 1,
+    "shares": 0,
+    "views": 140
+   },
+   "7d": {
+    "averageTimeWatched": 3.6,
+    "comments": 0,
+    "hours": 330.6,
+    "reach": 132,
+    "reactions": 1,
+    "shares": 0,
+    "views": 140
+   },
+   "last": {
+    "averageTimeWatched": 3.6,
+    "comments": 0,
+    "hours": 330.6,
+    "reach": 132,
+    "reactions": 1,
+    "shares": 0,
+    "views": 140
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-013@youtube": {
+  "due": "2026-12-15T13:18:05.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 330.6,
+    "reactions": 3,
+    "views": 397
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 330.6,
+    "reactions": 3,
+    "views": 397
+   },
+   "last": {
+    "comments": 0,
+    "hours": 330.6,
+    "reactions": 3,
+    "views": 397
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-015@instagram": {
+  "due": "2026-12-17T18:03:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.95,
+    "comments": 0,
+    "hours": 277.9,
+    "reach": 32,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 35
+   },
+   "7d": {
+    "averageTimeWatched": 1.95,
+    "comments": 0,
+    "hours": 277.9,
+    "reach": 32,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 35
+   },
+   "last": {
+    "averageTimeWatched": 1.95,
+    "comments": 0,
+    "hours": 277.9,
+    "reach": 32,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 35
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-015@tiktok": {
+  "due": "2026-12-17T18:03:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.87,
+    "comments": 0,
+    "hours": 277.9,
+    "reach": 126,
+    "reactions": 0,
+    "shares": 0,
+    "views": 135
+   },
+   "7d": {
+    "averageTimeWatched": 2.87,
+    "comments": 0,
+    "hours": 277.9,
+    "reach": 126,
+    "reactions": 0,
+    "shares": 0,
+    "views": 135
+   },
+   "last": {
+    "averageTimeWatched": 2.87,
+    "comments": 0,
+    "hours": 277.9,
+    "reach": 126,
+    "reactions": 0,
+    "shares": 0,
+    "views": 135
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-025@instagram": {
+  "due": "2026-12-18T13:18:06.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.06,
+    "comments": 0,
+    "hours": 258.6,
+    "reach": 45,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 47
+   },
+   "7d": {
+    "averageTimeWatched": 2.06,
+    "comments": 0,
+    "hours": 258.6,
+    "reach": 45,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 47
+   },
+   "last": {
+    "averageTimeWatched": 2.06,
+    "comments": 0,
+    "hours": 258.6,
+    "reach": 45,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 47
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-025@tiktok": {
+  "due": "2026-12-18T13:18:06.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.86,
+    "comments": 0,
+    "hours": 258.6,
+    "reach": 134,
+    "reactions": 0,
+    "shares": 0,
+    "views": 145
+   },
+   "7d": {
+    "averageTimeWatched": 2.86,
+    "comments": 0,
+    "hours": 258.6,
+    "reach": 134,
+    "reactions": 0,
+    "shares": 0,
+    "views": 145
+   },
+   "last": {
+    "averageTimeWatched": 2.86,
+    "comments": 0,
+    "hours": 258.6,
+    "reach": 134,
+    "reactions": 0,
+    "shares": 0,
+    "views": 145
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-025@youtube": {
+  "due": "2026-12-18T13:18:06.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "1-1-QSC-I-27-083-032@instagram": {
+  "due": "2026-12-17T23:03:08.000Z",
+  "made": {
+   "category": "SURPLUS",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.24,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 58
+   },
+   "7d": {
+    "averageTimeWatched": 2.24,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 58
+   },
+   "last": {
+    "averageTimeWatched": 2.24,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 58
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-032@tiktok": {
+  "due": "2026-12-17T23:03:08.000Z",
+  "made": {
+   "category": "SURPLUS",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.35,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 131,
+    "reactions": 1,
+    "shares": 0,
+    "views": 146
+   },
+   "7d": {
+    "averageTimeWatched": 3.35,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 131,
+    "reactions": 1,
+    "shares": 0,
+    "views": 146
+   },
+   "last": {
+    "averageTimeWatched": 3.35,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 131,
+    "reactions": 1,
+    "shares": 0,
+    "views": 146
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-036@instagram": {
+  "due": "2026-12-16T23:03:09.000Z",
+  "made": {
+   "category": "SURPLUS",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.59,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 64,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 73
+   },
+   "7d": {
+    "averageTimeWatched": 2.59,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 64,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 73
+   },
+   "last": {
+    "averageTimeWatched": 2.59,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 64,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 73
+   }
+  }
+ },
+ "1-1-QSC-I-27-083-036@tiktok": {
+  "due": "2026-12-16T23:03:09.000Z",
+  "made": {
+   "category": "SURPLUS",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 10.52,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 112,
+    "reactions": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "7d": {
+    "averageTimeWatched": 10.52,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 112,
+    "reactions": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "last": {
+    "averageTimeWatched": 10.52,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 112,
+    "reactions": 0,
+    "shares": 0,
+    "views": 113
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-011@instagram": {
+  "due": "2026-12-24T13:18:17.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.36,
+    "comments": 0,
+    "hours": 114.6,
+    "reach": 42,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 0,
+    "views": 44
+   },
+   "last": {
+    "averageTimeWatched": 2.36,
+    "comments": 0,
+    "hours": 114.6,
+    "reach": 42,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 0,
+    "views": 44
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-011@tiktok": {
+  "due": "2026-12-24T13:18:17.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.05,
+    "comments": 0,
+    "hours": 114.6,
+    "reach": 144,
+    "reactions": 0,
+    "shares": 0,
+    "views": 153
+   },
+   "last": {
+    "averageTimeWatched": 3.05,
+    "comments": 0,
+    "hours": 114.6,
+    "reach": 144,
+    "reactions": 0,
+    "shares": 0,
+    "views": 153
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-011@youtube": {
+  "due": "2026-12-24T13:18:17.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 114.6,
+    "reactions": 1,
+    "views": 156
+   },
+   "last": {
+    "comments": 0,
+    "hours": 114.6,
+    "reactions": 1,
+    "views": 156
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-012@instagram": {
+  "due": "2026-12-26T13:18:11.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.66,
+    "comments": 0,
+    "hours": 66.6,
+    "reach": 25,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 25
+   },
+   "last": {
+    "averageTimeWatched": 1.66,
+    "comments": 0,
+    "hours": 66.6,
+    "reach": 25,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 25
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-012@tiktok": {
+  "due": "2026-12-26T13:18:11.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.25,
+    "comments": 0,
+    "hours": 66.6,
+    "reach": 187,
+    "reactions": 2,
+    "shares": 0,
+    "views": 242
+   },
+   "last": {
+    "averageTimeWatched": 3.25,
+    "comments": 0,
+    "hours": 66.6,
+    "reach": 187,
+    "reactions": 2,
+    "shares": 0,
+    "views": 242
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-012@youtube": {
+  "due": "2026-12-26T13:18:11.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 66.6,
+    "reactions": 2,
+    "views": 848
+   },
+   "last": {
+    "comments": 0,
+    "hours": 66.6,
+    "reactions": 2,
+    "views": 848
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-013@instagram": {
+  "due": "2026-12-27T13:18:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 3,
+    "comments": 0,
+    "hours": 42.6,
+    "reach": 37,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 0,
+    "views": 44
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-013@tiktok": {
+  "due": "2026-12-27T13:18:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 4.93,
+    "comments": 0,
+    "hours": 42.6,
+    "reach": 0,
+    "reactions": 2,
+    "shares": 1,
+    "views": 308
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-013@youtube": {
+  "due": "2026-12-27T13:18:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "comments": 0,
+    "hours": 42.6,
+    "reactions": 1,
+    "views": 1085
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-021@instagram": {
+  "due": "2026-12-25T13:18:12.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.08,
+    "comments": 0,
+    "hours": 90.6,
+    "reach": 95,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 0,
+    "views": 108
+   },
+   "last": {
+    "averageTimeWatched": 2.08,
+    "comments": 0,
+    "hours": 90.6,
+    "reach": 95,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 0,
+    "views": 108
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-021@tiktok": {
+  "due": "2026-12-25T13:18:12.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.34,
+    "comments": 0,
+    "hours": 90.6,
+    "reach": 188,
+    "reactions": 0,
+    "shares": 0,
+    "views": 203
+   },
+   "last": {
+    "averageTimeWatched": 3.34,
+    "comments": 0,
+    "hours": 90.6,
+    "reach": 188,
+    "reactions": 0,
+    "shares": 0,
+    "views": 203
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-021@youtube": {
+  "due": "2026-12-25T13:18:12.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 90.6,
+    "reactions": 1,
+    "views": 312
+   },
+   "last": {
+    "comments": 0,
+    "hours": 90.6,
+    "reactions": 1,
+    "views": 312
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-032@instagram": {
+  "due": "2026-12-21T23:03:13.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.12,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 61,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 65
+   },
+   "7d": {
+    "averageTimeWatched": 2.12,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 61,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 65
+   },
+   "last": {
+    "averageTimeWatched": 2.12,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 61,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 65
+   }
+  }
+ },
+ "1-1-QSC-I-27-086-032@tiktok": {
+  "due": "2026-12-21T23:03:13.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.42,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 199,
+    "reactions": 0,
+    "shares": 0,
+    "views": 202
+   },
+   "7d": {
+    "averageTimeWatched": 4.42,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 199,
+    "reactions": 0,
+    "shares": 0,
+    "views": 202
+   },
+   "last": {
+    "averageTimeWatched": 4.42,
+    "comments": 0,
+    "hours": 176.9,
+    "reach": 199,
+    "reactions": 0,
+    "shares": 0,
+    "views": 202
+   }
+  }
+ },
+ "1-1-QSC-I-27-094-003@instagram": {
+  "due": "2026-12-24T18:03:17.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.59,
+    "comments": 0,
+    "hours": 109.9,
+    "reach": 83,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 86
+   },
+   "last": {
+    "averageTimeWatched": 1.59,
+    "comments": 0,
+    "hours": 109.9,
+    "reach": 83,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 86
+   }
+  }
+ },
+ "1-1-QSC-I-27-094-003@tiktok": {
+  "due": "2026-12-24T18:03:17.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.85,
+    "comments": 0,
+    "hours": 109.9,
+    "reach": 233,
+    "reactions": 1,
+    "shares": 0,
+    "views": 252
+   },
+   "last": {
+    "averageTimeWatched": 4.85,
+    "comments": 0,
+    "hours": 109.9,
+    "reach": 233,
+    "reactions": 1,
+    "shares": 0,
+    "views": 252
+   }
+  }
+ },
+ "1-1-QSC-I-27-094-010@instagram": {
+  "due": "2026-12-27T23:03:09.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 2.93,
+    "comments": 0,
+    "hours": 32.9,
+    "reach": 18,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 23
+   }
+  }
+ },
+ "1-1-QSC-I-27-094-010@tiktok": {
+  "due": "2026-12-27T23:03:09.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 2.55,
+    "comments": 0,
+    "hours": 32.9,
+    "reach": 0,
+    "reactions": 1,
+    "shares": 0,
+    "views": 151
+   }
+  }
+ },
+ "1-1-QSC-I-27-094-015@instagram": {
+  "due": "2026-12-23T18:03:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2,
+    "comments": 0,
+    "hours": 133.9,
+    "reach": 53,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 57
+   },
+   "last": {
+    "averageTimeWatched": 2,
+    "comments": 0,
+    "hours": 133.9,
+    "reach": 53,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 57
+   }
+  }
+ },
+ "1-1-QSC-I-27-094-015@tiktok": {
+  "due": "2026-12-23T18:03:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 6.08,
+    "comments": 1,
+    "hours": 133.9,
+    "reach": 449,
+    "reactions": 4,
+    "shares": 0,
+    "views": 476
+   },
+   "last": {
+    "averageTimeWatched": 6.08,
+    "comments": 1,
+    "hours": 133.9,
+    "reach": 449,
+    "reactions": 4,
+    "shares": 0,
+    "views": 476
+   }
+  }
+ },
+ "1-1-QSC-V-27-004-007@instagram": {
+  "due": "2026-12-07T13:17:31.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 522.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 522.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 522.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "1-1-QSC-V-27-004-007@tiktok": {
+  "due": "2026-12-07T13:17:31.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.04,
+    "comments": 0,
+    "hours": 522.6,
+    "reach": 215,
+    "reactions": 2,
+    "shares": 0,
+    "views": 245
+   },
+   "7d": {
+    "averageTimeWatched": 3.04,
+    "comments": 0,
+    "hours": 522.6,
+    "reach": 215,
+    "reactions": 2,
+    "shares": 0,
+    "views": 245
+   },
+   "last": {
+    "averageTimeWatched": 3.04,
+    "comments": 0,
+    "hours": 522.6,
+    "reach": 215,
+    "reactions": 2,
+    "shares": 0,
+    "views": 245
+   }
+  }
+ },
+ "1-1-QSC-V-27-004-007@youtube": {
+  "due": "2026-12-07T13:17:31.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 522.6,
+    "reactions": 0,
+    "views": 92
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 522.6,
+    "reactions": 0,
+    "views": 92
+   },
+   "last": {
+    "comments": 0,
+    "hours": 522.6,
+    "reactions": 0,
+    "views": 92
+   }
+  }
+ },
+ "2-1-QSC-I-27-077-005@instagram": {
+  "due": "2026-12-08T18:02:39.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 493.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 493.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 493.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "2-1-QSC-I-27-077-005@tiktok": {
+  "due": "2026-12-08T18:02:39.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.54,
+    "comments": 0,
+    "hours": 493.9,
+    "reach": 113,
+    "reactions": 0,
+    "shares": 0,
+    "views": 120
+   },
+   "7d": {
+    "averageTimeWatched": 2.54,
+    "comments": 0,
+    "hours": 493.9,
+    "reach": 113,
+    "reactions": 0,
+    "shares": 0,
+    "views": 120
+   },
+   "last": {
+    "averageTimeWatched": 2.54,
+    "comments": 0,
+    "hours": 493.9,
+    "reach": 113,
+    "reactions": 0,
+    "shares": 0,
+    "views": 120
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-003@instagram": {
+  "due": "2026-12-10T18:02:49.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 445.9,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 445.9,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 445.9,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-003@tiktok": {
+  "due": "2026-12-10T18:02:49.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.87,
+    "comments": 0,
+    "hours": 445.9,
+    "reach": 217,
+    "reactions": 1,
+    "shares": 0,
+    "views": 254
+   },
+   "7d": {
+    "averageTimeWatched": 2.87,
+    "comments": 0,
+    "hours": 445.9,
+    "reach": 217,
+    "reactions": 1,
+    "shares": 0,
+    "views": 254
+   },
+   "last": {
+    "averageTimeWatched": 2.87,
+    "comments": 0,
+    "hours": 445.9,
+    "reach": 217,
+    "reactions": 1,
+    "shares": 0,
+    "views": 254
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-007@instagram": {
+  "due": "2026-12-09T18:02:34.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 469.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 469.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 469.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-007@tiktok": {
+  "due": "2026-12-09T18:02:34.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.76,
+    "comments": 0,
+    "hours": 469.9,
+    "reach": 79,
+    "reactions": 0,
+    "shares": 0,
+    "views": 87
+   },
+   "7d": {
+    "averageTimeWatched": 3.76,
+    "comments": 0,
+    "hours": 469.9,
+    "reach": 79,
+    "reactions": 0,
+    "shares": 0,
+    "views": 87
+   },
+   "last": {
+    "averageTimeWatched": 3.76,
+    "comments": 0,
+    "hours": 469.9,
+    "reach": 79,
+    "reactions": 0,
+    "shares": 0,
+    "views": 87
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-010@instagram": {
+  "due": "2026-12-09T13:17:34.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 474.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 474.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 474.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-010@tiktok": {
+  "due": "2026-12-09T13:17:34.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 474.6,
+    "reach": 160,
+    "reactions": 1,
+    "shares": 0,
+    "views": 185
+   },
+   "7d": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 474.6,
+    "reach": 160,
+    "reactions": 1,
+    "shares": 0,
+    "views": 185
+   },
+   "last": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 474.6,
+    "reach": 160,
+    "reactions": 1,
+    "shares": 0,
+    "views": 185
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-010@youtube": {
+  "due": "2026-12-09T13:17:34.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 474.6,
+    "reactions": 0,
+    "views": 253
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 474.6,
+    "reactions": 0,
+    "views": 253
+   },
+   "last": {
+    "comments": 0,
+    "hours": 474.6,
+    "reactions": 0,
+    "views": 253
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-021@instagram": {
+  "due": "2026-12-07T18:02:31.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 517.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 517.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 517.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "2-1-QSC-I-27-078-021@tiktok": {
+  "due": "2026-12-07T18:02:31.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.31,
+    "comments": 0,
+    "hours": 517.9,
+    "reach": 118,
+    "reactions": 0,
+    "shares": 0,
+    "views": 129
+   },
+   "7d": {
+    "averageTimeWatched": 2.31,
+    "comments": 0,
+    "hours": 517.9,
+    "reach": 118,
+    "reactions": 0,
+    "shares": 0,
+    "views": 129
+   },
+   "last": {
+    "averageTimeWatched": 2.31,
+    "comments": 0,
+    "hours": 517.9,
+    "reach": 118,
+    "reactions": 0,
+    "shares": 0,
+    "views": 129
+   }
+  }
+ },
+ "2-1-QSC-I-27-081-003-closed@instagram": {
+  "due": "2026-12-20T23:03:25.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.06,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 97
+   },
+   "7d": {
+    "averageTimeWatched": 2.06,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 97
+   },
+   "last": {
+    "averageTimeWatched": 2.06,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 97
+   }
+  }
+ },
+ "2-1-QSC-I-27-081-003-closed@tiktok": {
+  "due": "2026-12-20T23:03:25.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.93,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 208,
+    "reactions": 4,
+    "shares": 0,
+    "views": 242
+   },
+   "7d": {
+    "averageTimeWatched": 3.93,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 208,
+    "reactions": 4,
+    "shares": 0,
+    "views": 242
+   },
+   "last": {
+    "averageTimeWatched": 3.93,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 208,
+    "reactions": 4,
+    "shares": 0,
+    "views": 242
+   }
+  }
+ },
+ "2-1-QSC-I-27-081-003@instagram": {
+  "due": "2026-12-14T13:17:55.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.94,
+    "comments": 0,
+    "hours": 354.6,
+    "reach": 131,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 148
+   },
+   "7d": {
+    "averageTimeWatched": 1.94,
+    "comments": 0,
+    "hours": 354.6,
+    "reach": 131,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 148
+   },
+   "last": {
+    "averageTimeWatched": 1.94,
+    "comments": 0,
+    "hours": 354.6,
+    "reach": 131,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 148
+   }
+  }
+ },
+ "2-1-QSC-I-27-081-003@tiktok": {
+  "due": "2026-12-14T13:17:55.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 5.5,
+    "comments": 0,
+    "hours": 354.6,
+    "reach": 103,
+    "reactions": 1,
+    "shares": 0,
+    "views": 111
+   },
+   "7d": {
+    "averageTimeWatched": 5.5,
+    "comments": 0,
+    "hours": 354.6,
+    "reach": 103,
+    "reactions": 1,
+    "shares": 0,
+    "views": 111
+   },
+   "last": {
+    "averageTimeWatched": 5.5,
+    "comments": 0,
+    "hours": 354.6,
+    "reach": 103,
+    "reactions": 1,
+    "shares": 0,
+    "views": 111
+   }
+  }
+ },
+ "2-1-QSC-I-27-081-003@youtube": {
+  "due": "2026-12-14T13:17:55.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 354.6,
+    "reactions": 3,
+    "views": 297
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 354.6,
+    "reactions": 3,
+    "views": 297
+   },
+   "last": {
+    "comments": 0,
+    "hours": 354.6,
+    "reactions": 3,
+    "views": 297
+   }
+  }
+ },
+ "2-1-QSC-I-27-084-001@instagram": {
+  "due": "2026-12-28T18:03:54.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "2-1-QSC-I-27-084-001@tiktok": {
+  "due": "2026-12-28T18:03:54.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 0,
+    "comments": 0,
+    "hours": 13.9,
+    "reach": 0,
+    "reactions": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "2-1-QSC-I-27-085-024-closed@instagram": {
+  "due": "2026-12-16T23:03:09.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.51,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 37,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 41
+   },
+   "7d": {
+    "averageTimeWatched": 2.51,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 37,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 41
+   },
+   "last": {
+    "averageTimeWatched": 2.51,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 37,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 41
+   }
+  }
+ },
+ "2-1-QSC-I-27-085-024-closed@tiktok": {
+  "due": "2026-12-16T23:03:09.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.58,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 102,
+    "reactions": 0,
+    "shares": 0,
+    "views": 111
+   },
+   "7d": {
+    "averageTimeWatched": 3.58,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 102,
+    "reactions": 0,
+    "shares": 0,
+    "views": 111
+   },
+   "last": {
+    "averageTimeWatched": 3.58,
+    "comments": 0,
+    "hours": 296.9,
+    "reach": 102,
+    "reactions": 0,
+    "shares": 0,
+    "views": 111
+   }
+  }
+ },
+ "2-1-QSC-I-27-085-024@instagram": {
+  "due": "2026-12-09T23:02:34.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 464.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 464.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 464.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "2-1-QSC-I-27-085-024@tiktok": {
+  "due": "2026-12-09T23:02:34.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-09",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.4,
+    "comments": 0,
+    "hours": 464.9,
+    "reach": 145,
+    "reactions": 0,
+    "shares": 0,
+    "views": 159
+   },
+   "7d": {
+    "averageTimeWatched": 2.4,
+    "comments": 0,
+    "hours": 464.9,
+    "reach": 145,
+    "reactions": 0,
+    "shares": 0,
+    "views": 159
+   },
+   "last": {
+    "averageTimeWatched": 2.4,
+    "comments": 0,
+    "hours": 464.9,
+    "reach": 145,
+    "reactions": 0,
+    "shares": 0,
+    "views": 159
+   }
+  }
+ },
+ "2-1-QSC-I-27-090-021@instagram": {
+  "due": "2026-12-16T13:18:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.46,
+    "comments": 0,
+    "hours": 306.6,
+    "reach": 24,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 26
+   },
+   "7d": {
+    "averageTimeWatched": 1.46,
+    "comments": 0,
+    "hours": 306.6,
+    "reach": 24,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 26
+   },
+   "last": {
+    "averageTimeWatched": 1.46,
+    "comments": 0,
+    "hours": 306.6,
+    "reach": 24,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 26
+   }
+  }
+ },
+ "2-1-QSC-I-27-090-021@tiktok": {
+  "due": "2026-12-16T13:18:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.8,
+    "comments": 0,
+    "hours": 306.6,
+    "reach": 122,
+    "reactions": 0,
+    "shares": 0,
+    "views": 123
+   },
+   "7d": {
+    "averageTimeWatched": 3.8,
+    "comments": 0,
+    "hours": 306.6,
+    "reach": 122,
+    "reactions": 0,
+    "shares": 0,
+    "views": 123
+   },
+   "last": {
+    "averageTimeWatched": 3.8,
+    "comments": 0,
+    "hours": 306.6,
+    "reach": 122,
+    "reactions": 0,
+    "shares": 0,
+    "views": 123
+   }
+  }
+ },
+ "2-1-QSC-I-27-090-021@youtube": {
+  "due": "2026-12-16T13:18:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "2-1-QSC-I-27-091-010-closed@instagram": {
+  "due": "2026-12-23T23:03:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.86,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 20,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 21
+   },
+   "last": {
+    "averageTimeWatched": 1.86,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 20,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 21
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-010-closed@tiktok": {
+  "due": "2026-12-23T23:03:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.06,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 124,
+    "reactions": 0,
+    "shares": 0,
+    "views": 137
+   },
+   "last": {
+    "averageTimeWatched": 3.06,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 124,
+    "reactions": 0,
+    "shares": 0,
+    "views": 137
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-010@instagram": {
+  "due": "2026-12-15T18:03:05.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 325.9,
+    "reach": 12,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 13
+   },
+   "7d": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 325.9,
+    "reach": 12,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 13
+   },
+   "last": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 325.9,
+    "reach": 12,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 13
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-010@tiktok": {
+  "due": "2026-12-15T18:03:05.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.91,
+    "comments": 0,
+    "hours": 325.9,
+    "reach": 101,
+    "reactions": 0,
+    "shares": 0,
+    "views": 127
+   },
+   "7d": {
+    "averageTimeWatched": 2.91,
+    "comments": 0,
+    "hours": 325.9,
+    "reach": 101,
+    "reactions": 0,
+    "shares": 0,
+    "views": 127
+   },
+   "last": {
+    "averageTimeWatched": 2.91,
+    "comments": 0,
+    "hours": 325.9,
+    "reach": 101,
+    "reactions": 0,
+    "shares": 0,
+    "views": 127
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-011-closed@instagram": {
+  "due": "2026-12-22T23:03:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.29,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 13,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 14
+   },
+   "last": {
+    "averageTimeWatched": 2.29,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 13,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 14
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-011-closed@tiktok": {
+  "due": "2026-12-22T23:03:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 116,
+    "reactions": 0,
+    "shares": 0,
+    "views": 122
+   },
+   "last": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 116,
+    "reactions": 0,
+    "shares": 0,
+    "views": 122
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-011@instagram": {
+  "due": "2026-12-16T18:03:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 301.9,
+    "reach": 15,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 17
+   },
+   "7d": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 301.9,
+    "reach": 15,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 17
+   },
+   "last": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 301.9,
+    "reach": 15,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 17
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-011@tiktok": {
+  "due": "2026-12-16T18:03:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-16",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.07,
+    "comments": 0,
+    "hours": 301.9,
+    "reach": 121,
+    "reactions": 0,
+    "shares": 0,
+    "views": 133
+   },
+   "7d": {
+    "averageTimeWatched": 4.07,
+    "comments": 0,
+    "hours": 301.9,
+    "reach": 121,
+    "reactions": 0,
+    "shares": 0,
+    "views": 133
+   },
+   "last": {
+    "averageTimeWatched": 4.07,
+    "comments": 0,
+    "hours": 301.9,
+    "reach": 121,
+    "reactions": 0,
+    "shares": 0,
+    "views": 133
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-012-closed@instagram": {
+  "due": "2026-12-19T23:03:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.2,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 54,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   },
+   "7d": {
+    "averageTimeWatched": 2.2,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 54,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   },
+   "last": {
+    "averageTimeWatched": 2.2,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 54,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-012-closed@tiktok": {
+  "due": "2026-12-19T23:03:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.75,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 158,
+    "reactions": 1,
+    "shares": 0,
+    "views": 169
+   },
+   "7d": {
+    "averageTimeWatched": 2.75,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 158,
+    "reactions": 1,
+    "shares": 0,
+    "views": 169
+   },
+   "last": {
+    "averageTimeWatched": 2.75,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 158,
+    "reactions": 1,
+    "shares": 0,
+    "views": 169
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-012@instagram": {
+  "due": "2026-12-14T18:02:55.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.02,
+    "comments": 0,
+    "hours": 349.9,
+    "reach": 5,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 5
+   },
+   "7d": {
+    "averageTimeWatched": 3.02,
+    "comments": 0,
+    "hours": 349.9,
+    "reach": 5,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 5
+   },
+   "last": {
+    "averageTimeWatched": 3.02,
+    "comments": 0,
+    "hours": 349.9,
+    "reach": 5,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 5
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-012@tiktok": {
+  "due": "2026-12-14T18:02:55.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.85,
+    "comments": 0,
+    "hours": 349.9,
+    "reach": 112,
+    "reactions": 0,
+    "shares": 0,
+    "views": 135
+   },
+   "7d": {
+    "averageTimeWatched": 2.85,
+    "comments": 0,
+    "hours": 349.9,
+    "reach": 112,
+    "reactions": 0,
+    "shares": 0,
+    "views": 135
+   },
+   "last": {
+    "averageTimeWatched": 2.85,
+    "comments": 0,
+    "hours": 349.9,
+    "reach": 112,
+    "reactions": 0,
+    "shares": 0,
+    "views": 135
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-025@instagram": {
+  "due": "2026-12-14T23:02:55.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.31,
+    "comments": 0,
+    "hours": 344.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 120
+   },
+   "7d": {
+    "averageTimeWatched": 3.31,
+    "comments": 0,
+    "hours": 344.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 120
+   },
+   "last": {
+    "averageTimeWatched": 3.31,
+    "comments": 0,
+    "hours": 344.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 120
+   }
+  }
+ },
+ "2-1-QSC-I-27-091-025@tiktok": {
+  "due": "2026-12-14T23:02:55.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-14",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.91,
+    "comments": 0,
+    "hours": 344.9,
+    "reach": 109,
+    "reactions": 0,
+    "shares": 0,
+    "views": 119
+   },
+   "7d": {
+    "averageTimeWatched": 3.91,
+    "comments": 0,
+    "hours": 344.9,
+    "reach": 109,
+    "reactions": 0,
+    "shares": 0,
+    "views": 119
+   },
+   "last": {
+    "averageTimeWatched": 3.91,
+    "comments": 0,
+    "hours": 344.9,
+    "reach": 109,
+    "reactions": 0,
+    "shares": 0,
+    "views": 119
+   }
+  }
+ },
+ "2-1-QSC-I-27-095-009@instagram": {
+  "due": "2026-12-13T13:17:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.83,
+    "comments": 0,
+    "hours": 378.6,
+    "reach": 56,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   },
+   "7d": {
+    "averageTimeWatched": 1.83,
+    "comments": 0,
+    "hours": 378.6,
+    "reach": 56,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   },
+   "last": {
+    "averageTimeWatched": 1.83,
+    "comments": 0,
+    "hours": 378.6,
+    "reach": 56,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   }
+  }
+ },
+ "2-1-QSC-I-27-095-009@tiktok": {
+  "due": "2026-12-13T13:17:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.64,
+    "comments": 0,
+    "hours": 378.6,
+    "reach": 100,
+    "reactions": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "7d": {
+    "averageTimeWatched": 2.64,
+    "comments": 0,
+    "hours": 378.6,
+    "reach": 100,
+    "reactions": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "last": {
+    "averageTimeWatched": 2.64,
+    "comments": 0,
+    "hours": 378.6,
+    "reach": 100,
+    "reactions": 0,
+    "shares": 0,
+    "views": 113
+   }
+  }
+ },
+ "2-1-QSC-I-27-095-009@youtube": {
+  "due": "2026-12-13T13:17:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 378.6,
+    "reactions": 0,
+    "views": 159
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 378.6,
+    "reactions": 0,
+    "views": 159
+   },
+   "last": {
+    "comments": 0,
+    "hours": 378.6,
+    "reactions": 0,
+    "views": 159
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-025@instagram": {
+  "due": "2026-12-05T23:02:59.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 560.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 560.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 560.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-025@tiktok": {
+  "due": "2026-12-05T23:02:59.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 6.69,
+    "comments": 0,
+    "hours": 560.9,
+    "reach": 184,
+    "reactions": 0,
+    "shares": 0,
+    "views": 196
+   },
+   "7d": {
+    "averageTimeWatched": 6.69,
+    "comments": 0,
+    "hours": 560.9,
+    "reach": 184,
+    "reactions": 0,
+    "shares": 0,
+    "views": 196
+   },
+   "last": {
+    "averageTimeWatched": 6.69,
+    "comments": 0,
+    "hours": 560.9,
+    "reach": 184,
+    "reactions": 0,
+    "shares": 0,
+    "views": 196
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-027@instagram": {
+  "due": "2026-12-06T18:06:37.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 541.8,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 541.8,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 541.8,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-027@tiktok": {
+  "due": "2026-12-06T18:06:37.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.48,
+    "comments": 0,
+    "hours": 541.8,
+    "reach": 167,
+    "reactions": 1,
+    "shares": 0,
+    "views": 180
+   },
+   "7d": {
+    "averageTimeWatched": 2.48,
+    "comments": 0,
+    "hours": 541.8,
+    "reach": 167,
+    "reactions": 1,
+    "shares": 0,
+    "views": 180
+   },
+   "last": {
+    "averageTimeWatched": 2.48,
+    "comments": 0,
+    "hours": 541.8,
+    "reach": 167,
+    "reactions": 1,
+    "shares": 0,
+    "views": 180
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-028@instagram": {
+  "due": "2026-12-04T13:17:41.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 594.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 594.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 594.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-028@tiktok": {
+  "due": "2026-12-04T13:17:41.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.01,
+    "comments": 0,
+    "hours": 594.6,
+    "reach": 162,
+    "reactions": 1,
+    "shares": 0,
+    "views": 177
+   },
+   "7d": {
+    "averageTimeWatched": 2.01,
+    "comments": 0,
+    "hours": 594.6,
+    "reach": 162,
+    "reactions": 1,
+    "shares": 0,
+    "views": 177
+   },
+   "last": {
+    "averageTimeWatched": 2.01,
+    "comments": 0,
+    "hours": 594.6,
+    "reach": 162,
+    "reactions": 1,
+    "shares": 0,
+    "views": 177
+   }
+  }
+ },
+ "3-1-QSC-I-27-083-028@youtube": {
+  "due": "2026-12-04T13:17:41.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 594.6,
+    "reactions": 0,
+    "views": 125
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 594.6,
+    "reactions": 0,
+    "views": 125
+   },
+   "last": {
+    "comments": 0,
+    "hours": 594.6,
+    "reactions": 0,
+    "views": 125
+   }
+  }
+ },
+ "3-1-QSC-I-27-086-002@instagram": {
+  "due": "2026-12-06T13:21:37.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 546.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 546.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 546.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   }
+  }
+ },
+ "3-1-QSC-I-27-086-002@tiktok": {
+  "due": "2026-12-06T13:21:37.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.13,
+    "comments": 0,
+    "hours": 546.6,
+    "reach": 226,
+    "reactions": 2,
+    "shares": 0,
+    "views": 260
+   },
+   "7d": {
+    "averageTimeWatched": 3.13,
+    "comments": 0,
+    "hours": 546.6,
+    "reach": 226,
+    "reactions": 2,
+    "shares": 0,
+    "views": 260
+   },
+   "last": {
+    "averageTimeWatched": 3.13,
+    "comments": 0,
+    "hours": 546.6,
+    "reach": 226,
+    "reactions": 2,
+    "shares": 0,
+    "views": 260
+   }
+  }
+ },
+ "3-1-QSC-I-27-086-002@youtube": {
+  "due": "2026-12-06T13:21:37.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 546.6,
+    "reactions": 0,
+    "views": 98
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 546.6,
+    "reactions": 0,
+    "views": 98
+   },
+   "last": {
+    "comments": 0,
+    "hours": 546.6,
+    "reactions": 0,
+    "views": 98
+   }
+  }
+ },
+ "3-1-QSC-I-27-086-008@instagram": {
+  "due": "2026-12-04T00:11:36.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 607.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 607.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 607.7,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-086-008@tiktok": {
+  "due": "2026-12-04T00:11:36.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.49,
+    "comments": 0,
+    "hours": 607.7,
+    "reach": 195,
+    "reactions": 0,
+    "shares": 0,
+    "views": 223
+   },
+   "7d": {
+    "averageTimeWatched": 2.49,
+    "comments": 0,
+    "hours": 607.7,
+    "reach": 195,
+    "reactions": 0,
+    "shares": 0,
+    "views": 223
+   },
+   "last": {
+    "averageTimeWatched": 2.49,
+    "comments": 0,
+    "hours": 607.7,
+    "reach": 195,
+    "reactions": 0,
+    "shares": 0,
+    "views": 223
+   }
+  }
+ },
+ "3-1-QSC-I-27-086-008@youtube": {
+  "due": "2026-12-04T00:11:36.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-03",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 607.7,
+    "reactions": 1,
+    "views": 361
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 607.7,
+    "reactions": 1,
+    "views": 361
+   },
+   "last": {
+    "comments": 0,
+    "hours": 607.7,
+    "reactions": 1,
+    "views": 361
+   }
+  }
+ },
+ "3-1-QSC-I-27-092-004@instagram": {
+  "due": "2026-12-08T23:02:39.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 488.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 488.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 488.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-092-004@tiktok": {
+  "due": "2026-12-08T23:02:39.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.01,
+    "comments": 0,
+    "hours": 488.9,
+    "reach": 113,
+    "reactions": 0,
+    "shares": 0,
+    "views": 136
+   },
+   "7d": {
+    "averageTimeWatched": 3.01,
+    "comments": 0,
+    "hours": 488.9,
+    "reach": 113,
+    "reactions": 0,
+    "shares": 0,
+    "views": 136
+   },
+   "last": {
+    "averageTimeWatched": 3.01,
+    "comments": 0,
+    "hours": 488.9,
+    "reach": 113,
+    "reactions": 0,
+    "shares": 0,
+    "views": 136
+   }
+  }
+ },
+ "3-1-QSC-I-27-095-016@instagram": {
+  "due": "2026-12-04T18:02:41.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 589.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 589.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 589.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-095-016@tiktok": {
+  "due": "2026-12-04T18:02:41.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 589.9,
+    "reach": 212,
+    "reactions": 0,
+    "shares": 0,
+    "views": 229
+   },
+   "7d": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 589.9,
+    "reach": 212,
+    "reactions": 0,
+    "shares": 0,
+    "views": 229
+   },
+   "last": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 589.9,
+    "reach": 212,
+    "reactions": 0,
+    "shares": 0,
+    "views": 229
+   }
+  }
+ },
+ "3-1-QSC-I-27-095-016@youtube": {
+  "due": "2026-12-04T18:02:41.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "3-1-QSC-I-27-098-017@instagram": {
+  "due": "2026-12-08T13:17:39.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 498.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 498.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 498.6,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   }
+  }
+ },
+ "3-1-QSC-I-27-098-017@tiktok": {
+  "due": "2026-12-08T13:17:39.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.92,
+    "comments": 0,
+    "hours": 498.6,
+    "reach": 165,
+    "reactions": 0,
+    "shares": 0,
+    "views": 184
+   },
+   "7d": {
+    "averageTimeWatched": 1.92,
+    "comments": 0,
+    "hours": 498.6,
+    "reach": 165,
+    "reactions": 0,
+    "shares": 0,
+    "views": 184
+   },
+   "last": {
+    "averageTimeWatched": 1.92,
+    "comments": 0,
+    "hours": 498.6,
+    "reach": 165,
+    "reactions": 0,
+    "shares": 0,
+    "views": 184
+   }
+  }
+ },
+ "3-1-QSC-I-27-098-017@youtube": {
+  "due": "2026-12-08T13:17:39.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-08",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 498.6,
+    "reactions": 1,
+    "views": 161
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 498.6,
+    "reactions": 1,
+    "views": 161
+   },
+   "last": {
+    "comments": 0,
+    "hours": 498.6,
+    "reactions": 1,
+    "views": 161
+   }
+  }
+ },
+ "3-1-QSC-I-27-105-026-closed@instagram": {
+  "due": "2026-12-18T23:03:06.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.7,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 27,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 34
+   },
+   "7d": {
+    "averageTimeWatched": 2.7,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 27,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 34
+   },
+   "last": {
+    "averageTimeWatched": 2.7,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 27,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 34
+   }
+  }
+ },
+ "3-1-QSC-I-27-105-026-closed@tiktok": {
+  "due": "2026-12-18T23:03:06.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.74,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 198,
+    "reactions": 1,
+    "shares": 0,
+    "views": 221
+   },
+   "7d": {
+    "averageTimeWatched": 4.74,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 198,
+    "reactions": 1,
+    "shares": 0,
+    "views": 221
+   },
+   "last": {
+    "averageTimeWatched": 4.74,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 198,
+    "reactions": 1,
+    "shares": 0,
+    "views": 221
+   }
+  }
+ },
+ "3-1-QSC-I-27-105-026@instagram": {
+  "due": "2026-12-11T13:17:36.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 426.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 426.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 426.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-105-026@tiktok": {
+  "due": "2026-12-11T13:17:36.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.51,
+    "comments": 0,
+    "hours": 426.6,
+    "reach": 109,
+    "reactions": 0,
+    "shares": 0,
+    "views": 126
+   },
+   "7d": {
+    "averageTimeWatched": 2.51,
+    "comments": 0,
+    "hours": 426.6,
+    "reach": 109,
+    "reactions": 0,
+    "shares": 0,
+    "views": 126
+   },
+   "last": {
+    "averageTimeWatched": 2.51,
+    "comments": 0,
+    "hours": 426.6,
+    "reach": 109,
+    "reactions": 0,
+    "shares": 0,
+    "views": 126
+   }
+  }
+ },
+ "3-1-QSC-I-27-105-026@youtube": {
+  "due": "2026-12-11T13:17:36.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 426.6,
+    "reactions": 0,
+    "views": 147
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 426.6,
+    "reactions": 0,
+    "views": 147
+   },
+   "last": {
+    "comments": 0,
+    "hours": 426.6,
+    "reactions": 0,
+    "views": 147
+   }
+  }
+ },
+ "3-1-QSC-I-27-106-002@instagram": {
+  "due": "2026-12-06T23:06:37.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 536.8,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 536.8,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 536.8,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   }
+  }
+ },
+ "3-1-QSC-I-27-106-002@tiktok": {
+  "due": "2026-12-06T23:06:37.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-06",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.6,
+    "comments": 0,
+    "hours": 536.8,
+    "reach": 174,
+    "reactions": 0,
+    "shares": 0,
+    "views": 202
+   },
+   "7d": {
+    "averageTimeWatched": 2.6,
+    "comments": 0,
+    "hours": 536.8,
+    "reach": 174,
+    "reactions": 0,
+    "shares": 0,
+    "views": 202
+   },
+   "last": {
+    "averageTimeWatched": 2.6,
+    "comments": 0,
+    "hours": 536.8,
+    "reach": 174,
+    "reactions": 0,
+    "shares": 0,
+    "views": 202
+   }
+  }
+ },
+ "3-1-QSC-I-27-106-030@instagram": {
+  "due": "2026-12-07T23:02:31.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 512.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 512.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 512.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-106-030@tiktok": {
+  "due": "2026-12-07T23:02:31.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-07",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.91,
+    "comments": 0,
+    "hours": 512.9,
+    "reach": 162,
+    "reactions": 0,
+    "shares": 0,
+    "views": 175
+   },
+   "7d": {
+    "averageTimeWatched": 2.91,
+    "comments": 0,
+    "hours": 512.9,
+    "reach": 162,
+    "reactions": 0,
+    "shares": 0,
+    "views": 175
+   },
+   "last": {
+    "averageTimeWatched": 2.91,
+    "comments": 0,
+    "hours": 512.9,
+    "reach": 162,
+    "reactions": 0,
+    "shares": 0,
+    "views": 175
+   }
+  }
+ },
+ "3-1-QSC-I-27-108-015@instagram": {
+  "due": "2026-12-11T23:02:36.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 416.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 416.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 416.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-108-015@tiktok": {
+  "due": "2026-12-11T23:02:36.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-11",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.71,
+    "comments": 0,
+    "hours": 416.9,
+    "reach": 132,
+    "reactions": 0,
+    "shares": 0,
+    "views": 151
+   },
+   "7d": {
+    "averageTimeWatched": 3.71,
+    "comments": 0,
+    "hours": 416.9,
+    "reach": 132,
+    "reactions": 0,
+    "shares": 0,
+    "views": 151
+   },
+   "last": {
+    "averageTimeWatched": 3.71,
+    "comments": 0,
+    "hours": 416.9,
+    "reach": 132,
+    "reactions": 0,
+    "shares": 0,
+    "views": 151
+   }
+  }
+ },
+ "3-1-QSC-I-27-110-042-closed@instagram": {
+  "due": "2026-12-15T23:03:05.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.89,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 10,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 11
+   },
+   "7d": {
+    "averageTimeWatched": 1.89,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 10,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 11
+   },
+   "last": {
+    "averageTimeWatched": 1.89,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 10,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 11
+   }
+  }
+ },
+ "3-1-QSC-I-27-110-042-closed@tiktok": {
+  "due": "2026-12-15T23:03:05.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.37,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 99,
+    "reactions": 0,
+    "shares": 0,
+    "views": 103
+   },
+   "7d": {
+    "averageTimeWatched": 3.37,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 99,
+    "reactions": 0,
+    "shares": 0,
+    "views": 103
+   },
+   "last": {
+    "averageTimeWatched": 3.37,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 99,
+    "reactions": 0,
+    "shares": 0,
+    "views": 103
+   }
+  }
+ },
+ "3-1-QSC-I-27-110-042@instagram": {
+  "due": "2026-12-10T13:17:49.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 450.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 450.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 450.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-110-042@tiktok": {
+  "due": "2026-12-10T13:17:49.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.47,
+    "comments": 0,
+    "hours": 450.6,
+    "reach": 144,
+    "reactions": 1,
+    "shares": 0,
+    "views": 166
+   },
+   "7d": {
+    "averageTimeWatched": 2.47,
+    "comments": 0,
+    "hours": 450.6,
+    "reach": 144,
+    "reactions": 1,
+    "shares": 0,
+    "views": 166
+   },
+   "last": {
+    "averageTimeWatched": 2.47,
+    "comments": 0,
+    "hours": 450.6,
+    "reach": 144,
+    "reactions": 1,
+    "shares": 0,
+    "views": 166
+   }
+  }
+ },
+ "3-1-QSC-I-27-110-042@youtube": {
+  "due": "2026-12-10T13:17:49.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-10",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 450.6,
+    "reactions": 1,
+    "views": 186
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 450.6,
+    "reactions": 1,
+    "views": 186
+   },
+   "last": {
+    "comments": 0,
+    "hours": 450.6,
+    "reactions": 1,
+    "views": 186
+   }
+  }
+ },
+ "3-1-QSC-I-27-114-011-closed@instagram": {
+  "due": "2026-12-17T23:03:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.18,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 50,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 36
+   },
+   "7d": {
+    "averageTimeWatched": 2.18,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 50,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 36
+   },
+   "last": {
+    "averageTimeWatched": 2.18,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 50,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 36
+   }
+  }
+ },
+ "3-1-QSC-I-27-114-011-closed@tiktok": {
+  "due": "2026-12-17T23:03:08.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-17",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.11,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 148,
+    "reactions": 1,
+    "shares": 0,
+    "views": 159
+   },
+   "7d": {
+    "averageTimeWatched": 3.11,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 148,
+    "reactions": 1,
+    "shares": 0,
+    "views": 159
+   },
+   "last": {
+    "averageTimeWatched": 3.11,
+    "comments": 0,
+    "hours": 272.9,
+    "reach": 148,
+    "reactions": 1,
+    "shares": 0,
+    "views": 159
+   }
+  }
+ },
+ "3-1-QSC-I-27-114-011@instagram": {
+  "due": "2026-12-12T18:03:10.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 397.9,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 397.9,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 397.9,
+    "reach": 1,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 1
+   }
+  }
+ },
+ "3-1-QSC-I-27-114-011@tiktok": {
+  "due": "2026-12-12T18:03:10.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.44,
+    "comments": 0,
+    "hours": 397.9,
+    "reach": 282,
+    "reactions": 2,
+    "shares": 0,
+    "views": 313
+   },
+   "7d": {
+    "averageTimeWatched": 3.44,
+    "comments": 0,
+    "hours": 397.9,
+    "reach": 282,
+    "reactions": 2,
+    "shares": 0,
+    "views": 313
+   },
+   "last": {
+    "averageTimeWatched": 3.44,
+    "comments": 0,
+    "hours": 397.9,
+    "reach": 282,
+    "reactions": 2,
+    "shares": 0,
+    "views": 313
+   }
+  }
+ },
+ "3-1-QSC-I-27-120-013@instagram": {
+  "due": "2026-12-13T23:02:32.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.74,
+    "comments": 0,
+    "hours": 368.9,
+    "reach": 100,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 108
+   },
+   "7d": {
+    "averageTimeWatched": 2.74,
+    "comments": 0,
+    "hours": 368.9,
+    "reach": 100,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 108
+   },
+   "last": {
+    "averageTimeWatched": 2.74,
+    "comments": 0,
+    "hours": 368.9,
+    "reach": 100,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 108
+   }
+  }
+ },
+ "3-1-QSC-I-27-120-013@tiktok": {
+  "due": "2026-12-13T23:02:32.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.19,
+    "comments": 0,
+    "hours": 368.9,
+    "reach": 101,
+    "reactions": 0,
+    "shares": 0,
+    "views": 103
+   },
+   "7d": {
+    "averageTimeWatched": 3.19,
+    "comments": 0,
+    "hours": 368.9,
+    "reach": 101,
+    "reactions": 0,
+    "shares": 0,
+    "views": 103
+   },
+   "last": {
+    "averageTimeWatched": 3.19,
+    "comments": 0,
+    "hours": 368.9,
+    "reach": 101,
+    "reactions": 0,
+    "shares": 0,
+    "views": 103
+   }
+  }
+ },
+ "3-1-QSC-I-27-120-019@instagram": {
+  "due": "2026-12-13T18:02:32.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.4,
+    "comments": 0,
+    "hours": 373.9,
+    "reach": 104,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 107
+   },
+   "7d": {
+    "averageTimeWatched": 2.4,
+    "comments": 0,
+    "hours": 373.9,
+    "reach": 104,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 107
+   },
+   "last": {
+    "averageTimeWatched": 2.4,
+    "comments": 0,
+    "hours": 373.9,
+    "reach": 104,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 107
+   }
+  }
+ },
+ "3-1-QSC-I-27-120-019@tiktok": {
+  "due": "2026-12-13T18:02:32.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-13",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 11.15,
+    "comments": 0,
+    "hours": 373.9,
+    "reach": 111,
+    "reactions": 0,
+    "shares": 0,
+    "views": 111
+   },
+   "7d": {
+    "averageTimeWatched": 11.15,
+    "comments": 0,
+    "hours": 373.9,
+    "reach": 111,
+    "reactions": 0,
+    "shares": 0,
+    "views": 111
+   },
+   "last": {
+    "averageTimeWatched": 11.15,
+    "comments": 0,
+    "hours": 373.9,
+    "reach": 111,
+    "reactions": 0,
+    "shares": 0,
+    "views": 111
+   }
+  }
+ },
+ "3-1-QSC-I-27-123-027@instagram": {
+  "due": "2026-12-25T18:03:12.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 85.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "last": {
+    "averageTimeWatched": 2.22,
+    "comments": 0,
+    "hours": 85.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 113
+   }
+  }
+ },
+ "3-1-QSC-I-27-123-027@tiktok": {
+  "due": "2026-12-25T18:03:12.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 7,
+    "comments": 4,
+    "hours": 85.9,
+    "reach": 799,
+    "reactions": 7,
+    "shares": 2,
+    "views": 985
+   },
+   "last": {
+    "averageTimeWatched": 7,
+    "comments": 4,
+    "hours": 85.9,
+    "reach": 799,
+    "reactions": 7,
+    "shares": 2,
+    "views": 985
+   }
+  }
+ },
+ "3-1-QSC-I-27-123-033@instagram": {
+  "due": "2026-12-27T18:03:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 1.69,
+    "comments": 0,
+    "hours": 37.9,
+    "reach": 40,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 43
+   }
+  }
+ },
+ "3-1-QSC-I-27-123-033@tiktok": {
+  "due": "2026-12-27T18:03:09.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 4.01,
+    "comments": 0,
+    "hours": 37.9,
+    "reach": 0,
+    "reactions": 0,
+    "shares": 0,
+    "views": 190
+   }
+  }
+ },
+ "3-1-QSC-I-27-123-034@instagram": {
+  "due": "2026-12-26T18:03:11.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.74,
+    "comments": 0,
+    "hours": 61.9,
+    "reach": 38,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 39
+   },
+   "last": {
+    "averageTimeWatched": 1.74,
+    "comments": 0,
+    "hours": 61.9,
+    "reach": 38,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 39
+   }
+  }
+ },
+ "3-1-QSC-I-27-123-034@tiktok": {
+  "due": "2026-12-26T18:03:11.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.92,
+    "comments": 0,
+    "hours": 61.9,
+    "reach": 180,
+    "reactions": 1,
+    "shares": 0,
+    "views": 264
+   },
+   "last": {
+    "averageTimeWatched": 3.92,
+    "comments": 0,
+    "hours": 61.9,
+    "reach": 180,
+    "reactions": 1,
+    "shares": 0,
+    "views": 264
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-004-closed@instagram": {
+  "due": "2026-12-24T23:03:17.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.28,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 48,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   },
+   "last": {
+    "averageTimeWatched": 3.28,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 48,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 59
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-004-closed@tiktok": {
+  "due": "2026-12-24T23:03:17.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.81,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 191,
+    "reactions": 0,
+    "shares": 0,
+    "views": 199
+   },
+   "last": {
+    "averageTimeWatched": 3.81,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 191,
+    "reactions": 0,
+    "shares": 0,
+    "views": 199
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-004@instagram": {
+  "due": "2026-12-18T18:03:06.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.09,
+    "comments": 0,
+    "hours": 253.9,
+    "reach": 66,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 73
+   },
+   "7d": {
+    "averageTimeWatched": 2.09,
+    "comments": 0,
+    "hours": 253.9,
+    "reach": 66,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 73
+   },
+   "last": {
+    "averageTimeWatched": 2.09,
+    "comments": 0,
+    "hours": 253.9,
+    "reach": 66,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 73
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-004@tiktok": {
+  "due": "2026-12-18T18:03:06.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.79,
+    "comments": 0,
+    "hours": 253.9,
+    "reach": 49,
+    "reactions": 0,
+    "shares": 0,
+    "views": 55
+   },
+   "7d": {
+    "averageTimeWatched": 3.79,
+    "comments": 0,
+    "hours": 253.9,
+    "reach": 49,
+    "reactions": 0,
+    "shares": 0,
+    "views": 55
+   },
+   "last": {
+    "averageTimeWatched": 3.79,
+    "comments": 0,
+    "hours": 253.9,
+    "reach": 49,
+    "reactions": 0,
+    "shares": 0,
+    "views": 55
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-006-closed@instagram": {
+  "due": "2026-12-28T23:03:54.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "3-1-QSC-I-27-124-006-closed@tiktok": {
+  "due": "2026-12-28T23:03:54.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 0,
+    "comments": 0,
+    "hours": 8.9,
+    "reach": 0,
+    "reactions": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-006@instagram": {
+  "due": "2026-12-20T13:18:25.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.81,
+    "comments": 0,
+    "hours": 210.6,
+    "reach": 47,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 54
+   },
+   "7d": {
+    "averageTimeWatched": 1.81,
+    "comments": 0,
+    "hours": 210.6,
+    "reach": 47,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 54
+   },
+   "last": {
+    "averageTimeWatched": 1.81,
+    "comments": 0,
+    "hours": 210.6,
+    "reach": 47,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 54
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-006@tiktok": {
+  "due": "2026-12-20T13:18:25.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.54,
+    "comments": 0,
+    "hours": 210.6,
+    "reach": 133,
+    "reactions": 1,
+    "shares": 0,
+    "views": 155
+   },
+   "7d": {
+    "averageTimeWatched": 2.54,
+    "comments": 0,
+    "hours": 210.6,
+    "reach": 133,
+    "reactions": 1,
+    "shares": 0,
+    "views": 155
+   },
+   "last": {
+    "averageTimeWatched": 2.54,
+    "comments": 0,
+    "hours": 210.6,
+    "reach": 133,
+    "reactions": 1,
+    "shares": 0,
+    "views": 155
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-006@youtube": {
+  "due": "2026-12-20T13:18:25.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 210.6,
+    "reactions": 0,
+    "views": 960
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 210.6,
+    "reactions": 0,
+    "views": 960
+   },
+   "last": {
+    "comments": 0,
+    "hours": 210.6,
+    "reactions": 0,
+    "views": 960
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-007-closed@instagram": {
+  "due": "2026-12-27T23:03:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 3.29,
+    "comments": 0,
+    "hours": 32.9,
+    "reach": 31,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 40
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-007-closed@tiktok": {
+  "due": "2026-12-27T23:03:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-27",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 3.23,
+    "comments": 0,
+    "hours": 32.9,
+    "reach": 0,
+    "reactions": 0,
+    "shares": 0,
+    "views": 158
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-007@instagram": {
+  "due": "2026-12-21T18:03:13.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.61,
+    "comments": 0,
+    "hours": 181.9,
+    "reach": 7,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 7
+   },
+   "7d": {
+    "averageTimeWatched": 2.61,
+    "comments": 0,
+    "hours": 181.9,
+    "reach": 7,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 7
+   },
+   "last": {
+    "averageTimeWatched": 2.61,
+    "comments": 0,
+    "hours": 181.9,
+    "reach": 7,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 7
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-007@tiktok": {
+  "due": "2026-12-21T18:03:13.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.33,
+    "comments": 0,
+    "hours": 181.9,
+    "reach": 176,
+    "reactions": 1,
+    "shares": 0,
+    "views": 189
+   },
+   "7d": {
+    "averageTimeWatched": 2.33,
+    "comments": 0,
+    "hours": 181.9,
+    "reach": 176,
+    "reactions": 1,
+    "shares": 0,
+    "views": 189
+   },
+   "last": {
+    "averageTimeWatched": 2.33,
+    "comments": 0,
+    "hours": 181.9,
+    "reach": 176,
+    "reactions": 1,
+    "shares": 0,
+    "views": 189
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-009@instagram": {
+  "due": "2026-12-22T23:03:32.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.62,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 29,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 36
+   },
+   "last": {
+    "averageTimeWatched": 2.62,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 29,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 36
+   }
+  }
+ },
+ "3-1-QSC-I-27-124-009@tiktok": {
+  "due": "2026-12-22T23:03:32.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 108,
+    "reactions": 0,
+    "shares": 0,
+    "views": 116
+   },
+   "last": {
+    "averageTimeWatched": 3,
+    "comments": 0,
+    "hours": 152.9,
+    "reach": 108,
+    "reactions": 0,
+    "shares": 0,
+    "views": 116
+   }
+  }
+ },
+ "4-1-QSC-I-27-062-021@instagram": {
+  "due": "2026-12-04T23:02:41.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 584.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 584.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 584.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "4-1-QSC-I-27-062-021@tiktok": {
+  "due": "2026-12-04T23:02:41.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.25,
+    "comments": 0,
+    "hours": 584.9,
+    "reach": 125,
+    "reactions": 0,
+    "shares": 0,
+    "views": 132
+   },
+   "7d": {
+    "averageTimeWatched": 2.25,
+    "comments": 0,
+    "hours": 584.9,
+    "reach": 125,
+    "reactions": 0,
+    "shares": 0,
+    "views": 132
+   },
+   "last": {
+    "averageTimeWatched": 2.25,
+    "comments": 0,
+    "hours": 584.9,
+    "reach": 125,
+    "reactions": 0,
+    "shares": 0,
+    "views": 132
+   }
+  }
+ },
+ "4-1-QSC-I-27-062-021@youtube": {
+  "due": "2026-12-04T23:02:41.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-04",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "4-1-QSC-I-27-087-001@instagram": {
+  "due": "2026-12-05T13:17:59.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 570.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 570.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 570.6,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "4-1-QSC-I-27-087-001@tiktok": {
+  "due": "2026-12-05T13:17:59.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.71,
+    "comments": 0,
+    "hours": 570.6,
+    "reach": 286,
+    "reactions": 5,
+    "shares": 1,
+    "views": 340
+   },
+   "7d": {
+    "averageTimeWatched": 3.71,
+    "comments": 0,
+    "hours": 570.6,
+    "reach": 286,
+    "reactions": 5,
+    "shares": 1,
+    "views": 340
+   },
+   "last": {
+    "averageTimeWatched": 3.71,
+    "comments": 0,
+    "hours": 570.6,
+    "reach": 286,
+    "reactions": 5,
+    "shares": 1,
+    "views": 340
+   }
+  }
+ },
+ "4-1-QSC-I-27-087-001@youtube": {
+  "due": "2026-12-05T13:17:59.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 570.6,
+    "reactions": 4,
+    "views": 1135
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 570.6,
+    "reactions": 4,
+    "views": 1135
+   },
+   "last": {
+    "comments": 0,
+    "hours": 570.6,
+    "reactions": 4,
+    "views": 1135
+   }
+  }
+ },
+ "4-1-QSC-I-27-094-024@instagram": {
+  "due": "2026-12-12T23:03:10.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 392.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 392.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 392.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "4-1-QSC-I-27-094-024@tiktok": {
+  "due": "2026-12-12T23:03:10.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-12",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 5.79,
+    "comments": 0,
+    "hours": 392.9,
+    "reach": 154,
+    "reactions": 0,
+    "shares": 0,
+    "views": 169
+   },
+   "7d": {
+    "averageTimeWatched": 5.79,
+    "comments": 0,
+    "hours": 392.9,
+    "reach": 154,
+    "reactions": 0,
+    "shares": 0,
+    "views": 169
+   },
+   "last": {
+    "averageTimeWatched": 5.79,
+    "comments": 0,
+    "hours": 392.9,
+    "reach": 154,
+    "reactions": 0,
+    "shares": 0,
+    "views": 169
+   }
+  }
+ },
+ "4-1-QSC-I-27-109-001@instagram": {
+  "due": "2026-12-28T13:18:54.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "4-1-QSC-I-27-109-001@tiktok": {
+  "due": "2026-12-28T13:18:54.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 0,
+    "comments": 0,
+    "hours": 18.6,
+    "reach": 0,
+    "reactions": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "4-1-QSC-I-27-109-001@youtube": {
+  "due": "2026-12-28T13:18:54.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "comments": 0,
+    "hours": 18.6,
+    "reactions": 1,
+    "views": 312
+   }
+  }
+ },
+ "4-1-QSC-I-27-109-002@instagram": {
+  "due": "2026-12-28T23:03:54.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {}
+ },
+ "4-1-QSC-I-27-109-002@tiktok": {
+  "due": "2026-12-28T23:03:54.000Z",
+  "made": {
+   "category": "POWERSPORTS",
+   "day": "2026-12-28",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "last": {
+    "averageTimeWatched": 0,
+    "comments": 0,
+    "hours": 8.9,
+    "reach": 0,
+    "reactions": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "4-1-QSC-I-27-114-004@instagram": {
+  "due": "2026-12-15T23:03:05.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.92,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 59,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 62
+   },
+   "7d": {
+    "averageTimeWatched": 1.92,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 59,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 62
+   },
+   "last": {
+    "averageTimeWatched": 1.92,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 59,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 62
+   }
+  }
+ },
+ "4-1-QSC-I-27-114-004@tiktok": {
+  "due": "2026-12-15T23:03:05.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-15",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.96,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 103,
+    "reactions": 0,
+    "shares": 0,
+    "views": 109
+   },
+   "7d": {
+    "averageTimeWatched": 3.96,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 103,
+    "reactions": 0,
+    "shares": 0,
+    "views": 109
+   },
+   "last": {
+    "averageTimeWatched": 3.96,
+    "comments": 0,
+    "hours": 320.9,
+    "reach": 103,
+    "reactions": 0,
+    "shares": 0,
+    "views": 109
+   }
+  }
+ },
+ "4-1-QSC-I-27-116-001-closed@instagram": {
+  "due": "2026-12-25T23:03:12.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.88,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 102,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 122
+   },
+   "last": {
+    "averageTimeWatched": 2.88,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 102,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 122
+   }
+  }
+ },
+ "4-1-QSC-I-27-116-001-closed@tiktok": {
+  "due": "2026-12-25T23:03:12.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.04,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 197,
+    "reactions": 3,
+    "shares": 0,
+    "views": 213
+   },
+   "last": {
+    "averageTimeWatched": 4.04,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 197,
+    "reactions": 3,
+    "shares": 0,
+    "views": 213
+   }
+  }
+ },
+ "4-1-QSC-I-27-116-001@instagram": {
+  "due": "2026-12-18T23:03:06.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.29,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 134
+   },
+   "7d": {
+    "averageTimeWatched": 4.29,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 134
+   },
+   "last": {
+    "averageTimeWatched": 4.29,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 101,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 134
+   }
+  }
+ },
+ "4-1-QSC-I-27-116-001@tiktok": {
+  "due": "2026-12-18T23:03:06.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-18",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.55,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 179,
+    "reactions": 3,
+    "shares": 0,
+    "views": 200
+   },
+   "7d": {
+    "averageTimeWatched": 4.55,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 179,
+    "reactions": 3,
+    "shares": 0,
+    "views": 200
+   },
+   "last": {
+    "averageTimeWatched": 4.55,
+    "comments": 0,
+    "hours": 248.9,
+    "reach": 179,
+    "reactions": 3,
+    "shares": 0,
+    "views": 200
+   }
+  }
+ },
+ "4-1-QSC-I-27-116-003@instagram": {
+  "due": "2026-12-20T23:03:25.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.8,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 103,
+    "reactions": 3,
+    "saves": 0,
+    "shares": 0,
+    "views": 117
+   },
+   "7d": {
+    "averageTimeWatched": 2.8,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 103,
+    "reactions": 3,
+    "saves": 0,
+    "shares": 0,
+    "views": 117
+   },
+   "last": {
+    "averageTimeWatched": 2.8,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 103,
+    "reactions": 3,
+    "saves": 0,
+    "shares": 0,
+    "views": 117
+   }
+  }
+ },
+ "4-1-QSC-I-27-116-003@tiktok": {
+  "due": "2026-12-20T23:03:25.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-20",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.16,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 180,
+    "reactions": 1,
+    "shares": 0,
+    "views": 192
+   },
+   "7d": {
+    "averageTimeWatched": 4.16,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 180,
+    "reactions": 1,
+    "shares": 0,
+    "views": 192
+   },
+   "last": {
+    "averageTimeWatched": 4.16,
+    "comments": 0,
+    "hours": 200.9,
+    "reach": 180,
+    "reactions": 1,
+    "shares": 0,
+    "views": 192
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-005-closed@instagram": {
+  "due": "2026-12-26T23:03:11.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.23,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 22,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 25
+   },
+   "last": {
+    "averageTimeWatched": 2.23,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 22,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 25
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-005-closed@tiktok": {
+  "due": "2026-12-26T23:03:11.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "closed",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 4,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.74,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 93,
+    "reactions": 1,
+    "shares": 0,
+    "views": 142
+   },
+   "last": {
+    "averageTimeWatched": 2.74,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 93,
+    "reactions": 1,
+    "shares": 0,
+    "views": 142
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-005@instagram": {
+  "due": "2026-12-22T13:18:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.52,
+    "comments": 0,
+    "hours": 162.6,
+    "reach": 6,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 7
+   },
+   "last": {
+    "averageTimeWatched": 1.52,
+    "comments": 0,
+    "hours": 162.6,
+    "reach": 6,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 7
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-005@tiktok": {
+  "due": "2026-12-22T13:18:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.8,
+    "comments": 0,
+    "hours": 162.6,
+    "reach": 171,
+    "reactions": 0,
+    "shares": 0,
+    "views": 172
+   },
+   "last": {
+    "averageTimeWatched": 2.8,
+    "comments": 0,
+    "hours": 162.6,
+    "reach": 171,
+    "reactions": 0,
+    "shares": 0,
+    "views": 172
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-005@youtube": {
+  "due": "2026-12-22T13:18:32.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 162.6,
+    "reactions": 1,
+    "views": 185
+   },
+   "last": {
+    "comments": 0,
+    "hours": 162.6,
+    "reactions": 1,
+    "views": 185
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-012@instagram": {
+  "due": "2026-12-22T18:03:32.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 1.27,
+    "comments": 0,
+    "hours": 157.9,
+    "reach": 29,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 33
+   },
+   "last": {
+    "averageTimeWatched": 1.27,
+    "comments": 0,
+    "hours": 157.9,
+    "reach": 29,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 33
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-012@tiktok": {
+  "due": "2026-12-22T18:03:32.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-22",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.51,
+    "comments": 0,
+    "hours": 157.9,
+    "reach": 144,
+    "reactions": 1,
+    "shares": 0,
+    "views": 150
+   },
+   "last": {
+    "averageTimeWatched": 3.51,
+    "comments": 0,
+    "hours": 157.9,
+    "reach": 144,
+    "reactions": 1,
+    "shares": 0,
+    "views": 150
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-013@instagram": {
+  "due": "2026-12-21T13:18:13.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.63,
+    "comments": 0,
+    "hours": 186.6,
+    "reach": 53,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 62
+   },
+   "7d": {
+    "averageTimeWatched": 2.63,
+    "comments": 0,
+    "hours": 186.6,
+    "reach": 53,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 62
+   },
+   "last": {
+    "averageTimeWatched": 2.63,
+    "comments": 0,
+    "hours": 186.6,
+    "reach": 53,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 62
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-013@tiktok": {
+  "due": "2026-12-21T13:18:13.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.88,
+    "comments": 0,
+    "hours": 186.6,
+    "reach": 144,
+    "reactions": 0,
+    "shares": 0,
+    "views": 149
+   },
+   "7d": {
+    "averageTimeWatched": 3.88,
+    "comments": 0,
+    "hours": 186.6,
+    "reach": 144,
+    "reactions": 0,
+    "shares": 0,
+    "views": 149
+   },
+   "last": {
+    "averageTimeWatched": 3.88,
+    "comments": 0,
+    "hours": 186.6,
+    "reach": 144,
+    "reactions": 0,
+    "shares": 0,
+    "views": 149
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-013@youtube": {
+  "due": "2026-12-21T13:18:13.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-21",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 186.6,
+    "reactions": 0,
+    "views": 162
+   },
+   "7d": {
+    "comments": 0,
+    "hours": 186.6,
+    "reactions": 0,
+    "views": 162
+   },
+   "last": {
+    "comments": 0,
+    "hours": 186.6,
+    "reactions": 0,
+    "views": 162
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-019@instagram": {
+  "due": "2026-12-19T18:03:08.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 229.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 91
+   },
+   "7d": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 229.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 91
+   },
+   "last": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 229.9,
+    "reach": 84,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 91
+   }
+  }
+ },
+ "4-1-QSC-I-27-120-019@tiktok": {
+  "due": "2026-12-19T18:03:08.000Z",
+  "made": {
+   "category": "HEAVY EQUIPMENT",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.92,
+    "comments": 0,
+    "hours": 229.9,
+    "reach": 268,
+    "reactions": 1,
+    "shares": 0,
+    "views": 290
+   },
+   "7d": {
+    "averageTimeWatched": 4.92,
+    "comments": 0,
+    "hours": 229.9,
+    "reach": 268,
+    "reactions": 1,
+    "shares": 0,
+    "views": 290
+   },
+   "last": {
+    "averageTimeWatched": 4.92,
+    "comments": 0,
+    "hours": 229.9,
+    "reach": 268,
+    "reactions": 1,
+    "shares": 0,
+    "views": 290
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-001@instagram": {
+  "due": "2026-12-23T23:03:09.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.71,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 138,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 154
+   },
+   "last": {
+    "averageTimeWatched": 2.71,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 138,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 154
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-001@tiktok": {
+  "due": "2026-12-23T23:03:09.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.12,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 154,
+    "reactions": 0,
+    "shares": 0,
+    "views": 160
+   },
+   "last": {
+    "averageTimeWatched": 4.12,
+    "comments": 0,
+    "hours": 128.9,
+    "reach": 154,
+    "reactions": 0,
+    "shares": 0,
+    "views": 160
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-002@instagram": {
+  "due": "2026-12-24T23:03:17.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.99,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 78,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 90
+   },
+   "last": {
+    "averageTimeWatched": 2.99,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 78,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 90
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-002@tiktok": {
+  "due": "2026-12-24T23:03:17.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-24",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.63,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 107,
+    "reactions": 0,
+    "shares": 0,
+    "views": 119
+   },
+   "last": {
+    "averageTimeWatched": 3.63,
+    "comments": 0,
+    "hours": 104.9,
+    "reach": 107,
+    "reactions": 0,
+    "shares": 0,
+    "views": 119
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-003@instagram": {
+  "due": "2026-12-25T23:03:12.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.81,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 124,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 141
+   },
+   "last": {
+    "averageTimeWatched": 2.81,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 124,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 141
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-003@tiktok": {
+  "due": "2026-12-25T23:03:12.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-25",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.76,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 309,
+    "reactions": 0,
+    "shares": 0,
+    "views": 335
+   },
+   "last": {
+    "averageTimeWatched": 4.76,
+    "comments": 0,
+    "hours": 80.9,
+    "reach": 309,
+    "reactions": 0,
+    "shares": 0,
+    "views": 335
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-004@instagram": {
+  "due": "2026-12-19T23:03:08.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.23,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 102,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "7d": {
+    "averageTimeWatched": 2.23,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 102,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 113
+   },
+   "last": {
+    "averageTimeWatched": 2.23,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 102,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 113
+   }
+  }
+ },
+ "4-1-QSC-I-27-122-004@tiktok": {
+  "due": "2026-12-19T23:03:08.000Z",
+  "made": {
+   "category": "BOAT",
+   "day": "2026-12-19",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 7.01,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 126,
+    "reactions": 0,
+    "shares": 0,
+    "views": 137
+   },
+   "7d": {
+    "averageTimeWatched": 7.01,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 126,
+    "reactions": 0,
+    "shares": 0,
+    "views": 137
+   },
+   "last": {
+    "averageTimeWatched": 7.01,
+    "comments": 0,
+    "hours": 224.9,
+    "reach": 126,
+    "reactions": 0,
+    "shares": 0,
+    "views": 137
+   }
+  }
+ },
+ "4-1-QSC-I-27-123-001@instagram": {
+  "due": "2026-12-26T23:03:11.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.5,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 125,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 2,
+    "views": 149
+   },
+   "last": {
+    "averageTimeWatched": 3.5,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 125,
+    "reactions": 1,
+    "saves": 0,
+    "shares": 2,
+    "views": 149
+   }
+  }
+ },
+ "4-1-QSC-I-27-123-001@tiktok": {
+  "due": "2026-12-26T23:03:11.000Z",
+  "made": {
+   "category": "AIRCRAFT",
+   "day": "2026-12-26",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 3,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 4.78,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 105,
+    "reactions": 1,
+    "shares": 0,
+    "views": 200
+   },
+   "last": {
+    "averageTimeWatched": 4.78,
+    "comments": 0,
+    "hours": 56.9,
+    "reach": 105,
+    "reactions": 1,
+    "shares": 0,
+    "views": 200
+   }
+  }
+ },
+ "4-1-QSC-V-27-006-001@instagram": {
+  "due": "2026-12-05T18:02:59.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 565.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "7d": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 565.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   },
+   "last": {
+    "comments": 0,
+    "follows": 0,
+    "hours": 565.9,
+    "reach": 0,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 0
+   }
+  }
+ },
+ "4-1-QSC-V-27-006-001@tiktok": {
+  "due": "2026-12-05T18:02:59.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-05",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 2,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 3.36,
+    "comments": 0,
+    "hours": 565.9,
+    "reach": 354,
+    "reactions": 1,
+    "shares": 0,
+    "views": 406
+   },
+   "7d": {
+    "averageTimeWatched": 3.36,
+    "comments": 0,
+    "hours": 565.9,
+    "reach": 354,
+    "reactions": 1,
+    "shares": 0,
+    "views": 406
+   },
+   "last": {
+    "averageTimeWatched": 3.36,
+    "comments": 0,
+    "hours": 565.9,
+    "reach": 354,
+    "reactions": 1,
+    "shares": 0,
+    "views": 406
+   }
+  }
+ },
+ "4-1-QSC-V-27-011-001@instagram": {
+  "due": "2026-12-23T13:18:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "instagram",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 138.6,
+    "reach": 11,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 12
+   },
+   "last": {
+    "averageTimeWatched": 2.15,
+    "comments": 0,
+    "hours": 138.6,
+    "reach": 11,
+    "reactions": 0,
+    "saves": 0,
+    "shares": 0,
+    "views": 12
+   }
+  }
+ },
+ "4-1-QSC-V-27-011-001@tiktok": {
+  "due": "2026-12-23T13:18:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "tiktok",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 138.6,
+    "reach": 116,
+    "reactions": 0,
+    "shares": 0,
+    "views": 133
+   },
+   "last": {
+    "averageTimeWatched": 2.17,
+    "comments": 0,
+    "hours": 138.6,
+    "reach": 116,
+    "reactions": 0,
+    "shares": 0,
+    "views": 133
+   }
+  }
+ },
+ "4-1-QSC-V-27-011-001@youtube": {
+  "due": "2026-12-23T13:18:09.000Z",
+  "made": {
+   "category": "VEHICLE",
+   "day": "2026-12-23",
+   "hook": null,
+   "kind": "pick",
+   "opening": null,
+   "seconds": null,
+   "service": "youtube",
+   "slot": 1,
+   "voice": null
+  },
+  "readings": {
+   "48h": {
+    "comments": 0,
+    "hours": 138.6,
+    "reactions": 0,
+    "views": 177
+   },
+   "last": {
+    "comments": 0,
+    "hours": 138.6,
+    "reactions": 0,
+    "views": 177
+   }
+  }
+ }
+}

@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "2-1-QSC-I-27-105-002",
+    "score": 78,
+    "folder": "out/2026-12-29/01-forklift",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386928"
+  },
+  {
+    "lot": "1-1-QSC-I-27-102-002",
+    "score": 76,
+    "folder": "out/2026-12-29/02-safe-boat",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386935"
+  },
+  {
+    "lot": "3-1-QSC-I-27-133-008",
+    "score": 72,
+    "folder": "out/2026-12-29/03-2017-ford-f150-4x4",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386776"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-012-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-29/91-closed-2019-ford-f-350",
+    "video": true,
+    "listing": ""
+  }
+]
