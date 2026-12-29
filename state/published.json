@@ -189,6 +189,16 @@
     "due": "2026-12-24T13:18:17.000Z",
     "mode": "live"
   },
+  "1-1-QSC-I-27-086-012-closed@instagram": {
+    "buffer_post": "6b33afaef825697b223bcae0",
+    "due": "2026-12-29T23:03:38.000Z",
+    "mode": "live"
+  },
+  "1-1-QSC-I-27-086-012-closed@tiktok": {
+    "buffer_post": "6b33afae816c717eb71a13bb",
+    "due": "2026-12-29T23:03:38.000Z",
+    "mode": "live"
+  },
   "1-1-QSC-I-27-086-012@instagram": {
     "buffer_post": "6b2fbb119150bd720ab00454",
     "due": "2026-12-26T13:18:11.000Z",
@@ -272,6 +282,16 @@
   "1-1-QSC-I-27-094-015@tiktok": {
     "buffer_post": "6b2bc68f2ab7af1bfcca1657",
     "due": "2026-12-23T18:03:09.000Z",
+    "mode": "live"
+  },
+  "1-1-QSC-I-27-102-002@instagram": {
+    "buffer_post": "6b33afac8c7ad6599fbff987",
+    "due": "2026-12-29T16:33:38.000Z",
+    "mode": "live"
+  },
+  "1-1-QSC-I-27-102-002@tiktok": {
+    "buffer_post": "6b33afac83506ddaddbac9e8",
+    "due": "2026-12-29T16:33:38.000Z",
     "mode": "live"
   },
   "1-1-QSC-V-27-004-007@instagram": {
@@ -497,6 +517,16 @@
   "2-1-QSC-I-27-095-009@youtube": {
     "buffer_post": "6b1e97694e5641fbccc24559",
     "due": "2026-12-13T13:17:32.000Z",
+    "mode": "live"
+  },
+  "2-1-QSC-I-27-105-002@instagram": {
+    "buffer_post": "6b33afab929979eff73db0ea",
+    "due": "2026-12-29T13:18:38.000Z",
+    "mode": "live"
+  },
+  "2-1-QSC-I-27-105-002@tiktok": {
+    "buffer_post": "6b33afab83506ddaddbac9c9",
+    "due": "2026-12-29T13:18:38.000Z",
     "mode": "live"
   },
   "3-1-QSC-I-27-083-025@instagram": {
@@ -827,6 +857,16 @@
   "3-1-QSC-I-27-124-009@tiktok": {
     "buffer_post": "6b2a753a8c14d634a8680df7",
     "due": "2026-12-22T23:03:32.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-133-008@instagram": {
+    "buffer_post": "6b33afad131484acaef6fe44",
+    "due": "2026-12-29T20:03:38.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-133-008@tiktok": {
+    "buffer_post": "6b33afadee76f8b08ef21390",
+    "due": "2026-12-29T20:03:38.000Z",
     "mode": "live"
   },
   "4-1-QSC-I-27-062-021@instagram": {
