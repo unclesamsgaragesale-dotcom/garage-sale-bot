@@ -19,11 +19,11 @@
   "followups_per_day": 1,
   "tuning": {
     "category_bonus": {
-      "HEAVY EQUIPMENT": 2,
-      "AIRCRAFT": -4,
-      "POWERSPORTS": -8,
-      "BOAT": 4,
-      "VEHICLE": -1
+      "HEAVY EQUIPMENT": 1,
+      "AIRCRAFT": -2,
+      "POWERSPORTS": -6,
+      "BOAT": 6,
+      "VEHICLE": -2
     },
     "extra_tags": {},
     "opening": "test"

@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-102-001",
+    "score": 77,
+    "folder": "out/2026-12-30/01-safe-boat",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386934"
+  },
+  {
+    "lot": "2-1-QSC-I-27-105-004",
+    "score": 77,
+    "folder": "out/2026-12-30/02-forklift",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386930"
+  },
+  {
+    "lot": "3-1-QSC-I-27-133-003",
+    "score": 71,
+    "folder": "out/2026-12-30/03-2016-chevrolet-silverado-k2500",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386771"
+  },
+  {
+    "lot": "4-1-QSC-I-27-123-001-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-30/91-closed-c-146a-dornier-328-100-aircraft",
+    "video": true,
+    "listing": ""
+  }
+]
