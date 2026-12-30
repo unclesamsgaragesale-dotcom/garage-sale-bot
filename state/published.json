@@ -284,6 +284,16 @@
     "due": "2026-12-23T18:03:09.000Z",
     "mode": "live"
   },
+  "1-1-QSC-I-27-102-001@instagram": {
+    "buffer_post": "6b35013d0ddb17bb3edc24be",
+    "due": "2026-12-30T13:18:56.000Z",
+    "mode": "live"
+  },
+  "1-1-QSC-I-27-102-001@tiktok": {
+    "buffer_post": "6b35013d066df54c827f6c7f",
+    "due": "2026-12-30T13:18:56.000Z",
+    "mode": "live"
+  },
   "1-1-QSC-I-27-102-002@instagram": {
     "buffer_post": "6b33afac8c7ad6599fbff987",
     "due": "2026-12-29T16:33:38.000Z",
@@ -527,6 +537,16 @@
   "2-1-QSC-I-27-105-002@tiktok": {
     "buffer_post": "6b33afab83506ddaddbac9c9",
     "due": "2026-12-29T13:18:38.000Z",
+    "mode": "live"
+  },
+  "2-1-QSC-I-27-105-004@instagram": {
+    "buffer_post": "6b35013fefeef029ca0c5196",
+    "due": "2026-12-30T16:33:56.000Z",
+    "mode": "live"
+  },
+  "2-1-QSC-I-27-105-004@tiktok": {
+    "buffer_post": "6b35013e2d966fc1e39ce71a",
+    "due": "2026-12-30T16:33:56.000Z",
     "mode": "live"
   },
   "3-1-QSC-I-27-083-025@instagram": {
@@ -859,6 +879,16 @@
     "due": "2026-12-22T23:03:32.000Z",
     "mode": "live"
   },
+  "3-1-QSC-I-27-133-003@instagram": {
+    "buffer_post": "6b3501412d966fc1e39ce789",
+    "due": "2026-12-30T20:03:56.000Z",
+    "mode": "live"
+  },
+  "3-1-QSC-I-27-133-003@tiktok": {
+    "buffer_post": "6b35013f1ce30ac4b7e5fb0a",
+    "due": "2026-12-30T20:03:56.000Z",
+    "mode": "live"
+  },
   "3-1-QSC-I-27-133-008@instagram": {
     "buffer_post": "6b33afad131484acaef6fe44",
     "due": "2026-12-29T20:03:38.000Z",
@@ -1072,6 +1102,16 @@
   "4-1-QSC-I-27-122-004@tiktok": {
     "buffer_post": "6b26809031210491e34559dd",
     "due": "2026-12-19T23:03:08.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-123-001-closed@instagram": {
+    "buffer_post": "6b3501431ce30ac4b7e5fc36",
+    "due": "2026-12-30T23:03:56.000Z",
+    "mode": "live"
+  },
+  "4-1-QSC-I-27-123-001-closed@tiktok": {
+    "buffer_post": "6b350142efeef029ca0c5801",
+    "due": "2026-12-30T23:03:56.000Z",
     "mode": "live"
   },
   "4-1-QSC-I-27-123-001@instagram": {
