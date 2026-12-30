@@ -1,8 +1,8 @@
 {
- "collected": "2026-12-29T19:30:58+00:00",
+ "collected": "2026-12-30T07:48:06+00:00",
  "counts": {
-  "matched": 213,
-  "returned": 214
+  "matched": 217,
+  "returned": 218
  },
  "failed": [],
  "posts": {
@@ -286,6 +286,15 @@
    "comments": 0,
    "reactions": 1,
    "views": 156
+  },
+  "1-1-QSC-I-27-086-012-closed@instagram": {},
+  "1-1-QSC-I-27-086-012-closed@tiktok": {
+   "averageTimeWatched": 0,
+   "comments": 0,
+   "reach": 0,
+   "reactions": 0,
+   "shares": 0,
+   "views": 0
   },
   "1-1-QSC-I-27-086-012@instagram": {
    "averageTimeWatched": 1.66,
@@ -1326,6 +1335,15 @@
    "reactions": 0,
    "shares": 0,
    "views": 117
+  },
+  "3-1-QSC-I-27-133-008@instagram": {},
+  "3-1-QSC-I-27-133-008@tiktok": {
+   "averageTimeWatched": 0,
+   "comments": 0,
+   "reach": 0,
+   "reactions": 0,
+   "shares": 0,
+   "views": 0
   },
   "4-1-QSC-I-27-062-021@instagram": {
    "comments": 0,
