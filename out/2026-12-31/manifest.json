@@ -1,0 +1,31 @@
+[
+  {
+    "lot": "1-1-QSC-I-27-085-016",
+    "score": 79,
+    "folder": "out/2026-12-31/01-bobcat-front-loader",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386844"
+  },
+  {
+    "lot": "1-1-QSC-I-27-085-023",
+    "score": 77,
+    "folder": "out/2026-12-31/02-equipment-trailer",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386850"
+  },
+  {
+    "lot": "1-1-QSC-I-27-085-052",
+    "score": 66,
+    "folder": "out/2026-12-31/03-hp-and-dell-computers",
+    "video": true,
+    "listing": "https://www.gsaauctions.gov/auctions/preview/386873"
+  },
+  {
+    "lot": "1-1-QSC-I-27-086-011-closed",
+    "score": 0,
+    "kind": "closed",
+    "folder": "out/2026-12-31/91-closed-2018-ram-2500",
+    "video": true,
+    "listing": ""
+  }
+]

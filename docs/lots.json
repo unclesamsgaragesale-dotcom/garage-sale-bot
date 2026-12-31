@@ -1,5 +1,50 @@
 [
   {
+    "lot": "1-1-QSC-I-27-085-052",
+    "posted": "2026-12-31",
+    "title": "HP and DELL COMPUTERS",
+    "category": "ELECTRONICS",
+    "bid": 810.0,
+    "bidders": 9,
+    "closes": "2027-01-04T00:00:00",
+    "place": "Canandaigua, NY",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386873",
+    "img": "1-1-QSC-I-27-085-052.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27085052.jpg",
+    "seen": "2026-12-31T08:02:07",
+    "confirmed": true
+  },
+  {
+    "lot": "1-1-QSC-I-27-085-023",
+    "posted": "2026-12-31",
+    "title": "Equipment Trailer",
+    "category": "VEHICLE",
+    "bid": 459.0,
+    "bidders": 3,
+    "closes": "2027-01-04T00:00:00",
+    "place": "Dayton, OH",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386850",
+    "img": "1-1-QSC-I-27-085-023.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27085023.jpg",
+    "seen": "2026-12-31T08:02:07",
+    "confirmed": true
+  },
+  {
+    "lot": "1-1-QSC-I-27-085-016",
+    "posted": "2026-12-31",
+    "title": "Bobcat Front Loader",
+    "category": "HEAVY EQUIPMENT",
+    "bid": 2061.0,
+    "bidders": 3,
+    "closes": "2027-01-04T00:00:00",
+    "place": "Brockton, MA",
+    "url": "https://www.gsaauctions.gov/auctions/preview/386844",
+    "img": "1-1-QSC-I-27-085-016.jpg",
+    "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27085016.jpg",
+    "seen": "2026-12-31T08:02:07",
+    "confirmed": true
+  },
+  {
     "lot": "3-1-QSC-I-27-133-003",
     "posted": "2026-12-30",
     "title": "2016 Chevrolet Silverado K2500",
@@ -11,7 +56,7 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386771",
     "img": "3-1-QSC-I-27-133-003.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27133003.jpg",
-    "seen": "2026-12-30T08:02:07",
+    "seen": "2026-12-31T08:02:07",
     "confirmed": true
   },
   {
@@ -26,7 +71,7 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386930",
     "img": "2-1-QSC-I-27-105-004.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27105004.jpg",
-    "seen": "2026-12-30T08:02:07",
+    "seen": "2026-12-31T08:02:07",
     "confirmed": true
   },
   {
@@ -34,14 +79,14 @@
     "posted": "2026-12-30",
     "title": "Safe Boat",
     "category": "BOAT",
-    "bid": 5000.0,
-    "bidders": 1,
+    "bid": 5125.0,
+    "bidders": 3,
     "closes": "2027-01-04T00:00:00",
     "place": "Portsmouth, VA",
     "url": "https://www.gsaauctions.gov/auctions/preview/386934",
     "img": "1-1-QSC-I-27-102-001.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27102001.jpg",
-    "seen": "2026-12-30T08:02:07",
+    "seen": "2026-12-31T08:02:07",
     "confirmed": true
   },
   {
@@ -56,7 +101,7 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386776",
     "img": "3-1-QSC-I-27-133-008.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/31QSCI27133008.jpg",
-    "seen": "2026-12-30T08:02:07",
+    "seen": "2026-12-31T08:02:07",
     "confirmed": true
   },
   {
@@ -64,14 +109,14 @@
     "posted": "2026-12-29",
     "title": "Forklift",
     "category": "HEAVY EQUIPMENT",
-    "bid": 260.0,
+    "bid": 310.0,
     "bidders": 3,
     "closes": "2026-12-31T00:00:00",
     "place": "Indianapolis, IN",
     "url": "https://www.gsaauctions.gov/auctions/preview/386928",
     "img": "2-1-QSC-I-27-105-002.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/21QSCI27105002.jpg",
-    "seen": "2026-12-30T08:02:07",
+    "seen": "2026-12-31T08:02:07",
     "confirmed": true
   },
   {
@@ -86,7 +131,7 @@
     "url": "https://www.gsaauctions.gov/auctions/preview/386935",
     "img": "1-1-QSC-I-27-102-002.jpg",
     "photo_url": "https://www.ppms.gov/gw/auction/ppms/api/v1/auction/image/11QSCI27102002.jpg",
-    "seen": "2026-12-30T08:02:07",
+    "seen": "2026-12-31T08:02:07",
     "confirmed": true
   }
 ]
